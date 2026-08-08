@@ -26,12 +26,12 @@
       text-align: center;
     }
     .wrap { max-width: 320px; }
-    h1 { font-size: 22px; font-weight: 800; margin-bottom: 10px; }
+    h1 { font-size: 22px; font-weight: 800; margin-bottom: 12px; }
     p { font-size: 15px; color: #6E6E73; line-height: 1.5; }
     a { color: #E8543F; font-weight: 600; text-decoration: underline; }
     .spinner {
       width: 26px; height: 26px;
-      margin: 24px auto 20px;
+      margin: 0 auto 20px;
       border: 3px solid #FFD9CB;
       border-top-color: #E8543F;
       border-radius: 50%;
@@ -69,12 +69,38 @@
         return u.toString();
       }
 
-      var ua = navigator.userAgent || '';
-      var target = /iPad|iPhone|iPod/.test(ua) ? APP_STORE_URL : /Android/i.test(ua) ? PLAY_STORE_URL : APP_STORE_URL;
-      var url = withUtm(target);
+      function isInApp() {
+        var u = (navigator.userAgent || '') + ' ' + (navigator.appVersion || '');
+        return u.indexOf('Instagram') > -1 || u.indexOf('IGGrow') > -1;
+      }
 
-      document.getElementById('fallback').href = url;
-      window.location.replace(url);
+      var ua = navigator.userAgent || '';
+      var iOS = /iPad|iPhone|iPod/.test(ua);
+      var Android = /Android/i.test(ua);
+      var direct = iOS ? APP_STORE_URL : Android ? PLAY_STORE_URL : APP_STORE_URL;
+      direct = withUtm(direct);
+
+      document.getElementById('fallback').href = direct;
+
+      function go(url) {
+        try { window.location.replace(url); }
+        catch (e) { window.location.href = url; }
+      }
+
+      if (isInApp()) {
+        // Instagram's own command: hand this URL to Safari/Chrome, bypassing the blocked webview redirect.
+        var handoff = 'instagram://extbrowser/?url=' + encodeURIComponent(direct);
+        // In-app browsers block direct store jumps; signal them first. Try command, then fall back.
+        try {
+          window.location.replace(handoff);
+          // If the scheme is ignored (e.g. future Instagram builds), fall back to the direct link.
+          setTimeout(function () { go(direct); }, 2500);
+        } catch (e) {
+          go(direct);
+        }
+      } else {
+        go(direct);
+      }
     })();
   </script>
 </body>
