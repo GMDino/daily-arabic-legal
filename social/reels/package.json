@@ -1,0 +1,31 @@
+{
+  "name": "daily-arabic-reels",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Remotion pipeline for @dailyarabicapp Instagram reels",
+  "scripts": {
+    "studio": "remotion studio",
+    "reel": "node scripts/render.mjs",
+    "render:one-word-one-sentence": "node scripts/render.mjs one-word-one-sentence",
+    "render:word-1-a2-sprint": "node scripts/render.mjs word-1-a2-sprint",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/bundler": "4.0.551",
+    "@remotion/cli": "4.0.551",
+    "@remotion/fonts": "4.0.551",
+    "@remotion/renderer": "4.0.551",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "remotion": "4.0.551"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.7",
+    "@types/react-dom": "19.2.3",
+    "typescript": "5.9.3"
+  },
+  "packageManager": "pnpm@10.34.10",
+  "pnpm": {
+    "onlyBuiltDependencies": ["esbuild"]
+  }
+}

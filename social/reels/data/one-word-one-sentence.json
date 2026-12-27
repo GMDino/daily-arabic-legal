@@ -1,0 +1,54 @@
+{
+  "slug": "one-word-one-sentence",
+  "format": "root-reveal",
+  "posterFrame": 54,
+  "hook": {
+    "lines": ["This one Arabic word", "is a whole sentence."],
+    "word": "اِسْتَعْمَلْنَاهُ",
+    "transliteration": "istaʿmalnāhu",
+    "seconds": 4
+  },
+  "steps": [
+    {
+      "label": "The root",
+      "arabic": "ع م ل",
+      "transliteration": "ʿ — m — l",
+      "english": "to do, to work",
+      "note": "Every Arabic word is built on a three-letter root.",
+      "seconds": 5
+    },
+    {
+      "label": "The pattern",
+      "arabic": "اِسْتَعْمَلَ",
+      "transliteration": "istaʿmala",
+      "english": "to use",
+      "piece": {"arabic": "اِسْتَفْعَلَ", "english": "form X pattern"},
+      "seconds": 5
+    },
+    {
+      "label": "Add “we”",
+      "arabic": "اِسْتَعْمَلْنَا",
+      "transliteration": "istaʿmalnā",
+      "english": "we used",
+      "piece": {"arabic": "نَا", "english": "we"},
+      "seconds": 5
+    },
+    {
+      "label": "Add “it”",
+      "arabic": "اِسْتَعْمَلْنَاهُ",
+      "transliteration": "istaʿmalnāhu",
+      "english": "we used it",
+      "piece": {"arabic": "هُ", "english": "it"},
+      "note": "Verb, subject and object — one word.",
+      "seconds": 5
+    }
+  ],
+  "outro": {
+    "headline": ["One word.", "A whole sentence."],
+    "cta": "Tap any word in Daily Arabic to see its root and level.",
+    "linkLabel": "Link in bio",
+    "tagline": "Learn Arabic from your lock screen.",
+    "seconds": 6
+  },
+  "caption": "This one Arabic word is a whole sentence: اِسْتَعْمَلْنَاهُ (istaʿmalnāhu) — “we used it”.\n\nPeel it apart:\n\n1. ع-م-ل — the root: to do, to work.\n2. اِسْتَعْمَلَ (istaʿmala) — form X of the root: to use.\n3. + نَا (nā) — “we” → اِسْتَعْمَلْنَا (istaʿmalnā) — we used.\n4. + هُ (hu) — “it” → اِسْتَعْمَلْنَاهُ (istaʿmalnāhu) — we used it.\n\nVerb, subject and object in a single word. Once you can see the root, long Arabic words stop being long.\n\nTap any word in Daily Arabic to see its root and level. Link in bio.\n\n#learnarabic #arabic #fusha #arabicvocabulary"
+}
