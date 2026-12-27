@@ -1,0 +1,24 @@
+{
+  "name": "daily-arabic-reels",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Remotion reel pipeline for @dailyarabicapp",
+  "packageManager": "pnpm@10.34.10",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "render": "remotion render src/index.ts",
+    "render:word-01": "remotion render src/index.ts word-01 out/word-01-ta-ira.mp4",
+    "render:peel-01": "remotion render src/index.ts peel-01 out/word-equals-sentence.mp4",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.551",
+    "remotion": "4.0.551",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "18.3.12",
+    "typescript": "5.6.3"
+  }
+}
