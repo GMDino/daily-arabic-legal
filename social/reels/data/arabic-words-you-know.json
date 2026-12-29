@@ -1,0 +1,219 @@
+{
+  "slug": "arabic-words-you-know",
+  "format": "story",
+  "title": "You Already Speak Arabic",
+  "storyboard": "storyboards/arabic-words-you-know.md",
+  "posterFrame": 0,
+  "voice": {
+    "name": "en-US-AndrewMultilingualNeural",
+    "rate": "+24%",
+    "pitch": "+0Hz",
+    "arabicName": "ar-SA-HamedNeural",
+    "arabicRate": "+0%"
+  },
+  "leadIn": 0.06,
+  "pauseAfter": 0.12,
+  "tail": 0.5,
+  "music": {
+    "file": "assets/music/daily-arabic-bed.mp3",
+    "volumeDb": -17,
+    "license": "Voice: edge-tts neural voices — en-US-AndrewMultilingualNeural (narration) and ar-SA-HamedNeural (Arabic words), free Microsoft Edge TTS. Music: \"Daily Arabic Bed\" — original instrumental generated in-house by scripts/audio/make_music.py, no third-party samples (CC0-dedicated). SFX: generated in-house by scripts/audio/make_sfx.py."
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "voice": "You already speak Arabic. Give me thirty seconds — four words will prove it.",
+      "arabic": "قَهْوَة",
+      "transliteration": "qahwa",
+      "emphasis": "words",
+      "sfx": [
+        {
+          "at": "start",
+          "sound": "tick",
+          "offset": 0.0
+        },
+        {
+          "at": "Thirty",
+          "sound": "pop"
+        }
+      ],
+      "question": "You already speak Arabic — four words will prove it."
+    },
+    {
+      "id": "qahwa",
+      "kind": "origin",
+      "voice": "[قَهْوَة]. Coffee. Yemen's coffeehouses sent it through Turkey and Italy. What else?",
+      "pill": "Word 1 of 4",
+      "arabic": "قَهْوَة",
+      "transliteration": "qahwa",
+      "english": "coffee",
+      "englishCue": "coffee",
+      "origin": "qahwa → Turkish kahve → Italian caffè → coffee",
+      "originCue": "Yemen's",
+      "sfx": [
+        {
+          "at": "start",
+          "sound": "tick",
+          "offset": 0.0
+        },
+        {
+          "at": "coffee",
+          "sound": "pop"
+        },
+        {
+          "at": "Yemen's",
+          "sound": "tick"
+        }
+      ]
+    },
+    {
+      "id": "sukkar",
+      "kind": "origin",
+      "voice": "[سُكَّر]. Sugar. Medieval Europe borrowed the sweet from Arabic. Remember school?",
+      "pill": "Word 2 of 4",
+      "arabic": "سُكَّر",
+      "transliteration": "sukkar",
+      "english": "sugar",
+      "englishCue": "sugar",
+      "origin": "sukkar → Latin succarum → Old French → sugar",
+      "originCue": "Medieval",
+      "sfx": [
+        {
+          "at": "start",
+          "sound": "tick",
+          "offset": 0.0
+        },
+        {
+          "at": "sugar",
+          "sound": "pop"
+        },
+        {
+          "at": "Medieval",
+          "sound": "tick"
+        }
+      ]
+    },
+    {
+      "id": "al-jabr",
+      "kind": "origin",
+      "voice": "[الْجَبْر]. Algebra. It means the reunion of broken parts. Your summer drink?",
+      "pill": "Word 3 of 4",
+      "arabic": "الْجَبْر",
+      "transliteration": "al-jabr",
+      "english": "algebra",
+      "englishCue": "algebra",
+      "origin": "al-jabr = “the reunion of broken parts” — al-Khwarizmi, 9th century",
+      "originCue": "means",
+      "sfx": [
+        {
+          "at": "start",
+          "sound": "tick",
+          "offset": 0.0
+        },
+        {
+          "at": "algebra",
+          "sound": "pop"
+        },
+        {
+          "at": "means",
+          "sound": "tick"
+        }
+      ]
+    },
+    {
+      "id": "laymun",
+      "kind": "origin",
+      "voice": "[لَيْمُون]. Lemon. Arab traders carried it across the Mediterranean. How many more?",
+      "pill": "Word 4 of 4",
+      "arabic": "لَيْمُون",
+      "transliteration": "laymūn",
+      "english": "lemon",
+      "englishCue": "lemon",
+      "origin": "laymūn → Italian limone → Old French limon → lemon",
+      "originCue": "traders",
+      "sfx": [
+        {
+          "at": "start",
+          "sound": "tick",
+          "offset": 0.0
+        },
+        {
+          "at": "lemon",
+          "sound": "pop"
+        },
+        {
+          "at": "traders",
+          "sound": "tick"
+        }
+      ]
+    },
+    {
+      "id": "payoff",
+      "kind": "payoff",
+      "voice": "Over a hundred English words are hiding in Arabic. You already speak it.",
+      "arabic": "١٠٠+",
+      "transliteration": "100+ words",
+      "chips": [
+        {
+          "label": "COFFEE",
+          "cue": "coffee"
+        },
+        {
+          "label": "SUGAR",
+          "cue": "sugar"
+        },
+        {
+          "label": "ALGEBRA",
+          "cue": "algebra"
+        },
+        {
+          "label": "LEMON",
+          "cue": "lemon"
+        }
+      ],
+      "stamp": "HIDING IN ARABIC",
+      "stampCue": "hiding",
+      "english": "you already speak it",
+      "sfx": [
+        {
+          "at": "start",
+          "sound": "tick",
+          "offset": 0.0
+        },
+        {
+          "at": "hiding",
+          "sound": "chime"
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "kind": "cta",
+      "voice": "Start with one word a day — Daily Arabic, link in bio.",
+      "lines": [
+        "One word a day.",
+        "Daily Arabic."
+      ],
+      "widget": {
+        "label": "WORD OF THE DAY",
+        "arabic": "لَيْمُون",
+        "transliteration": "laymūn · lemon"
+      },
+      "widgetCue": "word",
+      "pill": "Link in bio",
+      "pillCue": "link",
+      "sfx": [
+        {
+          "at": "word",
+          "sound": "pop"
+        },
+        {
+          "at": "bio",
+          "sound": "chime"
+        }
+      ]
+    }
+  ],
+  "caption": "You already speak Arabic — you just don't know it. 👀\n\nFour everyday English words that started as Arabic:\n\n☕ قَهْوَة (qahwa) → coffee — from Yemen's coffeehouses, through Turkish kahve and Italian caffè.\n🍬 سُكَّر (sukkar) → sugar — borrowed into medieval Europe straight from Arabic.\n📐 الْجَبْر (al-jabr) → algebra — “the reunion of broken parts”, from al-Khwarizmi's 9th-century treatise.\n🍋 لَيْمُون (laymūn) → lemon — carried across the Mediterranean by Arab traders.\n\n100+ English words are hiding in Arabic.\nStart with one word a day — Daily Arabic. Link in bio.\n\n#learnarabic #arabicwords #arabicvocabulary #etymology #dailyarabic"
+}

@@ -111,6 +111,17 @@ export type CtaSceneData = BaseScene & {
   handle?: string;
 };
 
+export type OriginSceneData = BaseScene & {
+  kind: 'origin';
+  pill?: string;
+  arabic: string;
+  transliteration?: string;
+  english: string;
+  englishCue?: string;
+  origin: string;
+  originCue?: string;
+};
+
 export type ExampleSceneData = BaseScene & {
   kind: 'example';
   pill?: string;
@@ -128,6 +139,7 @@ export type StorySceneData =
   | PayoffSceneData
   | QuoteSceneData
   | CtaSceneData
+  | OriginSceneData
   | ExampleSceneData;
 
 export type StoryData = {
