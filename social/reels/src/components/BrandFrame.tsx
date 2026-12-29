@@ -24,6 +24,25 @@ export const TopBar: React.FC = () => (
   </div>
 );
 
+export const Handle: React.FC = () => (
+  <div
+    style={{
+      position: 'absolute',
+      top: '75%',
+      left: 0,
+      right: 0,
+      textAlign: 'center',
+      fontFamily: fonts.latin,
+      fontWeight: 500,
+      fontSize: 30,
+      letterSpacing: '0.02em',
+      color: 'rgba(43,32,27,0.38)',
+    }}
+  >
+    @dailyarabicapp
+  </div>
+);
+
 export const BottomTagline: React.FC<{text: string}> = ({text}) => (
   <div
     style={{

@@ -13,21 +13,30 @@ import edge_tts
 
 
 async def synth_line(text, voice, rate, pitch, out_path):
-    communicate = edge_tts.Communicate(text, voice, rate=rate, pitch=pitch, boundary="WordBoundary")
-    words = []
-    with open(out_path, "wb") as handle:
-        async for chunk in communicate.stream():
-            if chunk["type"] == "audio":
-                handle.write(chunk["data"])
-            elif chunk["type"] == "WordBoundary":
-                words.append(
-                    {
-                        "w": chunk["text"],
-                        "t": round(chunk["offset"] / 10_000_000, 3),
-                        "d": round(chunk["duration"] / 10_000_000, 3),
-                    }
-                )
-    return words
+    last_error = None
+    for attempt in range(5):
+        try:
+            communicate = edge_tts.Communicate(text, voice, rate=rate, pitch=pitch, boundary="WordBoundary")
+            words = []
+            with open(out_path, "wb") as handle:
+                async for chunk in communicate.stream():
+                    if chunk["type"] == "audio":
+                        handle.write(chunk["data"])
+                    elif chunk["type"] == "WordBoundary":
+                        words.append(
+                            {
+                                "w": chunk["text"],
+                                "t": round(chunk["offset"] / 10_000_000, 3),
+                                "d": round(chunk["duration"] / 10_000_000, 3),
+                            }
+                        )
+            if words:
+                return words
+            raise RuntimeError("edge-tts returned no audio")
+        except Exception as error:  # the service occasionally drops a connection mid-synthesis
+            last_error = error
+            await asyncio.sleep(1.5)
+    raise RuntimeError(f"edge-tts failed for {out_path}: {last_error}")
 
 
 async def main():

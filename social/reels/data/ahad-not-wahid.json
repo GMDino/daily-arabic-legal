@@ -1,0 +1,186 @@
+{
+  "slug": "ahad-not-wahid",
+  "format": "story",
+  "title": "Why the Qur'an says أَحَد, not وَاحِد",
+  "storyboard": "storyboards/ahad-not-wahid.md",
+  "posterFrame": 0,
+  "voice": {
+    "name": "en-US-AndrewMultilingualNeural",
+    "rate": "+8%",
+    "pitch": "+0Hz"
+  },
+  "leadIn": 0.12,
+  "pauseAfter": 0.22,
+  "tail": 0.8,
+  "music": {
+    "file": "assets/music/daily-arabic-bed.mp3",
+    "volumeDb": -17,
+    "license": "Voice: edge-tts multilingual neural voice en-US-AndrewMultilingualNeural (free Microsoft Edge TTS; Arabic words read from Arabic script). Music: \"Daily Arabic Bed\" — original instrumental generated in-house by scripts/audio/make_music.py, no third-party samples (CC0-dedicated). SFX: generated in-house by scripts/audio/make_sfx.py."
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "voice": "Both mean one. So why does the Quran say أَحَد, not وَاحِد?",
+      "pill": "Both mean “one”",
+      "arabic": "أَحَد",
+      "transliteration": "aḥad",
+      "line": "Why أَحَد — not وَاحِد?",
+      "emphasis": "one",
+      "sfx": [
+        {
+          "at": "start",
+          "sound": "tick",
+          "offset": 0.02
+        },
+        {
+          "at": "one",
+          "sound": "pop"
+        }
+      ]
+    },
+    {
+      "id": "wahid",
+      "kind": "word",
+      "voice": "وَاحِد is the one you count with — the first of a series.",
+      "pill": "Wāḥid · the counted one",
+      "arabic": "وَاحِد",
+      "transliteration": "wāḥid",
+      "syllables": [
+        "wā",
+        "ḥid"
+      ],
+      "syllableCue": "وَاحِد",
+      "english": "the one you count with",
+      "englishCue": "count",
+      "sfx": [
+        {
+          "at": "start",
+          "sound": "tick",
+          "offset": -0.05
+        },
+        {
+          "at": "count",
+          "sound": "pop"
+        }
+      ]
+    },
+    {
+      "id": "ahad",
+      "kind": "payoff",
+      "voice": "أَحَد is one with no second, no parts. Absolute. Indivisible.",
+      "arabic": "أَحَد",
+      "transliteration": "aḥad",
+      "chips": [
+        {
+          "label": "NO SECOND",
+          "cue": "second"
+        },
+        {
+          "label": "NO PARTS",
+          "cue": "parts"
+        }
+      ],
+      "stamp": "ABSOLUTE · INDIVISIBLE",
+      "stampCue": "absolute",
+      "sfx": [
+        {
+          "at": "second",
+          "sound": "tick"
+        },
+        {
+          "at": "parts",
+          "sound": "tick"
+        },
+        {
+          "at": "absolute",
+          "sound": "chime"
+        }
+      ]
+    },
+    {
+      "id": "verse",
+      "kind": "quote",
+      "voice": "That's why the Quran says: قُلْ هُوَ اللَّهُ أَحَدٌ — Say: He is Allah, the One.",
+      "lines": [
+        "“Say: He is Allah —",
+        "the One.”"
+      ],
+      "cues": [
+        "Say",
+        "One"
+      ],
+      "arabic": "أَحَد"
+    },
+    {
+      "id": "rule",
+      "kind": "contrast",
+      "voice": "So you say رَجُلٌ وَاحِدٌ — one man. But رَجُلٌ أَحَدٌ — never.",
+      "pill": "The rule",
+      "first": {
+        "arabic": "رَجُلٌ وَاحِدٌ",
+        "transliteration": "rajulun wāḥid",
+        "line": "one man",
+        "cue": "وَاحِدٌ",
+        "verdict": "right"
+      },
+      "second": {
+        "arabic": "رَجُلٌ أَحَدٌ",
+        "transliteration": "rajulun aḥad",
+        "line": "never",
+        "cue": "أَحَدٌ",
+        "verdict": "wrong"
+      },
+      "footer": "wāḥid counts · aḥad is absolute",
+      "footerCue": "never",
+      "sfx": [
+        {
+          "at": "وَاحِدٌ",
+          "sound": "tick"
+        },
+        {
+          "at": "never",
+          "sound": "whoosh"
+        }
+      ]
+    },
+    {
+      "id": "reframe",
+      "kind": "quote",
+      "voice": "One vowel-length changes everything.",
+      "lines": [
+        "One vowel-length",
+        "changes everything."
+      ],
+      "arabic": "أَحَد"
+    },
+    {
+      "id": "cta",
+      "kind": "cta",
+      "voice": "Learn Arabic from your lock screen — Daily Arabic, link in bio.",
+      "lines": [
+        "Learn Arabic",
+        "from your lock screen."
+      ],
+      "widget": {
+        "label": "DAILY ARABIC",
+        "arabic": "أَحَد",
+        "transliteration": "aḥad · one"
+      },
+      "widgetCue": "Daily",
+      "pill": "Link in bio",
+      "pillCue": "link",
+      "sfx": [
+        {
+          "at": "Daily",
+          "sound": "pop"
+        },
+        {
+          "at": "bio",
+          "sound": "chime"
+        }
+      ]
+    }
+  ],
+  "caption": "Both mean “one”. So why does the Qur’an say أَحَد (aḥad) and not وَاحِد (wāḥid)?\n\n• وَاحِد (wāḥid) — the one you count with, the first of a series.\n• أَحَد (aḥad) — one with no second and no parts: absolute, indivisible.\n\nThat’s why Sūrat al-Ikhlāṣ says قُلْ هُوَ اللَّهُ أَحَدٌ — “Say: He is Allah, the One.”\n\nThe usage rule: you say رَجُلٌ وَاحِدٌ (rajulun wāḥid) — “one man”. You never say رَجُلٌ أَحَدٌ. One vowel-length changes everything.\n\nLearn Arabic from your lock screen — Daily Arabic. Link in bio.\n\n#learnarabic #arabicwords #fusha #quranicarabic #arabicgrammar"
+}

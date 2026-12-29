@@ -97,7 +97,25 @@ export type PayoffSceneData = BaseScene & {
 export type QuoteSceneData = BaseScene & {
   kind: 'quote';
   lines: string[];
+  cues?: string[];
   arabic?: string;
+};
+
+export type ContrastSide = {
+  arabic: string;
+  transliteration?: string;
+  line: string;
+  cue?: string;
+  verdict?: 'right' | 'wrong';
+};
+
+export type ContrastSceneData = BaseScene & {
+  kind: 'contrast';
+  pill?: string;
+  first: ContrastSide;
+  second: ContrastSide;
+  footer?: string;
+  footerCue?: string;
 };
 
 export type CtaSceneData = BaseScene & {
@@ -126,6 +144,7 @@ export type StorySceneData =
   | PieceSceneData
   | PayoffSceneData
   | QuoteSceneData
+  | ContrastSceneData
   | CtaSceneData
   | ExampleSceneData;
 

@@ -75,7 +75,11 @@ const probeDuration = (file) => {
   return Number(result.stdout.trim());
 };
 
-const normalizeWord = (word) => word.toLowerCase().replace(/[^a-z0-9]/g, '');
+const normalizeWord = (word) =>
+  word
+    .toLowerCase()
+    .replace(/[\u064B-\u065F\u0670\u0640]/g, '')
+    .replace(/[^\p{L}\p{N}]/gu, '');
 
 const cueSeconds = (words, keyword, fallback) => {
   if (!keyword) return fallback;
