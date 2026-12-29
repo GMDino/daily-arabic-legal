@@ -106,12 +106,13 @@ anything else — unknown fields are ignored.
 | `teaser`  | `words: [{arabic, cue?}]`, `line`, `pill?`, `emphasis?` | Stacked hero words that pop on their cues and bob with a cycling highlight, then an English line + underline (3-word listicle hook) |
 | `word`    | `arabic`, `transliteration?`, `english?`, `englishCue?`, `syllables?`, `syllableCue?`, `breakAt?`, `note?` | Big word; syllable chips pop across the spoken `syllableCue` token (or the voice span) and tumble off on `breakAt`; `note` adds a draining countdown bar |
 | `root`    | `letters: [{arabic, name, cue}]`, `english`, `englishCue?` | Three giant root letters (RTL) stamp in on each `cue` word, names beneath, English after the last |
+| `lockscreen` | `words: [{arabic, transliteration?, english?, cue?}]`, `clock?`, `date?`, `widgetLabel?`, `hint?`, `pill?` | Phone lock-screen mock-up: the cream Daily Arabic widget cycles its word on each `cue` (wake flash + bounce) |
 | `pattern` | `root`, `arabic`, `transliteration?`, `english`, `englishCue?`, `piece: {arabic, english}`, `pieceCue?`, `slots?`, `lit?`, `pill?` | Root → arrow → formed word, coral piece pill, English, slots strip |
 | `piece`   | `previous: {arabic}`, `arabic`, `transliteration?`, `english`, `englishCue?`, `piece: {arabic, english}`, `slots?`, `lit?`, `pill?` | Ghosted previous word, new word stamps in, coral `+ نَا = we` pill, English, slots strip with the new slot lit |
 | `payoff`  | `arabic`, `transliteration?`, `chips: [{label, cue}]`, `stamp`, `stampCue?`, `english?`, `stampOffset?` | Word + chips pop on each cue + rotated coral stamp slams in on `stampCue` |
-| `quote`   | `lines: [string, string]`, `arabic?` (ghost letters) | Instrument Serif quote; each line rises on its first spoken word; second line italic |
+| `quote`   | `lines: [string, ...]`, `arabic?` (ghost letters), `size?` | Instrument Serif quote; each line rises on its first spoken word (matched in order); alternate lines italic |
 | `cta`     | `lines: [headline, subline]`, `widget?: {label, arabic, transliteration}`, `widgetCue?`, `pill?`, `pillCue?`, `handle?` | Headline + serif subline, lock-screen widget card, coral pill and handle |
-| `example` | `arabic`, `transliteration?`, `english?`, `pill?` | Simple example-sentence card (for word reels) |
+| `example` | `arabic`, `transliteration?`, `english?`, `englishCue?`, `gloss?: [{arabic, english, cue}]`, `pill?` | Example-sentence card; optional gloss chips pop on their `cue` words |
 
 `sfx` is a list of `{at, sound, offset?}` where `at` is `"start"`, `"end"` or a word from the
 spoken line, and `sound` is `tick`, `pop`, `chime` or `whoosh`. A `whoosh` is added automatically
