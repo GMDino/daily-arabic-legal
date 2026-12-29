@@ -751,9 +751,9 @@ export const OriginScene: React.FC<SceneProps<OriginSceneData>> = ({scene, timin
     <Center>
       {scene.pill ? <Kicker>{scene.pill}</Kicker> : null}
       <div style={{position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
-        <Halo size={680} />
+        <Halo size={640} />
         <div style={wordPop}>
-          <ArabicWord size={fitArabic(scene.arabic, 300, HEROW)} style={{transform: `scale(${breath})`}}>
+          <ArabicWord size={fitArabic(scene.arabic, 262, HEROW)} style={{transform: `scale(${breath})`}}>
             {scene.arabic}
           </ArabicWord>
         </div>
@@ -763,31 +763,31 @@ export const OriginScene: React.FC<SceneProps<OriginSceneData>> = ({scene, timin
         style={{
           ...arrowIn,
           fontFamily: fonts.latin,
-          fontSize: 48,
+          fontSize: 42,
           lineHeight: 1.15,
           color: colors.coral,
-          marginTop: 6,
+          marginTop: 2,
           transform: `translateY(${bob}px)`,
         }}
       >
         ↓
       </div>
       <div style={{...englishPop, position: 'relative', display: 'inline-block', marginTop: 2}}>
-        <EnglishLine size={118}>{scene.english}</EnglishLine>
+        <EnglishLine size={104}>{scene.english}</EnglishLine>
         <Underline delay={englishAt} />
       </div>
       <div
         style={{
           ...originRise,
-          marginTop: 42,
-          maxWidth: 900,
-          padding: '16px 34px',
-          borderRadius: 26,
+          marginTop: 28,
+          maxWidth: 920,
+          padding: '14px 28px',
+          borderRadius: 24,
           backgroundColor: 'rgba(255,255,255,0.82)',
           border: `2px solid ${colors.coralBorder}`,
           fontFamily: fonts.serif,
           fontStyle: 'italic',
-          fontSize: 46,
+          fontSize: 38,
           lineHeight: 1.2,
           color: colors.inkSoft,
         }}
