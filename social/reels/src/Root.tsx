@@ -4,25 +4,27 @@ import './fonts';
 import oneWordOneSentence from '../data/one-word-one-sentence.json';
 import word1A2Sprint from '../data/word-1-a2-sprint.json';
 import {DailyWordReel} from './reels/DailyWordReel';
-import {RootRevealReel} from './reels/RootRevealReel';
+import {StoryReel} from './reels/StoryReel';
 import {FPS, HEIGHT, WIDTH} from './theme';
-import {DailyWordData, dailyWordDuration, RootRevealData, rootRevealDuration} from './types';
+import {estimateStoryTiming} from './timing';
+import {DailyWordData, dailyWordDuration, StoryData, StoryProps} from './types';
 
-const rootRevealSample = oneWordOneSentence as RootRevealData;
+const storySample = oneWordOneSentence as StoryData;
+const storySampleProps: StoryProps = {...storySample, timing: estimateStoryTiming(storySample)};
 const dailyWordSample = word1A2Sprint as DailyWordData;
 
 export const RemotionRoot: React.FC = () => {
   return (
     <>
       <Composition
-        id="RootReveal"
-        component={RootRevealReel}
+        id="Story"
+        component={StoryReel}
         width={WIDTH}
         height={HEIGHT}
         fps={FPS}
-        durationInFrames={rootRevealDuration(rootRevealSample)}
-        defaultProps={rootRevealSample}
-        calculateMetadata={({props}) => ({durationInFrames: rootRevealDuration(props)})}
+        durationInFrames={storySampleProps.timing.durationInFrames}
+        defaultProps={storySampleProps}
+        calculateMetadata={({props}) => ({durationInFrames: props.timing.durationInFrames})}
       />
       <Composition
         id="DailyWord"

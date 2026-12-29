@@ -12,6 +12,9 @@ for (const [weight, file] of interWeights) {
   loadFont({family: 'Inter', url: staticFile(`fonts/${file}`), weight});
 }
 
+loadFont({family: 'Instrument Serif', url: staticFile('fonts/InstrumentSerif-Regular.ttf'), weight: '400', style: 'normal'});
+loadFont({family: 'Instrument Serif', url: staticFile('fonts/InstrumentSerif-Italic.ttf'), weight: '400', style: 'italic'});
+
 loadFont({
   family: 'Noto Naskh Arabic',
   url: staticFile('fonts/NotoNaskhArabic-Variable.ttf'),

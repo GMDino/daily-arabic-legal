@@ -1,54 +1,302 @@
 {
   "slug": "one-word-one-sentence",
-  "format": "root-reveal",
-  "posterFrame": 54,
-  "hook": {
-    "lines": ["This one Arabic word", "is a whole sentence."],
-    "word": "اِسْتَعْمَلْنَاهُ",
-    "transliteration": "istaʿmalnāhu",
-    "seconds": 4
+  "format": "story",
+  "title": "One Word = One Sentence",
+  "storyboard": "storyboards/one-word-one-sentence.md",
+  "posterFrame": 0,
+  "voice": {
+    "name": "en-US-GuyNeural",
+    "rate": "+10%",
+    "pitch": "+0Hz"
   },
-  "steps": [
+  "leadIn": 0.12,
+  "pauseAfter": 0.2,
+  "tail": 0.8,
+  "music": {
+    "file": "assets/music/daily-arabic-bed.mp3",
+    "volumeDb": -17,
+    "license": "Voice: edge-tts neural voice en-US-GuyNeural (free Microsoft Edge TTS). Music: \"Daily Arabic Bed\" — original instrumental generated in-house by scripts/audio/make_music.py, no third-party samples (CC0-dedicated). SFX: generated in-house by scripts/audio/make_sfx.py."
+  },
+  "scenes": [
     {
-      "label": "The root",
-      "arabic": "ع م ل",
-      "transliteration": "ʿ — m — l",
-      "english": "to do, to work",
-      "note": "Every Arabic word is built on a three-letter root.",
-      "seconds": 5
+      "id": "hook",
+      "kind": "hook",
+      "voice": "This Arabic word is a whole sentence.",
+      "pill": "One word",
+      "arabic": "اِسْتَعْمَلْنَاهُ",
+      "transliteration": "istaʿmalnāhu",
+      "line": "A whole sentence.",
+      "emphasis": "sentence",
+      "sfx": [
+        {
+          "at": "start",
+          "sound": "tick",
+          "offset": 0.02
+        },
+        {
+          "at": "sentence",
+          "sound": "pop"
+        }
+      ]
     },
     {
-      "label": "The pattern",
+      "id": "say",
+      "kind": "word",
+      "voice": "Say: is-tah-mal-naa-hoo. Watch it fall apart.",
+      "pill": "Say it",
+      "arabic": "اِسْتَعْمَلْنَاهُ",
+      "transliteration": "istaʿmalnāhu",
+      "syllables": [
+        "is",
+        "taʿ",
+        "mal",
+        "nā",
+        "hu"
+      ],
+      "syllableCue": "is-tah-mal-naa-hoo",
+      "breakAt": "apart",
+      "sfx": [
+        {
+          "at": "start",
+          "sound": "tick",
+          "offset": -0.05
+        },
+        {
+          "at": "apart",
+          "sound": "whoosh"
+        }
+      ]
+    },
+    {
+      "id": "root",
+      "kind": "root",
+      "voice": "Three letters hide inside: ayn, meem, laam.",
+      "pill": "The root",
+      "letters": [
+        {
+          "arabic": "ع",
+          "name": "ʿayn",
+          "cue": "ayn"
+        },
+        {
+          "arabic": "م",
+          "name": "mīm",
+          "cue": "meem"
+        },
+        {
+          "arabic": "ل",
+          "name": "lām",
+          "cue": "laam"
+        }
+      ],
+      "english": "to do, to work",
+      "sfx": [
+        {
+          "at": "ayn",
+          "sound": "tick"
+        },
+        {
+          "at": "meem",
+          "sound": "tick"
+        },
+        {
+          "at": "laam",
+          "sound": "tick"
+        },
+        {
+          "at": "laam",
+          "sound": "pop",
+          "offset": 0.4
+        }
+      ]
+    },
+    {
+      "id": "pattern",
+      "kind": "pattern",
+      "voice": "Wrap them in Form Ten: is-tah-mah-la. To use.",
+      "pill": "The pattern",
+      "root": "ع م ل",
       "arabic": "اِسْتَعْمَلَ",
       "transliteration": "istaʿmala",
       "english": "to use",
-      "piece": {"arabic": "اِسْتَفْعَلَ", "english": "form X pattern"},
-      "seconds": 5
+      "englishCue": "use",
+      "piece": {
+        "arabic": "اِسْتَفْعَلَ",
+        "english": "Form X"
+      },
+      "pieceCue": "Form",
+      "slots": [
+        "VERB",
+        "WE",
+        "IT"
+      ],
+      "lit": 1,
+      "sfx": [
+        {
+          "at": "start",
+          "sound": "tick",
+          "offset": 0.1
+        },
+        {
+          "at": "Form",
+          "sound": "pop"
+        },
+        {
+          "at": "use",
+          "sound": "tick"
+        }
+      ]
     },
     {
-      "label": "Add “we”",
+      "id": "add-na",
+      "kind": "piece",
+      "voice": "Add naa: we.",
+      "pill": "Add “we”",
+      "previous": {
+        "arabic": "اِسْتَعْمَلَ",
+        "transliteration": "istaʿmala"
+      },
       "arabic": "اِسْتَعْمَلْنَا",
       "transliteration": "istaʿmalnā",
       "english": "we used",
-      "piece": {"arabic": "نَا", "english": "we"},
-      "seconds": 5
+      "englishCue": "we",
+      "piece": {
+        "arabic": "نَا",
+        "english": "we"
+      },
+      "slots": [
+        "VERB",
+        "WE",
+        "IT"
+      ],
+      "lit": 2,
+      "sfx": [
+        {
+          "at": "start",
+          "sound": "tick",
+          "offset": 0.15
+        },
+        {
+          "at": "we",
+          "sound": "pop"
+        }
+      ]
     },
     {
-      "label": "Add “it”",
+      "id": "add-hu",
+      "kind": "piece",
+      "voice": "Add hoo: it.",
+      "pill": "Add “it”",
+      "previous": {
+        "arabic": "اِسْتَعْمَلْنَا",
+        "transliteration": "istaʿmalnā"
+      },
       "arabic": "اِسْتَعْمَلْنَاهُ",
       "transliteration": "istaʿmalnāhu",
       "english": "we used it",
-      "piece": {"arabic": "هُ", "english": "it"},
-      "note": "Verb, subject and object — one word.",
-      "seconds": 5
+      "englishCue": "it",
+      "piece": {
+        "arabic": "هُ",
+        "english": "it"
+      },
+      "slots": [
+        "VERB",
+        "WE",
+        "IT"
+      ],
+      "lit": 3,
+      "sfx": [
+        {
+          "at": "start",
+          "sound": "tick",
+          "offset": 0.15
+        },
+        {
+          "at": "it",
+          "sound": "pop"
+        }
+      ]
+    },
+    {
+      "id": "payoff",
+      "kind": "payoff",
+      "voice": "Verb, subject, object: one word.",
+      "arabic": "اِسْتَعْمَلْنَاهُ",
+      "transliteration": "istaʿmalnāhu",
+      "chips": [
+        {
+          "label": "VERB",
+          "cue": "Verb"
+        },
+        {
+          "label": "WE · SUBJECT",
+          "cue": "subject"
+        },
+        {
+          "label": "IT · OBJECT",
+          "cue": "object"
+        }
+      ],
+      "stamp": "A WHOLE SENTENCE",
+      "stampCue": "word",
+      "english": "we used it",
+      "sfx": [
+        {
+          "at": "Verb",
+          "sound": "tick"
+        },
+        {
+          "at": "subject",
+          "sound": "tick"
+        },
+        {
+          "at": "object",
+          "sound": "tick"
+        },
+        {
+          "at": "word",
+          "sound": "chime"
+        }
+      ]
+    },
+    {
+      "id": "reframe",
+      "kind": "quote",
+      "voice": "Once you see the root, long words stop being long.",
+      "lines": [
+        "Once you see the root,",
+        "long words stop being long."
+      ],
+      "arabic": "ع م ل"
+    },
+    {
+      "id": "cta",
+      "kind": "cta",
+      "voice": "Learn Arabic from your lock screen — Daily Arabic, link in bio.",
+      "lines": [
+        "Learn Arabic",
+        "from your lock screen."
+      ],
+      "widget": {
+        "label": "DAILY ARABIC",
+        "arabic": "طَائِرَة",
+        "transliteration": "ṭā'ira · airplane"
+      },
+      "widgetCue": "Daily",
+      "pill": "Link in bio",
+      "pillCue": "link",
+      "handle": "@dailyarabicapp",
+      "sfx": [
+        {
+          "at": "Daily",
+          "sound": "pop"
+        },
+        {
+          "at": "bio",
+          "sound": "chime"
+        }
+      ]
     }
   ],
-  "outro": {
-    "headline": ["One word.", "A whole sentence."],
-    "cta": "Tap any word in Daily Arabic to see its root and level.",
-    "linkLabel": "Link in bio",
-    "tagline": "Learn Arabic from your lock screen.",
-    "seconds": 6
-  },
-  "caption": "This one Arabic word is a whole sentence: اِسْتَعْمَلْنَاهُ (istaʿmalnāhu) — “we used it”.\n\nPeel it apart:\n\n1. ع-م-ل — the root: to do, to work.\n2. اِسْتَعْمَلَ (istaʿmala) — form X of the root: to use.\n3. + نَا (nā) — “we” → اِسْتَعْمَلْنَا (istaʿmalnā) — we used.\n4. + هُ (hu) — “it” → اِسْتَعْمَلْنَاهُ (istaʿmalnāhu) — we used it.\n\nVerb, subject and object in a single word. Once you can see the root, long Arabic words stop being long.\n\nTap any word in Daily Arabic to see its root and level. Link in bio.\n\n#learnarabic #arabic #fusha #arabicvocabulary"
+  "caption": "One Arabic word is a whole sentence: اِسْتَعْمَلْنَاهُ (istaʿmalnāhu) — “we used it”.\n\nPeel it apart:\n1. ع-م-ل — the root: to do, to work.\n2. اِسْتَعْمَلَ (istaʿmala) — Form X of the root: to use.\n3. + نَا (nā) — “we” → اِسْتَعْمَلْنَا — we used.\n4. + هُ (hu) — “it” → اِسْتَعْمَلْنَاهُ — we used it.\n\nVerb + subject + object, all in one word. Once you see the root, long words stop being long.\n\nLearn Arabic from your lock screen — Daily Arabic. Link in bio.\n\n#learnarabic #arabicwords #fusha #arabicvocabulary #arabicgrammar"
 }

@@ -1,195 +1,184 @@
-# Daily Arabic — Instagram reel pipeline
+# Daily Arabic — reel kit
 
-A small [Remotion](https://www.remotion.dev) project that turns a JSON data file into a
-1080×1920, 30 fps, H.264 reel for **@dailyarabicapp**, plus a poster frame and a caption.
+A [Remotion](https://www.remotion.dev) + Python toolchain that turns a storyboard and a JSON data
+file into a finished, narrated 1080×1920 reel for **@dailyarabicapp**: neural voiceover, a music bed,
+sound effects timed to the words, kinetic typography with whip-pan transitions, a warm film grade,
+an AAC audio track, a caption file and a poster frame.
 
-Two reel formats are supported:
+It is **storyboard-first**: the script and storyboard are written in Markdown before any render
+(see `storyboards/one-word-one-sentence.md`), and the edit is cut to the voice's word-level timings.
 
-| `format`      | Composition  | What it renders                                                               |
-| ------------- | ------------ | ----------------------------------------------------------------------------- |
-| `root-reveal` | `RootReveal` | "One word = one sentence" — root → pattern → suffixes, ~30 s                  |
-| `daily-word`  | `DailyWord`  | 7-second daily word: word → meaning → example → "Word N of your … sprint" CTA |
+Two shiny formats are supported:
 
-Everything is text-first: cream `#FFF8F0` background, coral `#E8543F` accents, Arabic in
-Noto Naskh Arabic with full harakat, Latin in Inter. Audio is silent — add trending audio in
-the Instagram app when posting.
+| `format`     | Composition | What it renders                                                                 |
+| ------------ | ----------- | ------------------------------------------------------------------------------- |
+| `story`      | `Story`     | Narrated, scene-based reel. Scenes are voice lines + a visual kind (see below). |
+| `daily-word` | `DailyWord` | Silent 7-second daily word (word → meaning → example → comment CTA).            |
+
+## Requirements
+
+- Node 20+ and pnpm (Windows, macOS or Linux), ffmpeg + ffprobe on the PATH.
+- For narrated `story` reels: Python 3.10+ with the audio extras:
+
+  ```bash
+  pnpm setup:audio          # pip install --user edge-tts faster-whisper
+  ```
+
+  `edge-tts` (free Microsoft neural voices) needs internet for the voice synthesis; Whisper runs
+  locally (first run downloads the small `base.en` model, ~140 MB). Remotion's headless Chrome
+  downloads on the first render.
 
 ## Quick start
 
 ```bash
 cd social/reels
 pnpm install
-pnpm reel one-word-one-sentence     # renders data/one-word-one-sentence.json
-pnpm reel word-1-a2-sprint          # renders data/word-1-a2-sprint.json
+pnpm reel one-word-one-sentence     # full narrated pipeline (voice → mix → motion → grade)
+pnpm reel word-1-a2-sprint          # silent 7 s daily-word template
 ```
 
-The first render downloads Remotion's headless Chrome (~130 MB) into the user cache; after
-that renders are offline.
+Each run writes three files (default `renders/`, git-ignored; `--out=<dir>` to send them elsewhere):
 
-## Making a new reel
+- `<slug>.mp4` — H.264 1080×1920 @ 30 fps + AAC 48 kHz stereo
+- `<slug>-poster.jpg` — the graded poster frame (`posterFrame`, default 0)
+- `<slug>-caption.txt` — the `caption` field, plus the music/voice licence line
 
-1. Copy one of the files in `data/` to `data/<slug>.json` and edit the content and the
-   `caption`. The `slug` is the output file name.
-2. Run:
+Flags for `story` reels: `--reuse-audio` (reuse the previous voice/whisper/mix build while you
+iterate on visuals), `--poster-frame=<n>`, `--out=<dir>`. For `daily-word`: `--no-video`,
+`--no-poster`, `--poster-frame=<n>`, `--out=<dir>`.
 
-```bash
-pnpm reel <slug>
-```
+## Making a new narrated reel (the loop)
 
-That is the whole loop — no code changes. `pnpm reel data/homework.json` also works with a
-path. Use `pnpm reel <slug> --out=<dir>` to send the output somewhere else.
+1. **Write the storyboard** in `storyboards/<slug>.md` — a table of beat / spoken line /
+   on-screen / asset-or-tool, then the numbered spoken script. Keep it 25–35 s, one idea, a hook
+   in the first second, payoff before ~22 s, spoken CTA last. See
+   `storyboards/one-word-one-sentence.md` for the template.
+2. **Add the data file** `data/<slug>.json` (copy an existing one). The `voice` text is what the
+   narrator says (write Arabic words phonetically, e.g. `is-tah-mal-naa-hoo`); the visual fields
+   are what appears on screen. `sfx[].at` / `*Cue` fields name a word from the spoken line and the
+   reveal lands on that exact word.
+3. **Render**:
 
-Every run writes three files (default: `renders/`, which is git-ignored):
+   ```bash
+   pnpm reel <slug>
+   ```
 
-- `<slug>.mp4` — H.264, 1080×1920, 30 fps, CRF 16, yuv420p
-- `<slug>-poster.jpg` — the still from `posterFrame` (override with `--poster-frame=<n>`)
-- `<slug>-caption.txt` — the `caption` field from the data file
+   The pipeline: edge-tts voiceover (word boundaries) → faster-whisper word timings → scene
+   timeline from the measured line lengths → ffmpeg mix (voice + ducked music bed + SFX, loudnorm
+   −16 LUFS) → Remotion `Story` render → ffmpeg warm grade + AAC mux → poster + caption.
 
-Other flags: `--no-video` (poster + caption only), `--no-poster`.
-
-Per-reel npm scripts are also defined for the two shipped reels:
-`pnpm render:one-word-one-sentence` and `pnpm render:word-1-a2-sprint`.
-
-## Data formats
-
-### `root-reveal` — one word peeled apart
+### `story` data schema
 
 ```jsonc
 {
-  "slug": "one-word-one-sentence",
-  "format": "root-reveal",
-  "posterFrame": 54,
-  "hook": {
-    "lines": ["This one Arabic word", "is a whole sentence."],
-    "word": "اِسْتَعْمَلْنَاهُ",
-    "transliteration": "istaʿmalnāhu",
-    "seconds": 4
+  "slug": "one-word-one-sentence",         // output file name
+  "format": "story",
+  "title": "One Word = One Sentence",
+  "storyboard": "storyboards/one-word-one-sentence.md",
+  "posterFrame": 0,                         // frame for the poster (0 = designed first frame)
+  "voice": {"name": "en-US-GuyNeural", "rate": "+10%", "pitch": "+0Hz"},
+  "leadIn": 0.12,                           // silence before each line (s)
+  "pauseAfter": 0.2,                        // gap after each scene's line (s)
+  "tail": 0.8,                              // hold after the last line (s)
+  "music": {
+    "file": "assets/music/daily-arabic-bed.mp3",
+    "volumeDb": -17,                        // bed level before side-chain ducking
+    "license": "…"                          // appended to the caption file
   },
-  "steps": [
-    {
-      "label": "The root",                 // pill: "Step 1 of 4 · THE ROOT"
-      "arabic": "ع م ل",
-      "transliteration": "ʿ — m — l",
-      "english": "to do, to work",
-      "note": "Every Arabic word is built on a three-letter root.",
-      "seconds": 5
-    },
-    {
-      "label": "The pattern",
-      "arabic": "اِسْتَعْمَلَ",
-      "transliteration": "istaʿmala",
-      "english": "to use",
-      "piece": {"arabic": "اِسْتَفْعَلَ", "english": "form X pattern"},  // optional pill
-      "seconds": 5
-    }
-    // …1–4 steps in total
-  ],
-  "outro": {
-    "headline": ["One word.", "A whole sentence."],
-    "cta": "Tap any word in Daily Arabic to see its root and level.",
-    "linkLabel": "Link in bio",
-    "tagline": "Learn Arabic from your lock screen.",
-    "seconds": 6
-  },
-  "caption": "Caption text for the post…"
+  "scenes": [ /* see scene kinds below */ ],
+  "caption": "Post caption…"
 }
 ```
 
-Total duration = `hook.seconds` + each `step.seconds` + `outro.seconds`. The trail at the
-bottom of each step is built from earlier steps' `arabic`, so the "peel" reads left to
-right automatically.
+Every scene needs `id`, `kind`, `voice` and optionally `sfx`. A scene may also carry `notes` or
+anything else — unknown fields are ignored.
 
-### `daily-word` — the 7-second word reel
+#### Scene kinds
 
-```jsonc
-{
-  "slug": "word-1-a2-sprint",
-  "format": "daily-word",
-  "posterFrame": 60,
-  "seriesLabel": "A2 SPRINT",
-  "index": 1,
-  "word": {
-    "arabic": "طَائِرَة",
-    "transliteration": "ṭā'ira",
-    "english": "airplane",
-    "detail": "noun · feminine · plural طَائِرَات"   // optional
-  },
-  "example": {
-    "arabic": "الطَّائِرَةُ سَرِيعَةٌ",
-    "transliteration": "aṭ-ṭā'iratu sarīʿatun",
-    "english": "The airplane is fast."
-  },
-  "outro": {
-    "headline": ["Word 1 of your", "A2 sprint"],
-    "cta": "Comment if you'd use it"
-  },
-  "beats": {"word": 1, "meaning": 2, "example": 2, "outro": 2},
-  "caption": "Caption text for the post…"
-}
-```
+| `kind`    | Fields | Renders |
+| --------- | ------ | ------- |
+| `hook`    | `arabic`, `transliteration?`, `line`, `pill?`, `emphasis?` (word) | Poster-ready claim: pill, giant Arabic word with halo, translit, English line + coral underline that sweeps on `emphasis` |
+| `word`    | `arabic`, `transliteration?`, `english?`, `englishCue?`, `pill?`, `syllables?`, `syllableCue?`, `breakAt?` | Big word; optional syllable chips pop across the spoken `syllableCue` token and tumble off on `breakAt` |
+| `root`    | `letters: [{arabic, name, cue}]`, `english`, `pill?` | Three root tiles (RTL) stamp in on each `cue` word, names under, English after the last |
+| `pattern` | `root`, `arabic`, `transliteration?`, `english`, `englishCue?`, `piece: {arabic, english}`, `pieceCue?`, `slots?`, `lit?`, `pill?` | Root → arrow → formed word, coral piece pill, English, slots strip |
+| `piece`   | `previous: {arabic}`, `arabic`, `transliteration?`, `english`, `englishCue?`, `piece: {arabic, english}`, `slots?`, `lit?`, `pill?` | Ghosted previous word, new word stamps in, coral `+ نَا = we` pill, English, slots strip with the new slot lit |
+| `payoff`  | `arabic`, `transliteration?`, `chips: [{label, cue}]`, `stamp`, `stampCue?`, `english?`, `stampOffset?` | Word + chips pop on each cue + rotated coral stamp slams in on `stampCue` |
+| `quote`   | `lines: [string, string]`, `arabic?` (ghost letters) | Instrument Serif quote; each line rises on its first spoken word; second line italic |
+| `cta`     | `lines: [headline, subline]`, `widget?: {label, arabic, transliteration}`, `widgetCue?`, `pill?`, `pillCue?`, `handle?` | Headline + serif subline, lock-screen widget card, coral pill and handle |
+| `example` | `arabic`, `transliteration?`, `english?`, `pill?` | Simple example-sentence card (for word reels) |
 
-`beats` are seconds: the word alone for `word`s, transliteration + English added for
-`meaning`s, the example sentence for `example`s, the CTA for `outro`s. The default
-`1 + 2 + 2 + 2` gives the 7-second format.
+`sfx` is a list of `{at, sound, offset?}` where `at` is `"start"`, `"end"` or a word from the
+spoken line, and `sound` is `tick`, `pop`, `chime` or `whoosh`. A `whoosh` is added automatically
+on every scene boundary for the whip-pan transition.
+
+### Voice choices
+
+Free edge-tts neural voices: `en-US-GuyNeural` (calm US male — the flagship), `en-US-AriaNeural`
+warm female, `en-GB-RyanNeural` British male. Arabic pronunciation is written phonetically in the
+`voice` field while the on-screen transliteration stays accurate.
+
+## Timing
+
+- **edge-tts word boundaries** give the exact start/duration of every spoken word in the
+  synthesised audio; the timeline (`build/<slug>/props.json`) stores them per scene.
+- **faster-whisper** (`base.en`) transcribes each voice line independently with word timestamps;
+  stored alongside as `whisper` in the timing JSON.
+- Components resolve cues with `cueFrame(timing.words, "sentence")`; the mix resolves SFX cues
+  with the same rule, so sound and picture hit the same frame.
+- Scene timing is derived from the measured line durations: `leadIn + voFrames + pauseAfter`
+  (the last scene uses `tail`).
+
+## Assets
+
+- `public/fonts/` — Noto Naskh Arabic (variable, OFL, Arabic + harakat), Inter 400–700 (OFL),
+  Instrument Serif regular + italic (OFL). All vendored so renders are offline.
+- `assets/sfx/{tick,pop,chime,whoosh}.wav` and `assets/music/daily-arabic-bed.mp3` are generated
+  in-house — no third-party samples, CC0-dedicated. Regenerate with `pnpm audio:assets`
+  (`scripts/audio/make_sfx.py`, `scripts/audio/make_music.py`).
+
+Arabic rules (unchanged): every Arabic element is `dir="rtl" lang="ar"`, whole strings only
+(never split into letter boxes), harakat kept, no letter-spacing on Arabic, `fitArabic()`
+auto-scales long words to the 904 px safe width.
 
 ## Preview in the browser
 
 ```bash
-pnpm studio
+pnpm studio                    # the two shipped reels with estimated timing
 ```
 
-Remotion Studio opens with both compositions loaded from the two shipped data files. To
-preview a different data file, paste its JSON into the Studio "Input props" panel (or
-temporarily point `defaultProps` in `src/Root.tsx` at it).
-
-## Typecheck
+For the real timing and audio of a rendered reel, use the build folder:
 
 ```bash
-pnpm typecheck
+pnpm exec remotion render Story out/frames --props=build/one-word-one-sentence/props.json --frames=0,60,120
 ```
 
-## Fonts and Arabic rendering
-
-Both faces are vendored in `public/fonts/` so renders need no network:
-
-- **Noto Naskh Arabic** (variable 400–700, OFL) — `NotoNaskhArabic-Variable.ttf`
-- **Inter** 400 / 500 / 600 / 700 (OFL) — `Inter-*.woff2`
-
-Licences sit next to the files: `OFL-NotoNaskhArabic.txt`, `OFL-Inter.txt`.
-
-Arabic correctness rules used throughout:
-
-- Every Arabic element has `dir="rtl"` and `lang="ar"`. Words are always rendered as whole
-  strings, never split into per-letter spans, so letters keep their joined forms and harakat
-  stay attached.
-- Text is never uppercased or letter-spaced in Arabic (both happen only to Latin labels).
-- Long words auto-fit: `fitArabic()` in `src/components/arabic.ts` estimates the rendered
-  width from the number of base letters (ignoring harakat) and scales the font to the safe
-  width so nothing overflows 1080 px.
-- The Latin stack falls back to Noto Naskh Arabic for transliteration marks (ʿ, ā, ṭ, ī).
-
-## Layout
-
-Safe area: 88 px side margins, top bar at 96 px, bottom tagline at 104 px. That leaves room
-for Instagram's UI on top of the reel.
+## Project layout
 
 ```
 social/reels/
-├─ data/                    one JSON file per reel
-├─ public/fonts/            vendored fonts + OFL licences
-├─ scripts/render.mjs       bundle → render MP4 + poster + caption
+├─ data/                     one JSON per reel
+├─ storyboards/              one Markdown storyboard per reel
+├─ assets/                   generated music bed + SFX
+├─ build/                    per-reel intermediates (voice, whisper, audio, raw render) — git-ignored
+├─ public/fonts/             vendored fonts + OFL licences
+├─ scripts/
+│  ├─ render.mjs             orchestrator: pnpm reel <slug>
+│  └─ audio/
+│     ├─ tts.py              edge-tts voice + word boundaries
+│     ├─ align.py            faster-whisper word timestamps
+│     ├─ make_music.py       original music bed
+│     └─ make_sfx.py         tick / pop / chime / whoosh
 ├─ src/
-│  ├─ Root.tsx              registers the RootReveal and DailyWord compositions
-│  ├─ fonts.ts              loads the vendored fonts
-│  ├─ theme.ts              brand colours, fonts, 1080×1920 @ 30 fps
-│  ├─ types.ts              data schema + duration maths
-│  ├─ components/           BrandFrame, Pill, Enter/SceneFade, fitArabic
-│  └─ reels/                RootRevealReel.tsx, DailyWordReel.tsx
-└─ renders/                 default output folder (git-ignored)
+│  ├─ Root.tsx               registers the Story and DailyWord compositions
+│  ├─ timing.ts              cue helpers + Studio fallback timing
+│  ├─ types.ts               data schema + duration maths
+│  ├─ components/            BrandFrame (+ animated backdrop), Pill, WhipPan
+│  └─ reels/                 StoryReel.tsx, StoryScenes.tsx, DailyWordReel.tsx
+└─ renders/                  default output folder (git-ignored)
 ```
 
 ## Notes
 
 - Remotion is free for individuals and small teams; see remotion.dev/license.
-- `pnpm install` on pnpm 10 may warn that esbuild's build script was ignored. Rendering
-  works regardless (esbuild's platform binary is installed as an optional dependency).
+- The `daily-word` format is a silent 7-second template (no narration); add trending audio in
+  Instagram when posting it.

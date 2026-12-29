@@ -12,6 +12,7 @@ export const colors = {
 export const fonts = {
   arabic: '"Noto Naskh Arabic", serif',
   latin: 'Inter, "Noto Naskh Arabic", sans-serif',
+  serif: '"Instrument Serif", Georgia, serif',
 };
 
 export const FPS = 30;
