@@ -30,7 +30,7 @@ const Center: React.FC<{children: React.ReactNode}> = ({children}) => (
       alignItems: 'center',
       justifyContent: 'center',
       textAlign: 'center',
-      padding: `200px ${SAFE_X - 20}px 210px`,
+      padding: `180px ${SAFE_X - 20}px 340px`,
     }}
   >
     {children}
@@ -153,7 +153,7 @@ const PiecePill: React.FC<{piece: {arabic: string; english: string}; delay: numb
         display: 'flex',
         alignItems: 'center',
         gap: 18,
-        marginTop: 30,
+        marginTop: 22,
         padding: '12px 38px',
         borderRadius: 999,
         backgroundColor: colors.coral,
@@ -182,7 +182,7 @@ const Slots: React.FC<{slots: string[]; lit: number; popIndex?: number; popDelay
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   return (
-    <div style={{display: 'flex', gap: 12, marginTop: 34}}>
+    <div style={{display: 'flex', gap: 12, marginTop: 24}}>
       {slots.map((slot, i) => {
         const on = i < lit;
         const isNew = i === popIndex;
@@ -223,7 +223,7 @@ const Countdown: React.FC<{label: string; startFrame: number; endFrame: number}>
     extrapolateRight: 'clamp',
   });
   return (
-    <div style={{marginTop: 42, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 14}}>
+    <div style={{marginTop: 34, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 14}}>
       <div
         style={{
           fontFamily: fonts.latin,
@@ -435,7 +435,7 @@ export const PatternScene: React.FC<SceneProps<PatternSceneData>> = ({scene, tim
       </div>
       {scene.transliteration ? <Translit style={{marginTop: -4}}>{scene.transliteration}</Translit> : null}
       <PiecePill piece={scene.piece} delay={pieceAt} />
-      <div style={{...englishRise, marginTop: 24}}>
+      <div style={{...englishRise, marginTop: 18}}>
         <EnglishLine size={86}>{scene.english}</EnglishLine>
       </div>
       {scene.slots ? (
@@ -472,7 +472,7 @@ export const PieceScene: React.FC<SceneProps<PieceSceneData>> = ({scene, timing}
       </div>
       {scene.transliteration ? <Translit style={{marginTop: -4}}>{scene.transliteration}</Translit> : null}
       <PiecePill piece={scene.piece} delay={pieceAt} />
-      <div style={{...englishRise, marginTop: 22}}>
+      <div style={{...englishRise, marginTop: 16}}>
         <EnglishLine size={86}>{scene.english}</EnglishLine>
       </div>
       {scene.slots ? (
@@ -540,7 +540,7 @@ export const PayoffScene: React.FC<SceneProps<PayoffSceneData>> = ({scene, timin
           />
         ))}
       </div>
-      <div style={{height: 142, marginTop: 30, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
+      <div style={{height: 140, marginTop: 22, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
         {stampF >= 0 ? (
           <div
             style={{
@@ -578,8 +578,8 @@ const QuoteLine: React.FC<{text: string; delay: number; italic?: boolean}> = ({t
         ...rise,
         fontFamily: fonts.serif,
         fontStyle: italic ? 'italic' : 'normal',
-        fontSize: 122,
-        lineHeight: 1.08,
+        fontSize: 104,
+        lineHeight: 1.1,
         letterSpacing: '-0.01em',
         color: colors.ink,
         whiteSpace: 'nowrap',
