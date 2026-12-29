@@ -6,12 +6,12 @@
   "posterFrame": 0,
   "voice": {
     "name": "en-US-AndrewMultilingualNeural",
-    "rate": "+8%",
+    "rate": "+18%",
     "pitch": "+0Hz"
   },
-  "leadIn": 0.12,
-  "pauseAfter": 0.22,
-  "tail": 0.8,
+  "leadIn": 0.1,
+  "pauseAfter": 0.17,
+  "tail": 0.7,
   "music": {
     "file": "assets/music/daily-arabic-bed.mp3",
     "volumeDb": -17,
@@ -21,7 +21,7 @@
     {
       "id": "hook",
       "kind": "hook",
-      "voice": "Both mean one. Miss the difference, and you'll misread the Quran. Twenty seconds. Why أَحَد, not وَاحِد?",
+      "voice": "Twenty seconds, both mean one — miss it, and you'll misread the Quran. Why أَحَد, not وَاحِد?",
       "pill": "Both mean “one”",
       "arabic": "أَحَد",
       "transliteration": "aḥad",
@@ -42,7 +42,7 @@
     {
       "id": "wahid",
       "kind": "word",
-      "voice": "Start with وَاحِد. It's the one you count with — one, two, three. The first of a series.",
+      "voice": "وَاحِد is the one you count with: one, two, three. The first of a series.",
       "pill": "Wāḥid · the counted one",
       "arabic": "وَاحِد",
       "transliteration": "wāḥid",
@@ -68,7 +68,7 @@
     {
       "id": "ahad",
       "kind": "payoff",
-      "voice": "أَحَد is different: one with no second, no parts. Absolute. Indivisible.",
+      "voice": "أَحَد is one with no second, no parts — absolute, indivisible.",
       "arabic": "أَحَد",
       "transliteration": "aḥad",
       "chips": [
@@ -101,21 +101,21 @@
     {
       "id": "verse",
       "kind": "quote",
-      "voice": "That's why Surat al-Ikhlaas — four verses, and its first is only four words — says: قُلْ هُوَ اللَّهُ أَحَدٌ. Say: He is Allah, the One.",
+      "voice": "Surat al-Ikhlaas: four verses, four words in the first — قُلْ هُوَ اللَّهُ أَحَدٌ.",
       "lines": [
         "“Say: He is Allah —",
         "the One.”"
       ],
       "cues": [
-        "Say",
-        "One"
+        "first",
+        "أَحَدٌ"
       ],
       "arabic": "أَحَد"
     },
     {
       "id": "rule",
       "kind": "contrast",
-      "voice": "Try one man: رَجُلٌ وَاحِدٌ. Now swap it: رَجُلٌ أَحَدٌ — never. Because أَحَد has no second to count.",
+      "voice": "You say رَجُلٌ وَاحِدٌ — one man. But رَجُلٌ أَحَدٌ — never.",
       "pill": "The rule",
       "first": {
         "arabic": "رَجُلٌ وَاحِدٌ",
@@ -132,7 +132,7 @@
         "verdict": "wrong"
       },
       "footer": "wāḥid counts · aḥad is absolute",
-      "footerCue": "count",
+      "footerCue": "never",
       "sfx": [
         {
           "at": "وَاحِدٌ",

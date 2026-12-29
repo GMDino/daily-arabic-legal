@@ -14,7 +14,7 @@ import edge_tts
 
 async def synth_line(text, voice, rate, pitch, out_path):
     last_error = None
-    for attempt in range(5):
+    for attempt in range(6):
         try:
             communicate = edge_tts.Communicate(text, voice, rate=rate, pitch=pitch, boundary="WordBoundary")
             words = []
@@ -35,7 +35,7 @@ async def synth_line(text, voice, rate, pitch, out_path):
             raise RuntimeError("edge-tts returned no audio")
         except Exception as error:  # the service occasionally drops a connection mid-synthesis
             last_error = error
-            await asyncio.sleep(1.5)
+            await asyncio.sleep(2.0)
     raise RuntimeError(f"edge-tts failed for {out_path}: {last_error}")
 
 
