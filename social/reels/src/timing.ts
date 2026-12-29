@@ -1,7 +1,11 @@
 import {FPS} from './theme';
 import {SceneTiming, StoryData, StoryTiming, WordTiming} from './types';
 
-export const normalizeWord = (word: string) => word.toLowerCase().replace(/[^a-z0-9]/g, '');
+export const normalizeWord = (word: string) =>
+  word
+    .toLowerCase()
+    .replace(/[ً-ٰٟ]/g, '')
+    .replace(/[^\p{L}\p{N}]/gu, '');
 
 export const cueSeconds = (words: WordTiming[], keyword: string | undefined, fallback: number): number => {
   if (!keyword) return fallback;
