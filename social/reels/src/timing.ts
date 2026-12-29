@@ -24,13 +24,14 @@ export const estimateStoryTiming = (data: StoryData): StoryTiming => {
   const tail = Math.round((data.tail ?? 0.9) * FPS);
   let cursor = 0;
   const scenes: SceneTiming[] = data.scenes.map((scene, i) => {
-    const voSeconds = estimateLineSeconds(scene.voice);
+    const sceneText = typeof scene.voice === 'string' ? scene.voice : scene.voice.map((s) => s.text).join(' ');
+    const voSeconds = estimateLineSeconds(sceneText);
     const voFrames = Math.ceil(voSeconds * FPS);
     const isLast = i === data.scenes.length - 1;
     const durationInFrames = leadIn + voFrames + (isLast ? tail : pause);
     const from = cursor;
     cursor += durationInFrames;
-    const tokens = scene.voice.split(/\s+/).filter(Boolean);
+    const tokens = sceneText.split(/\s+/).filter(Boolean);
     const words: WordTiming[] = tokens.map((w, k) => ({
       w,
       t: (leadIn / FPS) + (k / tokens.length) * voSeconds,

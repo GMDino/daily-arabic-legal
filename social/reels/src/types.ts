@@ -22,10 +22,25 @@ export type SfxName = 'whoosh' | 'tick' | 'pop' | 'chime';
 
 export type SfxCue = {at: string; sound: SfxName; offset?: number};
 
+export type VoiceSegment = {
+  text: string;
+  name?: string;
+  rate?: string;
+  pitch?: string;
+};
+
 type BaseScene = {
   id: string;
-  voice: string;
+  voice: string | VoiceSegment[];
   sfx?: SfxCue[];
+};
+
+export type TeaserSceneData = BaseScene & {
+  kind: 'teaser';
+  pill?: string;
+  words: Array<{arabic: string; cue?: string}>;
+  line: string;
+  emphasis?: string;
 };
 
 export type HookSceneData = BaseScene & {
@@ -120,6 +135,7 @@ export type ExampleSceneData = BaseScene & {
 
 export type StorySceneData =
   | HookSceneData
+  | TeaserSceneData
   | WordSceneData
   | RootSceneData
   | PatternSceneData
@@ -136,6 +152,7 @@ export type StoryData = {
   storyboard?: string;
   posterFrame?: number;
   voice: {name: string; rate?: string; pitch?: string};
+  chrome?: {watermark?: string};
   leadIn?: number;
   pauseAfter?: number;
   tail?: number;

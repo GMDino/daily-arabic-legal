@@ -24,6 +24,26 @@ export const TopBar: React.FC = () => (
   </div>
 );
 
+export const Watermark: React.FC<{text: string}> = ({text}) => (
+  <div
+    style={{
+      position: 'absolute',
+      top: '75%',
+      left: 0,
+      right: 0,
+      textAlign: 'center',
+      transform: 'translateY(-50%)',
+      fontFamily: fonts.latin,
+      fontWeight: 500,
+      fontSize: 30,
+      letterSpacing: '0.02em',
+      color: 'rgba(43, 32, 27, 0.36)',
+    }}
+  >
+    {text}
+  </div>
+);
+
 export const BottomTagline: React.FC<{text: string}> = ({text}) => (
   <div
     style={{
