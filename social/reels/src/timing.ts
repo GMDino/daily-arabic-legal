@@ -1,7 +1,11 @@
 import {FPS} from './theme';
 import {SceneTiming, StoryData, StoryTiming, WordTiming} from './types';
 
-export const normalizeWord = (word: string) => word.toLowerCase().replace(/[^a-z0-9]/g, '');
+export const normalizeWord = (word: string) =>
+  word
+    .toLowerCase()
+    .replace(/[ً-ٰٟ]/g, '')
+    .replace(/[^\p{L}\p{N}]/gu, '');
 
 export const cueSeconds = (words: WordTiming[], keyword: string | undefined, fallback: number): number => {
   if (!keyword) return fallback;
@@ -24,14 +28,13 @@ export const estimateStoryTiming = (data: StoryData): StoryTiming => {
   const tail = Math.round((data.tail ?? 0.9) * FPS);
   let cursor = 0;
   const scenes: SceneTiming[] = data.scenes.map((scene, i) => {
-    const sceneText = typeof scene.voice === 'string' ? scene.voice : scene.voice.map((s) => s.text).join(' ');
-    const voSeconds = estimateLineSeconds(sceneText);
+    const voSeconds = estimateLineSeconds(scene.voice);
     const voFrames = Math.ceil(voSeconds * FPS);
     const isLast = i === data.scenes.length - 1;
     const durationInFrames = leadIn + voFrames + (isLast ? tail : pause);
     const from = cursor;
     cursor += durationInFrames;
-    const tokens = sceneText.split(/\s+/).filter(Boolean);
+    const tokens = scene.voice.split(/\s+/).filter(Boolean);
     const words: WordTiming[] = tokens.map((w, k) => ({
       w,
       t: (leadIn / FPS) + (k / tokens.length) * voSeconds,

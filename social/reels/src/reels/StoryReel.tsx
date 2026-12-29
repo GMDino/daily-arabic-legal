@@ -1,15 +1,15 @@
 import React from 'react';
 import {AbsoluteFill, Sequence} from 'remotion';
-import {AnimatedBackdrop, TopBar, Watermark} from '../components/BrandFrame';
+import {AnimatedBackdrop, Watermark} from '../components/BrandFrame';
 import {WhipPan} from '../components/WhipPan';
 import {StoryProps} from '../types';
 import {SceneView} from './StoryScenes';
 
-export const StoryReel: React.FC<StoryProps> = ({scenes, timing, chrome}) => {
+export const StoryReel: React.FC<StoryProps> = ({scenes, timing}) => {
   return (
     <AbsoluteFill>
       <AnimatedBackdrop />
-      {chrome?.watermark ? <Watermark text={chrome.watermark} /> : <TopBar />}
+      <Watermark />
       {scenes.map((scene, i) => {
         const t = timing.scenes[i];
         if (!t) {

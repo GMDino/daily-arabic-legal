@@ -7,10 +7,10 @@
   "voice": {
     "name": "en-US-AvaMultilingualNeural",
     "rate": "+12%",
-    "pitch": "+0Hz"
-  },
-  "chrome": {
-    "watermark": "@dailyarabicapp"
+    "pitch": "+0Hz",
+    "arabicName": "ar-SA-ZariyahNeural",
+    "arabicRate": "-10%",
+    "arabicPitch": "+0Hz"
   },
   "leadIn": 0.12,
   "pauseAfter": 0.18,
@@ -68,20 +68,11 @@
     {
       "id": "ghurba",
       "kind": "hook",
-      "voice": [
-        {
-          "text": "غُرْبَة",
-          "name": "ar-SA-ZariyahNeural",
-          "rate": "-10%"
-        },
-        {
-          "text": "Ghurba: the ache of being far from home. The longer you're away, the heavier it gets."
-        }
-      ],
+      "voice": "[غُرْبَة]. Ghurba: the ache of being far from home. The longer you're away, the heavier it gets.",
       "pill": "Word 1 of 3",
+      "question": "the ache of being far from home.",
       "arabic": "غُرْبَة",
       "transliteration": "ghurba",
-      "line": "the ache of being far from home.",
       "emphasis": "home",
       "sfx": [
         {
@@ -98,20 +89,11 @@
     {
       "id": "hasra",
       "kind": "hook",
-      "voice": [
-        {
-          "text": "حَسْرَة",
-          "name": "ar-SA-ZariyahNeural",
-          "rate": "-10%"
-        },
-        {
-          "text": "Hasra: deep regret over something lost. The Qur'an uses it for regret that comes too late."
-        }
-      ],
+      "voice": "[حَسْرَة]. Hasra: deep regret over something lost. The Qur'an uses it for regret that comes too late.",
       "pill": "Word 2 of 3",
+      "question": "deep regret over something lost.",
       "arabic": "حَسْرَة",
       "transliteration": "ḥasra",
-      "line": "deep regret over something lost.",
       "emphasis": "lost",
       "sfx": [
         {
@@ -128,20 +110,11 @@
     {
       "id": "sahar",
       "kind": "hook",
-      "voice": [
-        {
-          "text": "سَحَر",
-          "name": "ar-SA-ZariyahNeural",
-          "rate": "-10%"
-        },
-        {
-          "text": "Sahar: the hour before dawn, when people make du'aa. The Qur'an singles out those who wake for it."
-        }
-      ],
+      "voice": "[سَحَر]. Sahar: the hour before dawn, when people make du'aa. The Qur'an singles out those who wake for it.",
       "pill": "Word 3 of 3",
+      "question": "the hour before dawn, when people make duʿāʾ.",
       "arabic": "سَحَر",
       "transliteration": "saḥar",
-      "line": "the hour before dawn, when people make duʿāʾ.",
       "emphasis": "dawn",
       "sfx": [
         {
