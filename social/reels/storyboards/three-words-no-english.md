@@ -5,7 +5,7 @@
 - **Music**: `assets/music/daily-arabic-bed.mp3` — original generated bed (CC0-dedicated), −17 dB under the voice, side-chain ducked.
 - **SFX**: `assets/sfx/` tick, pop, chime, whoosh — generated in-house.
 - **Chrome**: no corner logo. Only a faded, horizontally centred `@dailyarabicapp` at ~75 % down the frame (`chrome.watermark`).
-- **Poster**: frame 22 — all three words stacked + the hook line, reads as a poster when paused.
+- **Poster**: frame 92 (highest-scoring hook frame after the underline sweep) — all three words stacked + the hook line, reads as a poster when paused.
 - **Motion**: teaser rows pop and bob with a cycling highlight, halo breathing behind every hero word, underline sweep, drifting coral backdrop, whip-pan transitions.
 - **Grade**: ffmpeg warm curves + −8 % saturation + soft vignette (kit default).
 
@@ -33,7 +33,7 @@ Test: first two lines read aloud — *"Three Arabic words English can't translat
 
 | # | Beat (voice cue) | Spoken line | On screen | Asset / tool |
 |---|---|---|---|---|
-| 1 | Hook — three words, one warning (0–4 s) | "Three Arabic words English can't translate. By the last one, you'll want them in your language." | Pill `THREE WORDS`; the three words stacked huge in coral — غُرْبَة / حَسْرَة / سَحَر — popping in on *Three / Arabic / words*, bobbing with a cycling highlight; "English can't translate." in bold ink with a coral underline sweeping on *translate* | New Remotion `teaser` scene; three ticks + pop. Poster frame ~22. |
+| 1 | Hook — three words, one warning (0–4 s) | "Three Arabic words English can't translate. By the last one, you'll want them in your language." | Pill `THREE WORDS`; the three words stacked huge in coral — غُرْبَة / حَسْرَة / سَحَر — popping in on *Three / Arabic / words*, bobbing with a cycling highlight; "English can't translate." in bold ink with a coral underline sweeping on *translate* | New Remotion `teaser` scene; three ticks + pop. Poster frame 92. |
 | 2 | Word 1 — غُرْبَة (4–9.5 s) | "غُرْبَة. Ghurba — the ache of being far from home. The longer you're away, the heavier it gets." | Pill `WORD 1 OF 3`; غُرْبَة giant (236 px) in coral with pulsing halo; `ghurba` in coral under it; "the ache of being far from home." with underline on *home* | Remotion `hook` scene; Arabic voice (`ar-SA-ZariyahNeural`) then English voice; tick on the word, pop on *home* |
 | 3 | Word 2 — حَسْرَة (9.5–15 s) | "حَسْرَة. Hasra — deep regret over something lost. The Qur'an uses it for regret that comes too late." | Pill `WORD 2 OF 3`; حَسْرَة giant in coral + halo; `ḥasra`; "deep regret over something lost." underline on *lost* | Remotion `hook` scene; tick + pop |
 | 4 | Word 3 — سَحَر (15–21 s) | "سَحَر. Sahar — the hour before dawn, when people make du'ā'. The Qur'an singles out those who wake for it." | Pill `WORD 3 OF 3`; سَحَر giant in coral + halo; `saḥar`; "the hour before dawn, when people make du'āʾ." underline on *dawn* | Remotion `hook` scene; tick + pop |

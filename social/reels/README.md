@@ -77,6 +77,7 @@ iterate on visuals), `--poster-frame=<n>`, `--out=<dir>`. For `daily-word`: `--n
   "storyboard": "storyboards/one-word-one-sentence.md",
   "posterFrame": 0,                         // frame for the poster (0 = designed first frame)
   "voice": {"name": "en-US-GuyNeural", "rate": "+10%", "pitch": "+0Hz"},
+  "chrome": {"watermark": "@dailyarabicapp"},  // optional: drop the corner bar; faded centred handle at ~75% height
   "leadIn": 0.12,                           // silence before each line (s)
   "pauseAfter": 0.2,                        // gap after each scene's line (s)
   "tail": 0.8,                              // hold after the last line (s)
@@ -98,6 +99,7 @@ anything else — unknown fields are ignored.
 | `kind`    | Fields | Renders |
 | --------- | ------ | ------- |
 | `hook`    | `arabic`, `transliteration?`, `line`, `pill?`, `emphasis?` (word) | Poster-ready claim: pill, giant Arabic word with halo, translit, English line + coral underline that sweeps on `emphasis` |
+| `teaser`  | `words: [{arabic, cue?}]`, `line`, `pill?`, `emphasis?` | Stacked hero words that pop on their cues and bob with a cycling highlight, then an English line + underline (3-word listicle hook) |
 | `word`    | `arabic`, `transliteration?`, `english?`, `englishCue?`, `pill?`, `syllables?`, `syllableCue?`, `breakAt?` | Big word; optional syllable chips pop across the spoken `syllableCue` token and tumble off on `breakAt` |
 | `root`    | `letters: [{arabic, name, cue}]`, `english`, `pill?` | Three root tiles (RTL) stamp in on each `cue` word, names under, English after the last |
 | `pattern` | `root`, `arabic`, `transliteration?`, `english`, `englishCue?`, `piece: {arabic, english}`, `pieceCue?`, `slots?`, `lit?`, `pill?` | Root → arrow → formed word, coral piece pill, English, slots strip |
@@ -116,6 +118,13 @@ on every scene boundary for the whip-pan transition.
 Free edge-tts neural voices: `en-US-GuyNeural` (calm US male — the flagship), `en-US-AriaNeural`
 warm female, `en-GB-RyanNeural` British male. Arabic pronunciation is written phonetically in the
 `voice` field while the on-screen transliteration stays accurate.
+
+Alternatively a scene's `voice` can be an array of segments
+`[{"text": "غُرْبَة", "name": "ar-SA-ZariyahNeural", "rate": "-10%"}, {"text": "Ghurba: …"}]`:
+each segment is synthesised with its own voice, trimmed, stitched with a small gap, and the word
+boundaries are re-based — so an Arabic neural voice says the Arabic word and the English narrator
+says the rest (`data/three-words-no-english.json`). Segment fields fall back to the reel's default
+`voice`.
 
 ## Timing
 

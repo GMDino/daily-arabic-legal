@@ -3,7 +3,7 @@
   "format": "story",
   "title": "Three Arabic Words English Can't Translate",
   "storyboard": "storyboards/three-words-no-english.md",
-  "posterFrame": 24,
+  "posterFrame": 92,
   "voice": {
     "name": "en-US-AvaMultilingualNeural",
     "rate": "+12%",

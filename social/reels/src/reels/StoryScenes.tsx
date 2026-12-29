@@ -229,10 +229,11 @@ const TeaserWord: React.FC<{word: {arabic: string; cue?: string}; delay: number;
   return (
     <div style={{opacity: pop.opacity, transform: `${pop.transform} translateY(${bob}px)`}}>
       <ArabicWord
-        size={fitArabic(word.arabic, 168, 904)}
+        size={fitArabic(word.arabic, 150, 904)}
         color={colors.coral}
         style={{
           transform: `scale(${active ? 1.05 : 1})`,
+          lineHeight: 1.32,
           textShadow: active ? '0 12px 34px rgba(232, 84, 63, 0.28)' : undefined,
         }}
       >
