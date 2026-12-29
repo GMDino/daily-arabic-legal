@@ -21,7 +21,7 @@
     {
       "id": "hook",
       "kind": "hook",
-      "voice": "Both mean one. So why does the Quran say أَحَد, not وَاحِد?",
+      "voice": "Both mean one. Miss the difference, and you'll misread the Quran. Twenty seconds. Why أَحَد, not وَاحِد?",
       "pill": "Both mean “one”",
       "arabic": "أَحَد",
       "transliteration": "aḥad",
@@ -42,7 +42,7 @@
     {
       "id": "wahid",
       "kind": "word",
-      "voice": "وَاحِد is the one you count with — the first of a series.",
+      "voice": "Start with وَاحِد. It's the one you count with — one, two, three. The first of a series.",
       "pill": "Wāḥid · the counted one",
       "arabic": "وَاحِد",
       "transliteration": "wāḥid",
@@ -68,7 +68,7 @@
     {
       "id": "ahad",
       "kind": "payoff",
-      "voice": "أَحَد is one with no second, no parts. Absolute. Indivisible.",
+      "voice": "أَحَد is different: one with no second, no parts. Absolute. Indivisible.",
       "arabic": "أَحَد",
       "transliteration": "aḥad",
       "chips": [
@@ -101,7 +101,7 @@
     {
       "id": "verse",
       "kind": "quote",
-      "voice": "That's why the Quran says: قُلْ هُوَ اللَّهُ أَحَدٌ — Say: He is Allah, the One.",
+      "voice": "That's why Surat al-Ikhlaas — four verses, and its first is only four words — says: قُلْ هُوَ اللَّهُ أَحَدٌ. Say: He is Allah, the One.",
       "lines": [
         "“Say: He is Allah —",
         "the One.”"
@@ -115,7 +115,7 @@
     {
       "id": "rule",
       "kind": "contrast",
-      "voice": "So you say رَجُلٌ وَاحِدٌ — one man. But رَجُلٌ أَحَدٌ — never.",
+      "voice": "Try one man: رَجُلٌ وَاحِدٌ. Now swap it: رَجُلٌ أَحَدٌ — never. Because أَحَد has no second to count.",
       "pill": "The rule",
       "first": {
         "arabic": "رَجُلٌ وَاحِدٌ",
@@ -132,7 +132,7 @@
         "verdict": "wrong"
       },
       "footer": "wāḥid counts · aḥad is absolute",
-      "footerCue": "never",
+      "footerCue": "count",
       "sfx": [
         {
           "at": "وَاحِدٌ",
@@ -182,5 +182,5 @@
       ]
     }
   ],
-  "caption": "Both mean “one”. So why does the Qur’an say أَحَد (aḥad) and not وَاحِد (wāḥid)?\n\n• وَاحِد (wāḥid) — the one you count with, the first of a series.\n• أَحَد (aḥad) — one with no second and no parts: absolute, indivisible.\n\nThat’s why Sūrat al-Ikhlāṣ says قُلْ هُوَ اللَّهُ أَحَدٌ — “Say: He is Allah, the One.”\n\nThe usage rule: you say رَجُلٌ وَاحِدٌ (rajulun wāḥid) — “one man”. You never say رَجُلٌ أَحَدٌ. One vowel-length changes everything.\n\nLearn Arabic from your lock screen — Daily Arabic. Link in bio.\n\n#learnarabic #arabicwords #fusha #quranicarabic #arabicgrammar"
+  "caption": "Both mean “one”. So why does the Qur’an say أَحَد (aḥad) and not وَاحِد (wāḥid)?\n\n• وَاحِد (wāḥid) — the one you count with: one, two, three. The first of a series.\n• أَحَد (aḥad) — one with no second and no parts: absolute, indivisible.\n\nThat’s why Sūrat al-Ikhlāṣ — four verses, its first only four words — says قُلْ هُوَ اللَّهُ أَحَدٌ: “Say: He is Allah, the One.”\n\nThe usage rule: you say رَجُلٌ وَاحِدٌ (rajulun wāḥid) — “one man”. You never say رَجُلٌ أَحَدٌ, because aḥad has no second to count. One vowel-length changes everything.\n\nLearn Arabic from your lock screen — Daily Arabic. Link in bio.\n\n#learnarabic #arabicwords #fusha #quranicarabic #arabicgrammar"
 }
