@@ -207,3 +207,28 @@ social/reels/
 - Remotion is free for individuals and small teams; see remotion.dev/license.
 - The `daily-word` format is a silent 7-second template (no narration); add trending audio in
   Instagram when posting it.
+
+## v2 illustrated format (`format: "illustrated"`)
+
+For the 2026-12-30 v2 batch: code-drawn, multi-layer editorial illustration instead of cards.
+`pnpm reel <slug>` runs the same pipeline (edge-tts voice, whisper timings, mix, Remotion, grade,
+poster, caption); the composition id is `Illustrated`.
+
+- Data: `data/<slug>.json` with `"format": "illustrated"`. Each scene is
+  `{id, kind: "illustrated", art, voice, ...fields}`, where `art` selects the scene component in
+  `src/v2/V2Reel.tsx` (`hook`, `mistake`, `twins`, `shadda`, `sayit`, `spotit`, `reframe`, `cta`).
+  Storyboard: `storyboards/<slug>.md`.
+- Layers (`src/v2/art/`): `Sky.tsx` (sky gradient, sun and rays, clouds, two-layer Cairo skyline with
+  atmospheric fade, rooftop with water tank, laundry and satellite dish), `Pigeon.tsx` (standing
+  pigeon with peck cycle, flying pigeon with flapping wings, `Flock`), `Props.tsx` (waiter arm,
+  the shadda character, hanging signs, pictograms, hand-drawn arrows and underlines), `Texture.tsx`
+  (paper grain, riso speckle, halftone, vignette, spotlight). Scenes live in `src/v2/scenes/`.
+- Textures: `python scripts/textures/make_textures.py` writes `public/textures/*.png`.
+- Fonts (vendored with licences in `public/fonts/`): Clash Display (display, FFL), Plus Jakarta
+  Sans (captions and body, OFL), Space Grotesk (labels and transliteration, OFL), Noto Naskh Arabic
+  (Arabic, OFL).
+- Music: `python scripts/audio/make_music_v2.py` writes `assets/music/cairo-rooftop-bed.mp3`
+  (original 108 BPM instrumental with a 0.45 s pickup). Mix it at `volumeDb` around -8 with the
+  sidechain duck in `render.mjs`; that lands the bed about 16 dB under the voice (15%).
+- Burned-in captions come from the edge-tts word boundaries (`src/v2/Captions.tsx`), three words
+  per chunk, active word in gold. The watermark sits centred at 75% down in every scene.

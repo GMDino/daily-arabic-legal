@@ -1,0 +1,278 @@
+{
+  "slug": "hamam-vs-hammam",
+  "format": "illustrated",
+  "title": "حَمَام or حَمَّام? The one mark that saves your dinner",
+  "storyboard": "storyboards/hamam-vs-hammam.md",
+  "posterFrame": 0,
+  "voice": {
+    "name": "en-US-AndrewMultilingualNeural",
+    "rate": "+13%",
+    "pitch": "+0Hz",
+    "arabicName": "ar-SA-HamedNeural",
+    "arabicRate": "-6%"
+  },
+  "leadIn": 0.08,
+  "pauseAfter": 0.2,
+  "tail": 0.85,
+  "music": {
+    "file": "assets/music/cairo-rooftop-bed.mp3",
+    "volumeDb": -8,
+    "license": "Voice: edge-tts neural voices, English narration en-US-AndrewMultilingualNeural, Arabic words from ar-SA-HamedNeural (free Microsoft Edge TTS). Music: \"Cairo Rooftop\" original instrumental generated in-house by scripts/audio/make_music_v2.py, no third-party samples (CC0-dedicated). SFX: generated in-house by scripts/audio/make_sfx.py. Fonts: Clash Display (Fontshare FFL), Plus Jakarta Sans (OFL), Space Grotesk (OFL), Noto Naskh Arabic (OFL)."
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "illustrated",
+      "art": "hook",
+      "voice": "You ask a waiter in Cairo where the bathroom is. He points at the sky.",
+      "kicker": "CAIRO, 8 PM",
+      "headline": [
+        "WHERE'S THE",
+        "BATHROOM?"
+      ],
+      "stamp": "THE SKY",
+      "sfx": [
+        {
+          "at": "start",
+          "sound": "tick",
+          "offset": 0.0
+        },
+        {
+          "at": "waiter",
+          "sound": "pop",
+          "offset": -0.04
+        },
+        {
+          "at": "points",
+          "sound": "whoosh",
+          "offset": -0.1
+        },
+        {
+          "at": "sky",
+          "sound": "chime",
+          "offset": 0.02
+        }
+      ]
+    },
+    {
+      "id": "mistake",
+      "kind": "illustrated",
+      "art": "mistake",
+      "voice": "You didn't ask for the bathroom. You asked for [حَمَام]. Pigeons.",
+      "kicker": "YOU ACTUALLY SAID",
+      "arabic": "حَمَام",
+      "transliteration": "ḥamām",
+      "gloss": "pigeons",
+      "sfx": [
+        {
+          "at": "حَمَام",
+          "sound": "pop",
+          "offset": -0.02
+        },
+        {
+          "at": "pigeons",
+          "sound": "chime",
+          "offset": 0.0
+        }
+      ]
+    },
+    {
+      "id": "twins",
+      "kind": "illustrated",
+      "art": "twins",
+      "voice": "Same letters, one tiny mark apart: the shadda.",
+      "callout": "THE SHADDA",
+      "top": {
+        "arabic": "حَمَام",
+        "transliteration": "ḥamām",
+        "gloss": "THE SKY"
+      },
+      "bottom": {
+        "arabic": "حَمَّام",
+        "transliteration": "ḥammām",
+        "gloss": "THE SINK"
+      },
+      "sfx": [
+        {
+          "at": "Same",
+          "sound": "tick",
+          "offset": 0.0
+        },
+        {
+          "at": "shadda",
+          "sound": "chime",
+          "offset": 0.0
+        }
+      ]
+    },
+    {
+      "id": "shadda",
+      "kind": "illustrated",
+      "art": "shadda",
+      "voice": "This little w is the shadda. It doubles the letter under it. One meem turns into two.",
+      "kicker": "MEET THE MARK",
+      "headline": "THE SHADDA",
+      "letter": "م",
+      "count": [
+        "1",
+        "2"
+      ],
+      "note": "DOUBLES THE LETTER",
+      "sfx": [
+        {
+          "at": "shadda",
+          "sound": "pop",
+          "offset": 0.0
+        },
+        {
+          "at": "doubles",
+          "sound": "tick",
+          "offset": 0.0
+        },
+        {
+          "at": "two",
+          "sound": "chime",
+          "offset": 0.0
+        }
+      ]
+    },
+    {
+      "id": "sayit",
+      "kind": "illustrated",
+      "art": "sayit",
+      "voice": "[حَمَام], ha MAAM, pigeons. [حَمَّام], ham MAAM, bathroom. Just hold the M.",
+      "pigeons": {
+        "arabic": "حَمَام",
+        "say": "ḥa·MAAM",
+        "gloss": "pigeons",
+        "hold": 0.32
+      },
+      "bathroom": {
+        "arabic": "حَمَّام",
+        "say": "ḥam·MAAM",
+        "gloss": "bathroom",
+        "hold": 0.95
+      },
+      "note": "HOLD THE M",
+      "sfx": [
+        {
+          "at": "حَمَام",
+          "sound": "tick",
+          "offset": 0.0
+        },
+        {
+          "at": "pigeons",
+          "sound": "pop",
+          "offset": 0.0
+        },
+        {
+          "at": "حَمَّام",
+          "sound": "tick",
+          "offset": 0.0
+        },
+        {
+          "at": "bathroom",
+          "sound": "pop",
+          "offset": 0.0
+        },
+        {
+          "at": "hold",
+          "sound": "chime",
+          "offset": 0.0
+        }
+      ]
+    },
+    {
+      "id": "spotit",
+      "kind": "illustrated",
+      "art": "spotit",
+      "voice": "Spot the little w. Mark on top? Bathroom. No mark? Pigeons.",
+      "question": "LOOK FOR THE LITTLE w",
+      "bathroom": {
+        "arabic": "حَمَّام",
+        "label": "BATHROOM",
+        "verdict": "MARK ON TOP"
+      },
+      "pigeons": {
+        "arabic": "حَمَام",
+        "label": "PIGEONS",
+        "verdict": "NO MARK"
+      },
+      "sfx": [
+        {
+          "at": "spot",
+          "sound": "tick",
+          "offset": 0.0
+        },
+        {
+          "at": "Bathroom",
+          "sound": "pop",
+          "offset": 0.0
+        },
+        {
+          "at": "Pigeons",
+          "sound": "pop",
+          "offset": 0.0
+        }
+      ]
+    },
+    {
+      "id": "reframe",
+      "kind": "illustrated",
+      "art": "reframe",
+      "voice": "One tiny mark. The sky, or the sink.",
+      "headline": "ONE TINY MARK.",
+      "top": "THE SKY.",
+      "bottom": "THE SINK.",
+      "sfx": [
+        {
+          "at": "mark",
+          "sound": "tick",
+          "offset": 0.0
+        },
+        {
+          "at": "sky",
+          "sound": "pop",
+          "offset": 0.0
+        },
+        {
+          "at": "sink",
+          "sound": "chime",
+          "offset": 0.0
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "kind": "illustrated",
+      "art": "cta",
+      "voice": "Follow Daily Arabic. You will never order pigeons again.",
+      "brand": "Daily Arabic",
+      "headline": [
+        "Never order",
+        "pigeons",
+        "again."
+      ],
+      "pill": "Follow @dailyarabicapp",
+      "sub": "One mark a day.",
+      "sfx": [
+        {
+          "at": "Follow",
+          "sound": "pop",
+          "offset": 0.0
+        },
+        {
+          "at": "pigeons",
+          "sound": "tick",
+          "offset": 0.0
+        },
+        {
+          "at": "again",
+          "sound": "chime",
+          "offset": 0.0
+        }
+      ]
+    }
+  ],
+  "caption": "You ask a waiter in Cairo where the bathroom is. He points at the sky. You asked for pigeons.\n\nحَمَام (ḥamām) means pigeons. حَمَّام (ḥammām) means bathroom. The whole difference is one tiny mark: the shadda ( ّ ). It sits on top of the meem and doubles it, so one meem becomes two. Say it: ḥa·MAAM for pigeons, ḥam·MAAM for the bathroom. Same letters, just hold the M.\n\nSpot the little w before you speak: mark on top, bathroom. No mark, pigeons.\n\nSave this before your next trip to Cairo, and follow @dailyarabicapp for one mark a day.\n\n#arabic #learnarabic #egyptianarabic #cairo #arabiclanguage #dailyarabic #languagelearning #arabiceveryday"
+}

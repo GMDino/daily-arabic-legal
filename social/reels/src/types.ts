@@ -364,6 +364,32 @@ export type V2Data = {
 
 export type V2Props = V2Data & {timing: StoryTiming};
 
+export type IllustratedSceneData = {
+  id: string;
+  kind: 'illustrated';
+  art: string;
+  voice: string;
+  sfx?: SfxCue[];
+  [key: string]: unknown;
+};
+
+export type IllustratedData = {
+  slug: string;
+  format: 'illustrated';
+  title?: string;
+  storyboard?: string;
+  posterFrame?: number;
+  voice: {name: string; rate?: string; pitch?: string; arabicName?: string; arabicRate?: string};
+  leadIn?: number;
+  pauseAfter?: number;
+  tail?: number;
+  music: {file: string; volumeDb: number; license: string};
+  scenes: IllustratedSceneData[];
+  caption: string;
+};
+
+export type IllustratedProps = IllustratedData & {timing: StoryTiming};
+
 export type DailyWordData = {
   slug: string;
   format: 'daily-word';
@@ -394,12 +420,13 @@ export type DailyWordData = {
   caption: string;
 };
 
-export type ReelData = StoryData | DailyWordData | V2Data;
+export type ReelData = StoryData | DailyWordData | V2Data | IllustratedData;
 
 export const COMPOSITION_BY_FORMAT: Record<ReelData['format'], string> = {
   story: 'Story',
   'daily-word': 'DailyWord',
   v2: 'V2',
+  illustrated: 'Illustrated',
 };
 
 export const toFrames = (seconds: number) => Math.round(seconds * FPS);
