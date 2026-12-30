@@ -22,6 +22,103 @@ export const Watermark: React.FC = () => (
   </div>
 );
 
+
+const HALFTONE =
+  "radial-gradient(circle, rgba(255,244,230,0.22) 1.6px, rgba(255,244,230,0) 1.9px)";
+
+export const LightWatermark: React.FC = () => (
+  <div
+    style={{
+      position: 'absolute',
+      top: 1408,
+      left: 0,
+      right: 0,
+      textAlign: 'center',
+      fontFamily: '"Space Grotesk", sans-serif',
+      fontWeight: 500,
+      fontSize: 26,
+      letterSpacing: '0.14em',
+      color: 'rgba(255,244,230,0.42)',
+    }}
+  >
+    @dailyarabicapp
+  </div>
+);
+
+export const DarkBackdrop: React.FC = () => {
+  const frame = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  const t = frame / fps;
+  const gx1 = 74 + Math.sin(t * 0.45) * 12;
+  const gy1 = 14 + Math.cos(t * 0.38) * 8;
+  const gx2 = 16 + Math.cos(t * 0.42) * 10;
+  const gy2 = 84 + Math.sin(t * 0.4) * 7;
+  const sx = 50 + Math.sin(t * 0.3) * 16;
+  const sy = 42 + Math.cos(t * 0.26) * 12;
+  const grainX = Math.floor(frame * 7) % 280;
+  const grainY = Math.floor(frame * 11) % 280;
+  const scanY = (frame * 9) % 2200;
+  const dotShift = (t * 22) % 40;
+
+  return (
+    <AbsoluteFill style={{backgroundColor: '#0D0913'}}>
+      <AbsoluteFill
+        style={{
+          background: `radial-gradient(900px 900px at ${sx}% ${sy}%, rgba(255,92,62,0.22), rgba(255,92,62,0) 64%), radial-gradient(820px 820px at ${gx1}% ${gy1}%, rgba(255,196,107,0.16), rgba(255,196,107,0) 62%), radial-gradient(760px 760px at ${gx2}% ${gy2}%, rgba(88,230,196,0.10), rgba(88,230,196,0) 60%)`,
+        }}
+      />
+      <AbsoluteFill
+        style={{
+          backgroundImage: HALFTONE,
+          backgroundSize: '34px 34px',
+          backgroundPosition: `${dotShift}px ${dotShift * 0.5}px`,
+          opacity: 0.5,
+          maskImage: 'radial-gradient(900px 1100px at 50% 46%, rgba(0,0,0,0.95), rgba(0,0,0,0.25) 72%, rgba(0,0,0,0.05))',
+        }}
+      />
+      <AbsoluteFill
+        style={{
+          backgroundImage:
+            'linear-gradient(rgba(255,244,230,0.055) 1px, rgba(0,0,0,0) 1px), linear-gradient(90deg, rgba(255,244,230,0.055) 1px, rgba(0,0,0,0) 1px)',
+          backgroundSize: '90px 90px',
+          backgroundPosition: `0px ${(t * 14) % 90}px`,
+        }}
+      />
+      <div
+        style={{
+          position: 'absolute',
+          left: 0,
+          right: 0,
+          top: scanY - 220,
+          height: 220,
+          background: 'linear-gradient(180deg, rgba(255,92,62,0), rgba(255,92,62,0.10), rgba(255,92,62,0))',
+        }}
+      />
+      <AbsoluteFill
+        style={{
+          backgroundImage:
+            'repeating-linear-gradient(0deg, rgba(255,244,230,0.035) 0px, rgba(255,244,230,0.035) 1px, rgba(0,0,0,0) 1px, rgba(0,0,0,0) 4px)',
+          mixBlendMode: 'screen',
+        }}
+      />
+      <AbsoluteFill
+        style={{
+          backgroundImage: GRAIN,
+          backgroundSize: '280px 280px',
+          backgroundPosition: `${grainX}px ${grainY}px`,
+          opacity: 0.12,
+          mixBlendMode: 'screen',
+        }}
+      />
+      <AbsoluteFill
+        style={{
+          background: 'radial-gradient(1200px 1400px at 50% 50%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.55) 100%)',
+        }}
+      />
+    </AbsoluteFill>
+  );
+};
+
 export const Handle: React.FC = () => (
   <div
     style={{

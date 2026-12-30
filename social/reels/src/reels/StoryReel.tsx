@@ -1,15 +1,17 @@
 import React from 'react';
 import {AbsoluteFill, Sequence} from 'remotion';
-import {AnimatedBackdrop, Watermark} from '../components/BrandFrame';
+import {AnimatedBackdrop, DarkBackdrop, LightWatermark, Watermark} from '../components/BrandFrame';
 import {WhipPan} from '../components/WhipPan';
+import {WordCaptions} from '../components/WordCaptions';
 import {StoryProps} from '../types';
 import {SceneView} from './StoryScenes';
 
-export const StoryReel: React.FC<StoryProps> = ({scenes, timing}) => {
+export const StoryReel: React.FC<StoryProps> = ({scenes, timing, theme, captions}) => {
+  const dark = theme === 'dark';
   return (
     <AbsoluteFill>
-      <AnimatedBackdrop />
-      <Watermark />
+      {dark ? <DarkBackdrop /> : <AnimatedBackdrop />}
+      {dark ? <LightWatermark /> : <Watermark />}
       {scenes.map((scene, i) => {
         const t = timing.scenes[i];
         if (!t) {
@@ -20,6 +22,7 @@ export const StoryReel: React.FC<StoryProps> = ({scenes, timing}) => {
             <WhipPan duration={t.durationInFrames} direction={i % 2 === 0 ? 1 : -1} first={i === 0}>
               <SceneView scene={scene} timing={t} />
             </WhipPan>
+            {captions ? <WordCaptions timing={t} /> : null}
           </Sequence>
         );
       })}

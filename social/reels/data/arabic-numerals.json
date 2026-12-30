@@ -1,0 +1,457 @@
+{
+  "slug": "arabic-numerals",
+  "format": "story",
+  "theme": "dark",
+  "captions": true,
+  "title": "Your numbers are Arabic",
+  "storyboard": "storyboards/arabic-numerals.md",
+  "posterFrame": 78,
+  "voice": {
+    "name": "en-US-AndrewMultilingualNeural",
+    "rate": "+18%",
+    "pitch": "+0Hz",
+    "arabicName": "ar-SA-HamedNeural",
+    "arabicRate": "+24%"
+  },
+  "leadIn": 0.04,
+  "pauseAfter": 0.08,
+  "tail": 0.4,
+  "music": {
+    "file": "assets/music/numeral-signal.mp3",
+    "volumeDb": -11,
+    "fadeIn": 0.02,
+    "duckRatio": 3,
+    "license": "Voice: edge-tts neural voices, en-US-AndrewMultilingualNeural (narration) and ar-SA-HamedNeural (Arabic numerals), free Microsoft Edge TTS. Music: \"Numeral Signal\", original instrumental generated in-house by scripts/audio/make_music_signal.py, no vocals, no third-party samples (CC0-dedicated). SFX: generated in-house by scripts/audio/make_sfx.py. Fonts: Space Grotesk and Noto Naskh Arabic (SIL Open Font License)."
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "num-hook",
+      "voice": "You already use Arabic every day. Look at your numbers.",
+      "kicker": "Numeral file 01",
+      "pre": "You already use",
+      "hero": "Arabic",
+      "post": "every day.",
+      "tail": "Look at your numbers",
+      "tailCue": "Look",
+      "arabicRow": [
+        "٠",
+        "١",
+        "٢",
+        "٣",
+        "٤",
+        "٥",
+        "٦",
+        "٧",
+        "٨",
+        "٩"
+      ],
+      "digits": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "sfx": [
+        {
+          "at": "start",
+          "sound": "tick"
+        },
+        {
+          "at": "Arabic",
+          "sound": "pop"
+        },
+        {
+          "at": "Look",
+          "sound": "tick"
+        }
+      ]
+    },
+    {
+      "id": "numbers",
+      "kind": "num-grid",
+      "voice": "In Arabic, zero to nine sound like this: [صِفْر، وَاحِد، اِثْنَان، ثَلَاثَة، أَرْبَعَة، خَمْسَة، سِتَّة، سَبْعَة، ثَمَانِيَة، تِسْعَة].",
+      "title": "Zero to nine",
+      "numerals": [
+        {
+          "arabic": "٠",
+          "digit": "0",
+          "name": "zero",
+          "translit": "ṣifr",
+          "cue": "صفر"
+        },
+        {
+          "arabic": "١",
+          "digit": "1",
+          "name": "one",
+          "translit": "wāḥid",
+          "cue": "واحد"
+        },
+        {
+          "arabic": "٢",
+          "digit": "2",
+          "name": "two",
+          "translit": "ithnān",
+          "cue": "اثنان"
+        },
+        {
+          "arabic": "٣",
+          "digit": "3",
+          "name": "three",
+          "translit": "thalātha",
+          "cue": "ثلاثة"
+        },
+        {
+          "arabic": "٤",
+          "digit": "4",
+          "name": "four",
+          "translit": "arbaʿa",
+          "cue": "أربعة"
+        },
+        {
+          "arabic": "٥",
+          "digit": "5",
+          "name": "five",
+          "translit": "khamsa",
+          "cue": "خمسة"
+        },
+        {
+          "arabic": "٦",
+          "digit": "6",
+          "name": "six",
+          "translit": "sitta",
+          "cue": "ستة"
+        },
+        {
+          "arabic": "٧",
+          "digit": "7",
+          "name": "seven",
+          "translit": "sabʿa",
+          "cue": "سبعة"
+        },
+        {
+          "arabic": "٨",
+          "digit": "8",
+          "name": "eight",
+          "translit": "thamāniya",
+          "cue": "ثمانية"
+        },
+        {
+          "arabic": "٩",
+          "digit": "9",
+          "name": "nine",
+          "translit": "tisʿa",
+          "cue": "تسعة"
+        }
+      ],
+      "sfx": [
+        {
+          "at": "start",
+          "sound": "tick"
+        },
+        {
+          "at": "صفر",
+          "sound": "pop"
+        },
+        {
+          "at": "واحد",
+          "sound": "pop"
+        },
+        {
+          "at": "اثنان",
+          "sound": "pop"
+        },
+        {
+          "at": "ثلاثة",
+          "sound": "pop"
+        },
+        {
+          "at": "أربعة",
+          "sound": "pop"
+        },
+        {
+          "at": "خمسة",
+          "sound": "pop"
+        },
+        {
+          "at": "ستة",
+          "sound": "pop"
+        },
+        {
+          "at": "سبعة",
+          "sound": "pop"
+        },
+        {
+          "at": "ثمانية",
+          "sound": "pop"
+        },
+        {
+          "at": "تسعة",
+          "sound": "chime"
+        }
+      ]
+    },
+    {
+      "id": "route",
+      "kind": "num-route",
+      "voice": "They were born in India, rebuilt in Baghdad, and carried into Europe.",
+      "title": "The route",
+      "nodes": [
+        {
+          "label": "INDIA",
+          "arabic": "الهِنْد",
+          "year": "c. 628 CE",
+          "cue": "India"
+        },
+        {
+          "label": "BAGHDAD",
+          "arabic": "بَغْدَاد",
+          "year": "c. 825 CE",
+          "cue": "Baghdad"
+        },
+        {
+          "label": "EUROPE",
+          "arabic": "أُورُوبَّا",
+          "year": "c. 1202 CE",
+          "cue": "Europe"
+        }
+      ],
+      "sfx": [
+        {
+          "at": "start",
+          "sound": "tick"
+        },
+        {
+          "at": "India",
+          "sound": "pop"
+        },
+        {
+          "at": "Baghdad",
+          "sound": "pop"
+        },
+        {
+          "at": "Europe",
+          "sound": "chime"
+        }
+      ]
+    },
+    {
+      "id": "label",
+      "kind": "num-morph",
+      "phase": "label",
+      "voice": "Europe called them Arabic numerals.",
+      "label": "Arabic numerals",
+      "labelCue": "Arabic",
+      "from": [
+        "٠",
+        "١",
+        "٢",
+        "٣",
+        "٤",
+        "٥",
+        "٦",
+        "٧",
+        "٨",
+        "٩"
+      ],
+      "to": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "sfx": [
+        {
+          "at": "start",
+          "sound": "tick"
+        },
+        {
+          "at": "Arabic",
+          "sound": "pop"
+        }
+      ]
+    },
+    {
+      "id": "morph",
+      "kind": "num-morph",
+      "phase": "morph",
+      "voice": "Then the shapes drifted west, and became the digits on your screen.",
+      "from": [
+        "٠",
+        "١",
+        "٢",
+        "٣",
+        "٤",
+        "٥",
+        "٦",
+        "٧",
+        "٨",
+        "٩"
+      ],
+      "to": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "doneCue": "digits",
+      "sfx": [
+        {
+          "at": "start",
+          "sound": "tick"
+        },
+        {
+          "at": "digits",
+          "sound": "chime"
+        }
+      ]
+    },
+    {
+      "id": "word",
+      "kind": "num-word",
+      "voice": "Algorithm. The word comes from a Baghdad scholar, al-Khwarizmi.",
+      "arabic": "الخَوَارِزْمِي",
+      "stages": [
+        {
+          "text": "ALGORITHM",
+          "cue": "Algorithm"
+        },
+        {
+          "text": "AL-KHWARIZMI",
+          "cue": "al-Khwarizmi"
+        },
+        {
+          "text": "ALGORITMI",
+          "cue": "al-Khwarizmi",
+          "delay": 0.16
+        },
+        {
+          "text": "ALGORITHM",
+          "cue": "al-Khwarizmi",
+          "delay": 0.32
+        }
+      ],
+      "footnote": "algorithm: from the latin algoritmi",
+      "sfx": [
+        {
+          "at": "Algorithm",
+          "sound": "pop"
+        },
+        {
+          "at": "al-Khwarizmi",
+          "sound": "tick"
+        }
+      ],
+      "holdAfter": 0.5
+    },
+    {
+      "id": "payoff",
+      "kind": "num-payoff",
+      "voice": "Born in India, raised in Baghdad, and typed by you.",
+      "lines": [
+        {
+          "text": "Born in India.",
+          "cue": "India"
+        },
+        {
+          "text": "Raised in Baghdad.",
+          "cue": "Baghdad"
+        },
+        {
+          "text": "Typed by you.",
+          "cue": "you"
+        }
+      ],
+      "arabic": [
+        "٠",
+        "١",
+        "٢",
+        "٣",
+        "٤",
+        "٥",
+        "٦",
+        "٧",
+        "٨",
+        "٩"
+      ],
+      "digits": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "stamp": "Arabic numerals",
+      "stampCue": "typed",
+      "sfx": [
+        {
+          "at": "start",
+          "sound": "tick"
+        },
+        {
+          "at": "India",
+          "sound": "pop"
+        },
+        {
+          "at": "Baghdad",
+          "sound": "pop"
+        },
+        {
+          "at": "you",
+          "sound": "chime"
+        }
+      ],
+      "holdAfter": 0.5
+    },
+    {
+      "id": "cta",
+      "kind": "num-cta",
+      "voice": "Learn the numbers in Daily Arabic, and you will see them everywhere. Link in bio.",
+      "headline": [
+        "Learn the numbers.",
+        "See them everywhere."
+      ],
+      "arabic": "٠ ١ ٢ ٣ ٤ ٥ ٦ ٧ ٨ ٩",
+      "digits": "0 1 2 3 4 5 6 7 8 9",
+      "widgetLabel": "Daily arabic · numbers",
+      "widgetCue": "Daily",
+      "pill": "Link in bio",
+      "pillCue": "link",
+      "handle": "@dailyarabicapp",
+      "sfx": [
+        {
+          "at": "Daily",
+          "sound": "pop"
+        },
+        {
+          "at": "link",
+          "sound": "chime"
+        }
+      ]
+    }
+  ],
+  "caption": "Your numbers are Arabic. ٠ ١ ٢ ٣ ٤ ٥ ٦ ٧ ٨ ٩ → 0 1 2 3 4 5 6 7 8 9.\n\nThose digits in your phone did not start in Europe. The zero and the place-value system were born in India, rebuilt by scholars in Baghdad (al-Khwarizmi wrote the book that carried them west around 825 CE), and passed into Europe through Arabic texts. Europe called them Arabic numerals, and the shapes kept drifting until they looked like the numbers you type today.\n\nThe word algorithm comes from his name: al-Khwarizmi → Algoritmi → algorithm.\n\nListen again to zero to nine in Arabic:\n٠ ṣifr · ١ wāḥid · ٢ ithnān · ٣ thalātha · ٤ arbaʿa · ٥ khamsa · ٦ sitta · ٧ sabʿa · ٨ thamāniya · ٩ tisʿa\n\nLearn the numbers in Daily Arabic, link in bio.\n\n#arabic #learnarabic #arabicnumbers #history #arabicnumerals #dailyarabicapp"
+}

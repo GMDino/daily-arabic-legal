@@ -26,6 +26,7 @@ type BaseScene = {
   id: string;
   voice: string;
   sfx?: SfxCue[];
+  holdAfter?: number;
 };
 
 export type HookSceneData = BaseScene & {
@@ -202,11 +203,82 @@ export type StorySceneData =
   | CtaSceneData
   | OriginSceneData
   | LockscreenSceneData
-  | ExampleSceneData;
+  | ExampleSceneData
+  | NumHookSceneData
+  | NumGridSceneData
+  | NumRouteSceneData
+  | NumMorphSceneData
+  | NumWordSceneData
+  | NumPayoffSceneData
+  | NumCtaSceneData;
+
+export type NumHookSceneData = BaseScene & {
+  kind: 'num-hook';
+  kicker?: string;
+  pre: string;
+  hero: string;
+  post: string;
+  tail?: string;
+  tailCue?: string;
+  arabicRow: string[];
+  digits: string[];
+};
+
+export type NumGridSceneData = BaseScene & {
+  kind: 'num-grid';
+  title?: string;
+  numerals: Array<{arabic: string; digit: string; name: string; translit: string; cue: string}>;
+};
+
+export type NumRouteSceneData = BaseScene & {
+  kind: 'num-route';
+  title?: string;
+  nodes: Array<{label: string; arabic?: string; year: string; cue: string}>
+};
+
+export type NumMorphSceneData = BaseScene & {
+  kind: 'num-morph';
+  phase: 'label' | 'morph';
+  from: string[];
+  to: string[];
+  label?: string;
+  labelCue?: string;
+  doneCue?: string;
+};
+
+export type NumWordSceneData = BaseScene & {
+  kind: 'num-word';
+  arabic?: string;
+  stages: Array<{text: string; cue?: string; delay?: number}>;
+  footnote?: string;
+};
+
+export type NumPayoffSceneData = BaseScene & {
+  kind: 'num-payoff';
+  lines: Array<{text: string; cue: string}>;
+  arabic: string[];
+  digits: string[];
+  stamp: string;
+  stampCue: string;
+};
+
+export type NumCtaSceneData = BaseScene & {
+  kind: 'num-cta';
+  headline: string[];
+  arabic: string;
+  digits: string;
+  widgetLabel?: string;
+  widgetCue?: string;
+  pill: string;
+  pillCue?: string;
+  handle?: string;
+};
 
 export type StoryData = {
   slug: string;
   format: 'story';
+  theme?: 'light' | 'dark';
+  captions?: boolean;
   title?: string;
   storyboard?: string;
   posterFrame?: number;
@@ -214,7 +286,7 @@ export type StoryData = {
   leadIn?: number;
   pauseAfter?: number;
   tail?: number;
-  music: {file: string; volumeDb: number; license: string};
+  music: {file: string; volumeDb: number; license: string; fadeIn?: number; duckRatio?: number};
   scenes: StorySceneData[];
   caption: string;
 };

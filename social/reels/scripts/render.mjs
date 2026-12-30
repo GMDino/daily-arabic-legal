@@ -185,8 +185,9 @@ const renderStory = async () => {
       if (!line) throw new Error(`No voice line synthesized for scene "${scene.id}"`);
       const isLast = index === data.scenes.length - 1;
       const voFrames = Math.ceil(line.duration * FPS);
+      const holdFrames = Math.round((scene.holdAfter ?? 0) * FPS);
       const from = cursor;
-      const durationInFrames = leadInFrames + voFrames + (isLast ? tailFrames : pauseFrames);
+      const durationInFrames = leadInFrames + voFrames + (isLast ? tailFrames : pauseFrames) + holdFrames;
       const sceneStartSec = from / FPS;
       const voStartSec = (from + leadInFrames) / FPS;
       const relStart = voStartSec - sceneStartSec;
@@ -264,10 +265,12 @@ const renderStory = async () => {
 
     const musicPath = path.join(projectRoot, data.music.file);
     const musicVolume = data.music.volumeDb ?? -21;
+    const fadeIn = data.music.fadeIn ?? 0.4;
+    const duckRatio = data.music.duckRatio ?? 6;
     const fadeOutStart = Math.max(0, durationSec - 1.0).toFixed(2);
     const mix = [
-      `[1:a]aresample=48000,atrim=0:${durationSec.toFixed(3)},volume=${musicVolume}dB,afade=t=in:st=0:d=0.4,afade=t=out:st=${fadeOutStart}:d=1.0[m0]`,
-      `[m0][0:a]sidechaincompress=threshold=0.02:ratio=6:attack=15:release=350[m1]`,
+      `[1:a]aresample=48000,atrim=0:${durationSec.toFixed(3)},volume=${musicVolume}dB,afade=t=in:st=0:d=${fadeIn},afade=t=out:st=${fadeOutStart}:d=1.0[m0]`,
+      `[m0][0:a]sidechaincompress=threshold=0.02:ratio=${duckRatio}:attack=15:release=350[m1]`,
       `[2:a]volume=0.55[s]`,
       `[0:a][m1][s]amix=inputs=3:normalize=0:dropout_transition=0,alimiter=limit=0.95,loudnorm=I=-16:TP=-1.5:LRA=9[a]`,
     ].join(';');
@@ -349,7 +352,7 @@ const renderStory = async () => {
   log('✓', 'cover', `${poster34} (3:4 grid crop)`);
 
   if (data.caption) {
-    const licence = data.music?.license ? `\n\n${data.music.license}` : '';
+    const licence = data.music?.license ? `\n\nCredits:\n${data.music.license}` : '';
     writeAudioFile(captionPath, `${data.caption}${licence}`);
     log('✓', 'caption', captionPath);
   }

@@ -5,6 +5,15 @@ import {fitArabic} from '../components/arabic';
 import {colors, fonts, SAFE_X} from '../theme';
 import {cueFrame, cueSeconds, normalizeWord} from '../timing';
 import {
+  NumCtaScene,
+  NumGridScene,
+  NumHookScene,
+  NumMorphScene,
+  NumPayoffScene,
+  NumRouteScene,
+  NumWordScene,
+} from './NumeralScenes';
+import {
   ChainSceneData,
   ChainWord,
   ContrastSceneData,
@@ -1514,5 +1523,19 @@ export const SceneView: React.FC<{scene: StorySceneData; timing: SceneTiming}> =
       return <ExampleScene scene={scene} timing={timing} />;
     case 'origin':
       return <OriginScene scene={scene} timing={timing} />;
+    case 'num-hook':
+      return <NumHookScene scene={scene} timing={timing} />;
+    case 'num-grid':
+      return <NumGridScene scene={scene} timing={timing} />;
+    case 'num-route':
+      return <NumRouteScene scene={scene} timing={timing} />;
+    case 'num-morph':
+      return <NumMorphScene scene={scene} timing={timing} />;
+    case 'num-word':
+      return <NumWordScene scene={scene} timing={timing} />;
+    case 'num-payoff':
+      return <NumPayoffScene scene={scene} timing={timing} />;
+    case 'num-cta':
+      return <NumCtaScene scene={scene} timing={timing} />;
   }
 };

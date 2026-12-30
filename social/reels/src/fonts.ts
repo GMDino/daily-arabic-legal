@@ -16,6 +16,12 @@ loadFont({family: 'Instrument Serif', url: staticFile('fonts/InstrumentSerif-Reg
 loadFont({family: 'Instrument Serif', url: staticFile('fonts/InstrumentSerif-Italic.ttf'), weight: '400', style: 'italic'});
 
 loadFont({
+  family: 'Space Grotesk',
+  url: staticFile('fonts/SpaceGrotesk-Variable.ttf'),
+  weight: '300 700',
+});
+
+loadFont({
   family: 'Noto Naskh Arabic',
   url: staticFile('fonts/NotoNaskhArabic-Variable.ttf'),
   weight: '400 700',
