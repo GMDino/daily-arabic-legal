@@ -1,6 +1,6 @@
 # Storyboard — "One root, four words" (د-ر-س)
 
-- **Format**: 1080×1920, 30 fps, ~30 s, narrated. `story` format, data file `data/one-root-four-words.json`.
+- **Format**: 1080×1920, 30 fps, ~35 s, narrated. `story` format, data file `data/one-root-four-words.json`.
 - **Voices**: narration by edge-tts `en-US-AndrewMultilingualNeural` (+18 %); every Arabic word, pattern and root letter is wrapped in `[…]` in the `voice` line and stitched from the Arabic neural voice `ar-SA-HamedNeural` at word level (see `scripts/audio/tts.py`).
 - **Music**: `assets/music/daily-arabic-bed.mp3` — original generated bed (CC0-dedicated), −17 dB under the voice, side-chain ducked.
 - **SFX**: `assets/sfx/` tick, pop, chime, whoosh — generated in-house; a whoosh on every whip-pan.
@@ -32,15 +32,15 @@
 
 | # | Beat (voice cue) | Spoken line | On screen | Asset / tool |
 |---|---|---|---|---|
-| 1 | Hook — the stakes + the promise (0–3.5 s) | "One night before your Arabic test — one root, four words." | Question block "Your Arabic test is tomorrow. One root, four words." (coral underline sweeps on *four*); **د ر س** giant in ink with a pulsing halo; "dāl · rāʾ · sīn" | Remotion `hook` scene; tick SFX at start, pop on *four* |
-| 2 | Root — three letters (3.5–5.6 s) | "Three letters: دَال، رَاء، سِين." | Three huge letters د ر س stamp in right-to-left on each spoken letter with names dāl / rāʾ / sīn; "to study" rises after the third | Remotion `root` scene; three ticks + pop |
-| 3 | Word 1 — the basic verb (5.6–9.2 s) | "فَعَلَ — the basic verb. دَرَسَ — he studied." | Kicker `THE PATTERN`; pattern chip `فَعَلَ · faʿala · the basic verb` pops on فَعَلَ; **دَرَسَ** giant with halo + "darasa"; "he studied" on *studied*; chain strip: 4 dashed slots, slot 1 pops coral (`دَرَسَ · he studied`) | Remotion `chain` kind (`landed: 1`); tick + 2 pops; Arabic voice for both words |
-| 4 | Word 2 — the place (9.2–12.8 s) | "Add a mīm in front: مَفْعَلَة — the place. مَدْرَسَة — a school." | Kicker `THE PLACE`; chip `مَفْعَلَة · mafʿala · the place of`; **مَدْرَسَة** giant, "madrasa"; "a school" on *school*; slot 2 pops (`مَدْرَسَة · school`) | Remotion `chain` (`landed: 2`) |
-| 5 | Word 3 — the twist (12.8–16.6 s) | "Swap the vowels: مُفَعِّل — the one who does it. مُدَرِّس — the teacher." | Kicker `THE ONE WHO`; chip `مُفَعِّل · mufaʿʿil · the one who does`; **مُدَرِّس** giant, "mudarris"; "the teacher" on *teacher*; slot 3 pops (`مُدَرِّس · teacher`) | Remotion `chain` (`landed: 3`) |
-| 6 | Word 4 — the act itself (16.6–19.6 s) | "Last: فِعَالَة — the act itself. دِرَاسَة — studying." | Kicker `THE ACT ITSELF`; chip `فِعَالَة · fiʿāla · the act of doing`; **دِرَاسَة** giant, "dirāsa"; "studying" on *studying*; the last slot pops — the chain is complete, chime | Remotion `chain` (`landed: 4`); tick, pop, chime |
-| 7 | Payoff — the root beat the four (19.6–23.6 s) | "Four words. You didn't memorize four — you learned one root." | Hero flips back to **د ر س** (halo, breathing); the four cards pop in one by one; a coral stamp `ONE ROOT · FOUR WORDS` slams in rotated −4° on *root* with a chime and a shake | Remotion `chain` (`landed: 4`, `stamp`); tick + chime |
-| 8 | Reframe — the takeaway (23.6–26.6 s) | "Learn the root, and you meet four words at once." | Giant ghosted د ر س behind; Instrument Serif quote in three lines, each rising on its first spoken word | Remotion `quote` scene |
-| 9 | CTA (26.6–31 s) | "Tap any word in Daily Arabic to see its root — link in bio." | "Tap any word" / "to see its root."; app widget pops on *Daily* showing دَرَسَ (darasa · root د ر س); coral `Link in bio` pill pops on *link*; @dailyarabicapp | Remotion `cta` scene; pop + chime |
+| 1 | Hook — the stakes + the promise (0–3.7 s) | "One night before your Arabic test — one root, four words." | Question block "Your Arabic test is tomorrow. One root, four words." (coral underline sweeps on *four*); **د ر س** giant in ink with a pulsing halo; "dāl · rāʾ · sīn" | Remotion `hook` scene; tick SFX at start, pop on *four* |
+| 2 | Root — three letters (3.7–6.6 s) | "Three letters: دَال، رَاء، سِين." | Three huge letters د ر س stamp in right-to-left on each spoken letter with names dāl / rāʾ / sīn; "to study" rises after the third | Remotion `root` scene; three ticks + pop |
+| 3 | Word 1 — the basic verb (6.6–10.1 s) | "فَعَلَ — the basic verb. دَرَسَ — he studied." | Kicker `THE PATTERN`; pattern chip `فَعَلَ · faʿala · the basic verb` pops on فَعَلَ; **دَرَسَ** giant with halo + "darasa"; "he studied" on *studied*; chain strip: 4 dashed slots, slot 1 pops coral (`دَرَسَ · he studied`) | Remotion `chain` kind (`landed: 1`); tick + 2 pops; Arabic voice for both words |
+| 4 | Word 2 — the place (10.1–14.9 s) | "Add a mīm in front: مَفْعَلَة — the place. مَدْرَسَة — a school." | Kicker `THE PLACE`; chip `مَفْعَلَة · mafʿala · the place of`; **مَدْرَسَة** giant, "madrasa"; "a school" on *school*; slot 2 pops (`مَدْرَسَة · school`) | Remotion `chain` (`landed: 2`) |
+| 5 | Word 3 — the twist (14.9–19.8 s) | "Swap the vowels: مُفَعِّل — the one who does it. مُدَرِّس — the teacher." | Kicker `THE ONE WHO`; chip `مُفَعِّل · mufaʿʿil · the one who does`; **مُدَرِّس** giant, "mudarris"; "the teacher" on *teacher*; slot 3 pops (`مُدَرِّس · teacher`) | Remotion `chain` (`landed: 3`) |
+| 6 | Word 4 — the act itself (19.8–24.2 s) | "Last: فِعَالَة — the act itself. دِرَاسَة — studying." | Kicker `THE ACT ITSELF`; chip `فِعَالَة · fiʿāla · the act of doing`; **دِرَاسَة** giant, "dirāsa"; "studying" on *studying*; the last slot pops — the chain is complete, chime | Remotion `chain` (`landed: 4`); tick, pop, chime |
+| 7 | Payoff — the root beat the four (24.2–27.6 s) | "Four words. You didn't memorize four — you learned one root." | Hero flips back to **د ر س** (halo, breathing); the four cards pop in one by one; a coral stamp `ONE ROOT · FOUR WORDS` slams in rotated −4° on *root* with a chime and a shake | Remotion `chain` (`landed: 4`, `stamp`); tick + chime |
+| 8 | Reframe — the takeaway (27.6–30.3 s) | "Learn the root, and you meet four words at once." | Giant ghosted د ر س behind; Instrument Serif quote in three lines, each rising on its first spoken word | Remotion `quote` scene |
+| 9 | CTA (30.3–34.7 s) | "Tap any word in Daily Arabic to see its root — link in bio." | "Tap any word" / "to see its root."; app widget pops on *Daily* showing دَرَسَ (darasa · root د ر س); coral `Link in bio` pill pops on *link*; @dailyarabicapp | Remotion `cta` scene; pop + chime |
 
 ## Pipeline mapping
 
