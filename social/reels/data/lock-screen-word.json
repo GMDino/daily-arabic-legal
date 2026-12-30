@@ -1,0 +1,258 @@
+{
+  "slug": "lock-screen-word",
+  "format": "story",
+  "title": "The Word on Your Lock Screen",
+  "storyboard": "storyboards/lock-screen-word.md",
+  "posterFrame": 0,
+  "voice": {
+    "name": "en-US-AndrewMultilingualNeural",
+    "rate": "+16%",
+    "pitch": "+0Hz",
+    "arabicName": "ar-SA-HamedNeural",
+    "arabicRate": "+0%"
+  },
+  "leadIn": 0.06,
+  "pauseAfter": 0.07,
+  "tail": 0.85,
+  "music": {
+    "file": "assets/music/daily-arabic-bed.mp3",
+    "volumeDb": -17,
+    "license": "Voice: edge-tts neural voices — en-US-AndrewMultilingualNeural (narration) and ar-SA-HamedNeural (Arabic words), free Microsoft Edge TTS. Music: \"Daily Arabic Bed\" — original instrumental generated in-house by scripts/audio/make_music.py, no third-party samples (CC0-dedicated). SFX: generated in-house by scripts/audio/make_sfx.py."
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "voice": "You check your phone 96 times a day. What if one of those checks taught you Arabic?",
+      "question": "You check your phone 96 times a day. What if one of those checks taught you Arabic?",
+      "arabic": "طَائِرَة",
+      "transliteration": "ṭā'ira",
+      "emphasis": "Arabic",
+      "sfx": [
+        {
+          "at": "start",
+          "sound": "tick",
+          "offset": 0.02
+        },
+        {
+          "at": "Arabic",
+          "sound": "pop"
+        }
+      ]
+    },
+    {
+      "id": "lockscreen",
+      "kind": "lockscreen",
+      "voice": "Check your phone. [طَائِرَة]. New word, every day.",
+      "pill": "On your lock screen",
+      "clock": "9:41",
+      "date": "Monday, December 29",
+      "widgetLabel": "DAILY ARABIC",
+      "hint": "Today's word, ready",
+      "words": [
+        {
+          "arabic": "قَهْوَة",
+          "transliteration": "qahwa",
+          "english": "coffee"
+        },
+        {
+          "arabic": "مَدْرَسَة",
+          "transliteration": "madrasa",
+          "english": "school",
+          "cue": "phone"
+        },
+        {
+          "arabic": "طَائِرَة",
+          "transliteration": "ṭā'ira",
+          "english": "airplane",
+          "cue": "طائرة"
+        }
+      ],
+      "sfx": [
+        {
+          "at": "phone",
+          "sound": "tick"
+        },
+        {
+          "at": "طائرة",
+          "sound": "pop"
+        }
+      ]
+    },
+    {
+      "id": "root",
+      "kind": "root",
+      "voice": "Three letters: [طَاء، يَاء، رَاء]. To fly.",
+      "pill": "The root",
+      "letters": [
+        {
+          "arabic": "ط",
+          "name": "ṭāʾ",
+          "cue": "طاء"
+        },
+        {
+          "arabic": "ي",
+          "name": "yāʾ",
+          "cue": "ياء"
+        },
+        {
+          "arabic": "ر",
+          "name": "rāʾ",
+          "cue": "راء"
+        }
+      ],
+      "english": "to fly",
+      "englishCue": "fly",
+      "sfx": [
+        {
+          "at": "طاء",
+          "sound": "tick"
+        },
+        {
+          "at": "ياء",
+          "sound": "tick"
+        },
+        {
+          "at": "راء",
+          "sound": "tick"
+        },
+        {
+          "at": "fly",
+          "sound": "pop"
+        }
+      ]
+    },
+    {
+      "id": "pattern",
+      "kind": "pattern",
+      "voice": "Pattern [فَاعِلَة]: one who does. A flyer: an airplane.",
+      "pill": "The pattern",
+      "root": "ط ي ر",
+      "arabic": "طَائِرَة",
+      "transliteration": "ṭā'ira",
+      "english": "a flyer → airplane",
+      "englishCue": "flyer",
+      "piece": {
+        "arabic": "فَاعِلَة",
+        "english": "one who does (f.)"
+      },
+      "pieceCue": "فاعلة",
+      "sfx": [
+        {
+          "at": "فاعلة",
+          "sound": "pop"
+        },
+        {
+          "at": "flyer",
+          "sound": "tick"
+        }
+      ]
+    },
+    {
+      "id": "plural",
+      "kind": "piece",
+      "voice": "[طَائِرَات]. Airplanes.",
+      "pill": "Make it plural",
+      "previous": {
+        "arabic": "طَائِرَة",
+        "transliteration": "ṭā'ira"
+      },
+      "arabic": "طَائِرَات",
+      "transliteration": "ṭā'irāt",
+      "english": "airplanes",
+      "englishCue": "airplanes",
+      "piece": {
+        "arabic": "ات",
+        "english": "plural (‑āt)"
+      },
+      "sfx": [
+        {
+          "at": "airplanes",
+          "sound": "pop"
+        }
+      ]
+    },
+    {
+      "id": "sentence",
+      "kind": "example",
+      "voice": "A sentence: [الطَّائِرَةُ سَرِيعَةٌ]. The airplane is fast.",
+      "pill": "The sentence",
+      "arabic": "الطَّائِرَةُ سَرِيعَةٌ",
+      "transliteration": "aṭ-ṭā'iratu sarīʿatun",
+      "english": "The airplane is fast.",
+      "englishCue": "fast",
+      "gloss": [
+        {
+          "arabic": "الطَّائِرَةُ",
+          "english": "the airplane",
+          "cue": "airplane"
+        },
+        {
+          "arabic": "سَرِيعَةٌ",
+          "english": "fast",
+          "cue": "fast"
+        }
+      ],
+      "sfx": [
+        {
+          "at": "airplane",
+          "sound": "tick"
+        },
+        {
+          "at": "fast",
+          "sound": "pop"
+        }
+      ]
+    },
+    {
+      "id": "reframe",
+      "kind": "quote",
+      "voice": "No lessons. No app to open. Just one word a day.",
+      "lines": [
+        "No lessons.",
+        "No app to open.",
+        "Just one word a day."
+      ],
+      "arabic": "ط ي ر",
+      "sfx": [
+        {
+          "at": "day",
+          "sound": "chime"
+        }
+      ],
+      "cues": [
+        "No",
+        "app",
+        "Just"
+      ]
+    },
+    {
+      "id": "cta",
+      "kind": "cta",
+      "voice": "Learn Arabic from your lock screen — Daily Arabic, link in bio.",
+      "lines": [
+        "Learn Arabic",
+        "from your lock screen."
+      ],
+      "widget": {
+        "label": "DAILY ARABIC",
+        "arabic": "طَائِرَة",
+        "transliteration": "ṭā'ira · airplane"
+      },
+      "widgetCue": "Daily",
+      "pill": "Link in bio",
+      "pillCue": "link",
+      "sfx": [
+        {
+          "at": "Daily",
+          "sound": "pop"
+        },
+        {
+          "at": "bio",
+          "sound": "chime"
+        }
+      ]
+    }
+  ],
+  "caption": "Your lock screen is already teaching you Arabic: طَائِرَة (ṭā'ira) — airplane.\n\nPeel it apart:\n1. Root ط-ي-ر (ṭ-y-r) — to fly.\n2. Pattern فَاعِلَة (fāʿila) — “one who does” → طَائِرَة, a flyer: an airplane.\n3. Plural: طَائِرَات (ṭā'irāt) — airplanes.\n4. الطَّائِرَةُ سَرِيعَةٌ (aṭ-ṭā'iratu sarīʿatun) — the airplane is fast.\n\nNo lessons. No app to open. Just one word a day.\n\nLearn Arabic from your lock screen — Daily Arabic. Link in bio.\n\n#learnarabic #arabicwords #fusha #arabicvocabulary #arabicgrammar"
+}

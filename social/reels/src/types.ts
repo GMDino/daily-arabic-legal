@@ -156,6 +156,18 @@ export type ExampleSceneData = BaseScene & {
   arabic: string;
   transliteration?: string;
   english?: string;
+  englishCue?: string;
+  gloss?: Array<{arabic: string; english: string; cue: string}>;
+};
+
+export type LockscreenSceneData = BaseScene & {
+  kind: 'lockscreen';
+  pill?: string;
+  clock?: string;
+  date?: string;
+  widgetLabel?: string;
+  hint?: string;
+  words: Array<{arabic: string; transliteration?: string; english?: string; cue?: string}>;
 };
 
 export type StorySceneData =
@@ -170,6 +182,7 @@ export type StorySceneData =
   | ContrastSceneData
   | CtaSceneData
   | OriginSceneData
+  | LockscreenSceneData
   | ExampleSceneData;
 
 export type StoryData = {

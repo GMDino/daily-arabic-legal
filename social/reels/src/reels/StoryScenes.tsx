@@ -10,6 +10,7 @@ import {
   CtaSceneData,
   ExampleSceneData,
   HookSceneData,
+  LockscreenSceneData,
   OriginSceneData,
   PayoffSceneData,
   PatternSceneData,
@@ -459,6 +460,274 @@ export const RootScene: React.FC<SceneProps<RootSceneData>> = ({scene, timing}) 
         <EnglishLine size={92}>{scene.english}</EnglishLine>
       </div>
     </Center>
+  );
+};
+
+export const LockscreenScene: React.FC<SceneProps<LockscreenSceneData>> = ({scene, timing}) => {
+  const frame = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  const words = scene.words;
+  const revealAt = words.map((w, i) =>
+    i === 0 ? 0 : cueFrame(timing.words, w.cue, timing.voStart + 0.9 * i),
+  );
+  let active = 0;
+  for (let i = 0; i < words.length; i++) {
+    if (frame >= revealAt[i]) {
+      active = i;
+    }
+  }
+  const sinceSwap = active === 0 ? Math.max(0, frame - 6) : Math.max(0, frame - revealAt[active]);
+  const wordPop = spring({frame: sinceSwap, fps, config: {damping: 10, mass: 0.5, stiffness: 190}});
+  const wordScale = 0.82 + 0.18 * wordPop;
+  const wordLift = (1 - wordPop) * 26;
+
+  const phoneIn = spring({frame, fps, config: {damping: 15, mass: 0.9, stiffness: 95}});
+  const phoneY = (1 - phoneIn) * 300 + Math.sin(frame / 19) * 5;
+  const phoneRot = (1 - phoneIn) * 5 + Math.sin(frame / 27) * 0.7;
+  const wake = active === 0 ? 0 : Math.exp(-sinceSwap / 5) * 0.3;
+  const glow = Math.sin(frame / 12) * 0.5 + 0.5;
+  const word = words[active];
+
+  return (
+    <AbsoluteFill
+      style={{
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        paddingTop: 200,
+        textAlign: 'center',
+      }}
+    >
+      <div style={{opacity: Math.min(1, frame / 5)}}>
+        <Kicker>{scene.pill ?? 'On your lock screen'}</Kicker>
+      </div>
+      <div
+        style={{
+          position: 'relative',
+          transform: `translateY(${phoneY}px) rotate(${phoneRot}deg)`,
+        }}
+      >
+        <div
+          style={{
+            position: 'absolute',
+            left: '50%',
+            top: '46%',
+            width: 760,
+            height: 760,
+            marginLeft: -380,
+            marginTop: -380,
+            borderRadius: '50%',
+            background: 'radial-gradient(circle, rgba(232,84,63,0.22), rgba(232,84,63,0) 68%)',
+            transform: `scale(${0.86 + glow * 0.24})`,
+          }}
+        />
+        <div
+          style={{
+            position: 'relative',
+            width: 510,
+            height: 1040,
+            padding: 12,
+            borderRadius: 78,
+            background: 'linear-gradient(155deg, #2a2220 0%, #120f0e 55%, #241a18 100%)',
+            boxShadow: '0 48px 100px rgba(43,32,27,0.42), inset 0 0 0 2px rgba(255,255,255,0.07)',
+          }}
+        >
+          <div
+            style={{
+              position: 'relative',
+              width: '100%',
+              height: '100%',
+              borderRadius: 66,
+              overflow: 'hidden',
+              background: 'linear-gradient(165deg, #201d3c 0%, #3a2545 52%, #5c2b39 100%)',
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center',
+              paddingTop: 54,
+            }}
+          >
+            <div
+              style={{
+                position: 'absolute',
+                left: '-20%',
+                top: '-14%',
+                width: '80%',
+                height: '42%',
+                borderRadius: '50%',
+                background: 'radial-gradient(circle, rgba(232,84,63,0.45), rgba(232,84,63,0) 70%)',
+                transform: `translate(${Math.sin(frame / 24) * 30}px, ${Math.cos(frame / 21) * 20}px)`,
+              }}
+            />
+            <div
+              style={{
+                position: 'absolute',
+                right: '-24%',
+                bottom: '-10%',
+                width: '90%',
+                height: '44%',
+                borderRadius: '50%',
+                background: 'radial-gradient(circle, rgba(126,108,255,0.36), rgba(126,108,255,0) 70%)',
+              }}
+            />
+            <div
+              style={{
+                position: 'absolute',
+                inset: 0,
+                background: 'radial-gradient(circle at 50% 46%, rgba(255,255,255,0.95), rgba(255,255,255,0) 60%)',
+                opacity: wake,
+              }}
+            />
+            <div
+              style={{
+                fontFamily: fonts.latin,
+                fontWeight: 700,
+                fontSize: 128,
+                lineHeight: 1,
+                letterSpacing: '-0.03em',
+                color: 'rgba(255,255,255,0.96)',
+              }}
+            >
+              {scene.clock ?? '9:41'}
+            </div>
+            <div
+              style={{
+                fontFamily: fonts.latin,
+                fontWeight: 600,
+                fontSize: 26,
+                letterSpacing: '0.02em',
+                color: 'rgba(255,255,255,0.62)',
+                marginTop: 6,
+              }}
+            >
+              {scene.date ?? 'Monday, December 29'}
+            </div>
+            <div style={{flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', position: 'relative'}}>
+              <div
+                style={{
+                  width: 424,
+                  padding: '22px 26px 24px',
+                  borderRadius: 36,
+                  backgroundColor: colors.cream,
+                  boxShadow: '0 24px 50px rgba(0,0,0,0.32)',
+                  textAlign: 'left',
+                  transform: `scale(${wordScale}) translateY(${wordLift}px)`,
+                }}
+              >
+                <div style={{display: 'flex', alignItems: 'center', gap: 10}}>
+                  <div style={{width: 13, height: 13, borderRadius: 999, backgroundColor: colors.coral}} />
+                  <span
+                    style={{
+                      fontFamily: fonts.latin,
+                      fontWeight: 700,
+                      fontSize: 19,
+                      letterSpacing: '0.18em',
+                      color: colors.coral,
+                    }}
+                  >
+                    {scene.widgetLabel ?? 'DAILY ARABIC'}
+                  </span>
+                </div>
+                <div
+                  style={{
+                    height: 224,
+                    display: 'flex',
+                    flexDirection: 'column',
+                    justifyContent: 'center',
+                    alignItems: 'flex-start',
+                  }}
+                >
+                  <div
+                    dir="rtl"
+                    lang="ar"
+                    style={{
+                      fontFamily: fonts.arabic,
+                      fontWeight: 700,
+                      fontSize: fitArabic(word.arabic, 110, 350),
+                      lineHeight: 1.45,
+                      color: colors.ink,
+                    }}
+                  >
+                    {word.arabic}
+                  </div>
+                  {word.transliteration ? (
+                    <div
+                      style={{
+                        fontFamily: fonts.latin,
+                        fontWeight: 600,
+                        fontSize: 30,
+                        color: colors.coral,
+                        marginTop: -6,
+                      }}
+                    >
+                      {word.transliteration}
+                    </div>
+                  ) : null}
+                  {word.english ? (
+                    <div
+                      style={{
+                        fontFamily: fonts.latin,
+                        fontWeight: 500,
+                        fontSize: 30,
+                        color: colors.inkSoft,
+                        marginTop: 2,
+                      }}
+                    >
+                      {word.english}
+                    </div>
+                  ) : null}
+                </div>
+                <div
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    borderTop: '2px solid rgba(43,32,27,0.08)',
+                    paddingTop: 14,
+                  }}
+                >
+                  <span style={{fontFamily: fonts.latin, fontWeight: 600, fontSize: 19, color: colors.inkFaint}}>
+                    WORD OF THE DAY
+                  </span>
+                  <span style={{fontFamily: fonts.latin, fontWeight: 700, fontSize: 19, color: colors.coral}}>
+                    #{active + 1}
+                  </span>
+                </div>
+              </div>
+            </div>
+            {scene.hint ? (
+              <div
+                style={{
+                  padding: '12px 28px',
+                  borderRadius: 999,
+                  border: '1.5px solid rgba(255,255,255,0.24)',
+                  fontFamily: fonts.latin,
+                  fontWeight: 600,
+                  fontSize: 22,
+                  color: 'rgba(255,255,255,0.62)',
+                  marginBottom: 40,
+                }}
+              >
+                {scene.hint}
+              </div>
+            ) : (
+              <div style={{height: 30}} />
+            )}
+            <div
+              style={{
+                position: 'absolute',
+                bottom: 16,
+                left: '50%',
+                width: 136,
+                height: 6,
+                marginLeft: -68,
+                borderRadius: 999,
+                backgroundColor: 'rgba(255,255,255,0.34)',
+              }}
+            />
+          </div>
+        </div>
+      </div>
+    </AbsoluteFill>
   );
 };
 
@@ -963,10 +1232,40 @@ export const OriginScene: React.FC<SceneProps<OriginSceneData>> = ({scene, timin
   );
 };
 
-export const ExampleScene: React.FC<SceneProps<ExampleSceneData>> = ({scene}) => {
+const GlossChip: React.FC<{item: {arabic: string; english: string}; delay: number}> = ({item, delay}) => {
+  const pop = usePop(delay, 0.7);
+  return (
+    <div
+      style={{
+        ...pop,
+        display: 'flex',
+        alignItems: 'center',
+        gap: 14,
+        padding: '10px 24px 12px',
+        borderRadius: 22,
+        backgroundColor: 'rgba(255,255,255,0.86)',
+        border: `2px solid ${colors.coralBorder}`,
+        boxShadow: '0 14px 32px rgba(232,84,63,0.12)',
+      }}
+    >
+      <span
+        dir="rtl"
+        lang="ar"
+        style={{fontFamily: fonts.arabic, fontWeight: 700, fontSize: 46, lineHeight: 1.5, color: colors.ink}}
+      >
+        {item.arabic}
+      </span>
+      <span style={{fontFamily: fonts.latin, fontWeight: 700, fontSize: 26, color: colors.coral}}>=</span>
+      <span style={{fontFamily: fonts.latin, fontWeight: 600, fontSize: 30, color: colors.inkSoft}}>{item.english}</span>
+    </div>
+  );
+};
+
+export const ExampleScene: React.FC<SceneProps<ExampleSceneData>> = ({scene, timing}) => {
   const wordRise = useRise(4, 40);
   const translitRise = useRise(12, 30);
-  const englishRise = useRise(18, 30);
+  const englishAt = scene.englishCue ? cueFrame(timing.words, scene.englishCue, timing.voStart + 1.8) : 18;
+  const englishRise = useRise(englishAt, 30);
   return (
     <Center>
       {scene.pill ? <Kicker>{scene.pill}</Kicker> : null}
@@ -976,6 +1275,17 @@ export const ExampleScene: React.FC<SceneProps<ExampleSceneData>> = ({scene}) =>
       {scene.transliteration ? (
         <div style={translitRise}>
           <Translit>{scene.transliteration}</Translit>
+        </div>
+      ) : null}
+      {scene.gloss && scene.gloss.length > 0 ? (
+        <div style={{display: 'flex', gap: 14, marginTop: 24}}>
+          {scene.gloss.map((item, i) => (
+            <GlossChip
+              key={item.arabic}
+              item={item}
+              delay={cueFrame(timing.words, item.cue, timing.voStart + 1.4 + i * 0.7)}
+            />
+          ))}
         </div>
       ) : null}
       {scene.english ? (
@@ -997,6 +1307,8 @@ export const SceneView: React.FC<{scene: StorySceneData; timing: SceneTiming}> =
       return <WordScene scene={scene} timing={timing} />;
     case 'root':
       return <RootScene scene={scene} timing={timing} />;
+    case 'lockscreen':
+      return <LockscreenScene scene={scene} timing={timing} />;
     case 'pattern':
       return <PatternScene scene={scene} timing={timing} />;
     case 'piece':
