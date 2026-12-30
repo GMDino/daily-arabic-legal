@@ -6,13 +6,15 @@ import oneWordOneSentence from '../data/one-word-one-sentence.json';
 import wallahiUs from '../data/wallahi-us.json';
 import word1A2Sprint from '../data/word-1-a2-sprint.json';
 import soudSample from '../data/bikam-souq-3d.json';
+import hamamVsHammam from '../data/hamam-vs-hammam.json';
 import {DailyWordReel} from './reels/DailyWordReel';
 import {StoryReel} from './reels/StoryReel';
 import {LowPolyProps, Souk3DReel} from './reels/Souk3DReel';
+import {V2Reel} from './v2/V2Reel';
 import {ReelD} from './v2/ReelD';
 import {FPS, HEIGHT, WIDTH} from './theme';
 import {estimateStoryTiming} from './timing';
-import {DailyWordData, dailyWordDuration, StoryData, StoryProps, V2Data, V2Props} from './types';
+import {DailyWordData, dailyWordDuration, IllustratedData, IllustratedProps, StoryData, StoryProps, V2Data, V2Props} from './types';
 
 const storySample = oneWordOneSentence as StoryData;
 const storySampleProps: StoryProps = {...storySample, timing: estimateStoryTiming(storySample)};
@@ -23,6 +25,11 @@ const lowPolyProps: LowPolyProps = {
 };
 const v2Sample = wallahiUs as unknown as V2Data;
 const v2SampleProps: V2Props = {...v2Sample, timing: estimateStoryTiming(v2Sample as unknown as StoryData)};
+const illustratedSample = hamamVsHammam as unknown as IllustratedData;
+const illustratedSampleProps: IllustratedProps = {
+  ...illustratedSample,
+  timing: estimateStoryTiming(illustratedSample as unknown as StoryData),
+};
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -66,6 +73,16 @@ export const RemotionRoot: React.FC = () => {
         durationInFrames={dailyWordDuration(dailyWordSample)}
         defaultProps={dailyWordSample}
         calculateMetadata={({props}) => ({durationInFrames: dailyWordDuration(props)})}
+      />
+      <Composition
+        id="Illustrated"
+        component={V2Reel}
+        width={WIDTH}
+        height={HEIGHT}
+        fps={FPS}
+        durationInFrames={illustratedSampleProps.timing.durationInFrames}
+        defaultProps={illustratedSampleProps}
+        calculateMetadata={({props}) => ({durationInFrames: props.timing.durationInFrames})}
       />
     </>
   );

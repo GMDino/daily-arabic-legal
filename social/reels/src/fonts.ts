@@ -37,3 +37,5 @@ const spaceWeights: Array<[string, string]> = [
 for (const [weight, file] of spaceWeights) {
   loadFont({family: 'Space Grotesk', url: staticFile(`fonts/${file}`), weight});
 }
+
+loadFont({family: 'Clash Display', url: staticFile('fonts/ClashDisplay-Variable.ttf'), weight: '200 700'});

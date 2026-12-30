@@ -7,7 +7,7 @@ import {bundle} from '@remotion/bundler';
 import {ensureBrowser, renderMedia, renderStill, selectComposition} from '@remotion/renderer';
 
 const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const COMPOSITION_BY_FORMAT = {story: 'Story', 'daily-word': 'DailyWord', lowpoly3d: 'LowPoly', v2: 'V2'};
+const COMPOSITION_BY_FORMAT = {story: 'Story', 'daily-word': 'DailyWord', lowpoly3d: 'LowPoly', v2: 'V2', illustrated: 'Illustrated'};
 const FPS = 30;
 const DEFAULT_GRADE =
   "curves=r='0/0 0.5/0.52 1/1':g='0/0 0.5/0.5 1/1':b='0/0 0.5/0.48 1/1',eq=saturation=0.92,vignette=angle=PI/5.5,format=yuv420p";
@@ -273,14 +273,14 @@ const renderStory = async () => {
     const duckRatio = data.music.duckRatio ?? 6;
     const fadeOutStart = Math.max(0, durationSec - 1.0).toFixed(2);
     const mix = [
-      `[1:a]aresample=48000,atrim=0:${durationSec.toFixed(3)},volume=${musicVolume}dB,afade=t=in:st=0:d=${fadeIn},afade=t=out:st=${fadeOutStart}:d=1.0[m0]`,
+      `[1:a]aresample=48000,atrim=0:${durationSec.toFixed(3)},apad,volume=${musicVolume}dB,afade=t=in:st=0:d=${fadeIn},afade=t=out:st=${fadeOutStart}:d=1.0[m0]`,
       `[m0][0:a]sidechaincompress=threshold=0.02:ratio=${duckRatio}:attack=15:release=350[m1]`,
       `[2:a]volume=0.55[s]`,
       `[0:a][m1][s]amix=inputs=3:normalize=0:dropout_transition=0,alimiter=limit=0.95,loudnorm=I=-16:TP=-1.5:LRA=9[a]`,
     ].join(';');
     run(
       'ffmpeg',
-      ['-v', 'error', '-y', '-i', voiceWav, '-stream_loop', '-1', '-i', musicPath, '-i', sfxWav, '-filter_complex', mix, '-map', '[a]', '-ar', '48000', '-ac', '2', '-c:a', 'pcm_s16le', audioPath],
+      ['-v', 'error', '-y', '-i', voiceWav, '-i', musicPath, '-i', sfxWav, '-filter_complex', mix, '-map', '[a]', '-t', durationSec.toFixed(3), '-ar', '48000', '-ac', '2', '-c:a', 'pcm_s16le', audioPath],
       'mix',
     );
   }
@@ -327,7 +327,7 @@ const renderStory = async () => {
   const grade = data.grade ?? DEFAULT_GRADE;
   run(
     'ffmpeg',
-    ['-v', 'error', '-y', '-i', rawPath, '-i', audioPath, '-filter_complex', `[0:v]${grade}[v]`, '-map', '[v]', '-map', '1:a', '-c:v', 'libx264', '-preset', 'slow', '-crf', '17', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-movflags', '+faststart', '-shortest', videoPath],
+    ['-v', 'error', '-y', '-i', rawPath, '-i', audioPath, '-filter_complex', `[0:v]${grade}[v]`, '-map', '[v]', '-map', '1:a', '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-movflags', '+faststart', '-shortest', videoPath],
     'grade + mux',
   );
   log('✓', 'video', videoPath);
@@ -409,7 +409,7 @@ const renderDailyWord = async () => {
   }
 };
 
-if (data.format === 'story' || data.format === 'lowpoly3d' || data.format === 'v2') {
+if (data.format === 'story' || data.format === 'lowpoly3d' || data.format === 'v2' || data.format === 'illustrated') {
   await renderStory();
 } else {
   await renderDailyWord();
