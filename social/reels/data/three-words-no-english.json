@@ -1,0 +1,170 @@
+{
+  "slug": "three-words-no-english",
+  "format": "story",
+  "title": "Three Arabic Words English Can't Translate",
+  "storyboard": "storyboards/three-words-no-english.md",
+  "posterFrame": 92,
+  "voice": {
+    "name": "en-US-AvaMultilingualNeural",
+    "rate": "+12%",
+    "pitch": "+0Hz",
+    "arabicName": "ar-SA-ZariyahNeural",
+    "arabicRate": "-10%",
+    "arabicPitch": "+0Hz"
+  },
+  "leadIn": 0.12,
+  "pauseAfter": 0.18,
+  "tail": 0.85,
+  "music": {
+    "file": "assets/music/daily-arabic-bed.mp3",
+    "volumeDb": -17,
+    "license": "Voice: edge-tts neural voices en-US-AvaMultilingualNeural (narration) and ar-SA-ZariyahNeural (Arabic words) — free Microsoft Edge TTS. Music: \"Daily Arabic Bed\" — original instrumental generated in-house by scripts/audio/make_music.py, no third-party samples (CC0-dedicated). SFX: generated in-house by scripts/audio/make_sfx.py."
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "teaser",
+      "voice": "Three Arabic words English can't translate. By the last one, you'll want them in your language.",
+      "pill": "Three words",
+      "words": [
+        {
+          "arabic": "غُرْبَة",
+          "cue": "Three"
+        },
+        {
+          "arabic": "حَسْرَة",
+          "cue": "Arabic"
+        },
+        {
+          "arabic": "سَحَر",
+          "cue": "words"
+        }
+      ],
+      "line": "English can't translate.",
+      "emphasis": "translate",
+      "sfx": [
+        {
+          "at": "Three",
+          "sound": "tick"
+        },
+        {
+          "at": "Arabic",
+          "sound": "tick"
+        },
+        {
+          "at": "words",
+          "sound": "tick"
+        },
+        {
+          "at": "translate",
+          "sound": "pop"
+        },
+        {
+          "at": "last",
+          "sound": "chime"
+        }
+      ]
+    },
+    {
+      "id": "ghurba",
+      "kind": "hook",
+      "voice": "[غُرْبَة]. Ghurba: the ache of being far from home. The longer you're away, the heavier it gets.",
+      "pill": "Word 1 of 3",
+      "question": "the ache of being far from home.",
+      "arabic": "غُرْبَة",
+      "transliteration": "ghurba",
+      "emphasis": "home",
+      "sfx": [
+        {
+          "at": "start",
+          "sound": "tick",
+          "offset": 0.02
+        },
+        {
+          "at": "home",
+          "sound": "pop"
+        }
+      ]
+    },
+    {
+      "id": "hasra",
+      "kind": "hook",
+      "voice": "[حَسْرَة]. Hasra: deep regret over something lost. The Qur'an uses it for regret that comes too late.",
+      "pill": "Word 2 of 3",
+      "question": "deep regret over something lost.",
+      "arabic": "حَسْرَة",
+      "transliteration": "ḥasra",
+      "emphasis": "lost",
+      "sfx": [
+        {
+          "at": "start",
+          "sound": "tick",
+          "offset": 0.02
+        },
+        {
+          "at": "lost",
+          "sound": "pop"
+        }
+      ]
+    },
+    {
+      "id": "sahar",
+      "kind": "hook",
+      "voice": "[سَحَر]. Sahar: the hour before dawn, when people make du'aa. The Qur'an singles out those who wake for it.",
+      "pill": "Word 3 of 3",
+      "question": "the hour before dawn, when people make duʿāʾ.",
+      "arabic": "سَحَر",
+      "transliteration": "saḥar",
+      "emphasis": "dawn",
+      "sfx": [
+        {
+          "at": "start",
+          "sound": "tick",
+          "offset": 0.02
+        },
+        {
+          "at": "dawn",
+          "sound": "pop"
+        }
+      ]
+    },
+    {
+      "id": "payoff",
+      "kind": "quote",
+      "voice": "One word can hold a whole feeling.",
+      "lines": [
+        "One word can hold",
+        "a whole feeling."
+      ],
+      "arabic": "غُرْبَة"
+    },
+    {
+      "id": "cta",
+      "kind": "cta",
+      "voice": "Learn Arabic from your lock screen — Daily Arabic, link in bio.",
+      "lines": [
+        "Learn Arabic",
+        "from your lock screen."
+      ],
+      "widget": {
+        "label": "DAILY ARABIC",
+        "arabic": "غُرْبَة",
+        "transliteration": "ghurba · homesickness"
+      },
+      "widgetCue": "Daily",
+      "pill": "Link in bio",
+      "pillCue": "link",
+      "sfx": [
+        {
+          "at": "Daily",
+          "sound": "pop"
+        },
+        {
+          "at": "bio",
+          "sound": "chime"
+        }
+      ]
+    }
+  ],
+  "caption": "Three Arabic words English can't translate:\n\n1. غُرْبَة (ghurba) — the ache of being far from home.\n2. حَسْرَة (ḥasra) — deep regret over something lost.\n3. سَحَر (saḥar) — the hour before dawn, when people make duʿāʾ.\n\nOne word can hold a whole feeling.\n\nLearn Arabic from your lock screen — Daily Arabic. Link in bio.\n\n#learnarabic #arabicwords #fusha #quranicarabic #arabicvocabulary"
+}

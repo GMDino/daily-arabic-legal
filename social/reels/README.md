@@ -102,7 +102,8 @@ anything else — unknown fields are ignored.
 
 | `kind`    | Fields | Renders |
 | --------- | ------ | ------- |
-| `hook`    | `question`, `arabic`, `transliteration?`, `emphasis?` (word) | Poster-ready question hook: the question (underlined on `emphasis`) over the huge Arabic word with halo and translit |
+| `hook`    | `question`, `arabic`, `transliteration?`, `emphasis?` (word), `pill?` | Poster-ready question hook: the question (underlined on `emphasis`) over the huge Arabic word with halo and translit |
+| `teaser`  | `words: [{arabic, cue?}]`, `line`, `pill?`, `emphasis?` | Stacked hero words that pop on their cues and bob with a cycling highlight, then an English line + underline (3-word listicle hook) |
 | `word`    | `arabic`, `transliteration?`, `english?`, `englishCue?`, `syllables?`, `syllableCue?`, `breakAt?`, `note?` | Big word; syllable chips pop across the spoken `syllableCue` token (or the voice span) and tumble off on `breakAt`; `note` adds a draining countdown bar |
 | `root`    | `letters: [{arabic, name, cue}]`, `english`, `englishCue?` | Three giant root letters (RTL) stamp in on each `cue` word, names beneath, English after the last |
 | `pattern` | `root`, `arabic`, `transliteration?`, `english`, `englishCue?`, `piece: {arabic, english}`, `pieceCue?`, `slots?`, `lit?`, `pill?` | Root → arrow → formed word, coral piece pill, English, slots strip |

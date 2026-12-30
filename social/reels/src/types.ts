@@ -31,8 +31,17 @@ type BaseScene = {
 export type HookSceneData = BaseScene & {
   kind: 'hook';
   question: string;
+  pill?: string;
   arabic: string;
   transliteration?: string;
+  emphasis?: string;
+};
+
+export type TeaserSceneData = BaseScene & {
+  kind: 'teaser';
+  pill?: string;
+  words: Array<{arabic: string; cue?: string}>;
+  line: string;
   emphasis?: string;
 };
 
@@ -132,6 +141,7 @@ export type ExampleSceneData = BaseScene & {
 
 export type StorySceneData =
   | HookSceneData
+  | TeaserSceneData
   | WordSceneData
   | RootSceneData
   | PatternSceneData

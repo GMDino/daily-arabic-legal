@@ -16,6 +16,7 @@ import {
   RootSceneData,
   SceneTiming,
   StorySceneData,
+  TeaserSceneData,
   WordSceneData,
 } from '../types';
 
@@ -244,6 +245,59 @@ const Countdown: React.FC<{label: string; startFrame: number; endFrame: number}>
   );
 };
 
+const TeaserWord: React.FC<{word: {arabic: string; cue?: string}; delay: number; index: number; active: boolean}> = ({
+  word,
+  delay,
+  index,
+  active,
+}) => {
+  const frame = useCurrentFrame();
+  const pop = usePop(delay, 0.7);
+  const bob = Math.sin(frame / 14 + index * 1.3) * 5;
+  return (
+    <div style={{opacity: pop.opacity, transform: `${pop.transform} translateY(${bob}px)`}}>
+      <ArabicWord
+        size={fitArabic(word.arabic, 176, HEROW)}
+        color={colors.ink}
+        style={{
+          transform: `scale(${active ? 1.05 : 1})`,
+          lineHeight: 1.3,
+          textShadow: active ? '0 12px 34px rgba(232, 84, 63, 0.26)' : undefined,
+        }}
+      >
+        {word.arabic}
+      </ArabicWord>
+    </div>
+  );
+};
+
+export const TeaserScene: React.FC<SceneProps<TeaserSceneData>> = ({scene, timing}) => {
+  const frame = useCurrentFrame();
+  const emphasisAt = cueFrame(timing.words, scene.emphasis, timing.voStart + 1.6);
+  const active = scene.words.length ? Math.floor(frame / 24) % scene.words.length : -1;
+
+  return (
+    <Center>
+      {scene.pill ? <Kicker>{scene.pill}</Kicker> : null}
+      <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 0, marginTop: 10}}>
+        {scene.words.map((word, i) => (
+          <TeaserWord
+            key={word.arabic}
+            word={word}
+            index={i}
+            active={i === active}
+            delay={cueFrame(timing.words, word.cue, timing.voStart + i * 0.35)}
+          />
+        ))}
+      </div>
+      <div style={{position: 'relative', display: 'inline-block', marginTop: 30}}>
+        <EnglishLine size={86}>{scene.line}</EnglishLine>
+        <Underline delay={emphasisAt} thickness={11} />
+      </div>
+    </Center>
+  );
+};
+
 export const HookScene: React.FC<SceneProps<HookSceneData>> = ({scene, timing}) => {
   const frame = useCurrentFrame();
   const emphasisAt = cueFrame(timing.words, scene.emphasis, timing.voStart + 1.6);
@@ -255,6 +309,7 @@ export const HookScene: React.FC<SceneProps<HookSceneData>> = ({scene, timing}) 
 
   return (
     <Center>
+      {scene.pill ? <Kicker>{scene.pill}</Kicker> : null}
       <div
         style={{
           position: 'relative',
@@ -826,6 +881,8 @@ export const SceneView: React.FC<{scene: StorySceneData; timing: SceneTiming}> =
   switch (scene.kind) {
     case 'hook':
       return <HookScene scene={scene} timing={timing} />;
+    case 'teaser':
+      return <TeaserScene scene={scene} timing={timing} />;
     case 'word':
       return <WordScene scene={scene} timing={timing} />;
     case 'root':
