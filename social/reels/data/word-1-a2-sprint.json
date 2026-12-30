@@ -1,0 +1,32 @@
+{
+  "slug": "word-1-a2-sprint",
+  "format": "daily-word",
+  "posterFrame": 60,
+  "seriesLabel": "A2 SPRINT",
+  "index": 1,
+  "word": {
+    "arabic": "طَائِرَة",
+    "transliteration": "ṭā'ira",
+    "english": "airplane",
+    "detail": "noun · feminine · plural طَائِرَات"
+  },
+  "example": {
+    "arabic": "الطَّائِرَةُ سَرِيعَةٌ",
+    "transliteration": "aṭ-ṭā'iratu sarīʿatun",
+    "english": "The airplane is fast."
+  },
+  "outro": {
+    "headline": [
+      "Word 1 of your",
+      "A2 sprint"
+    ],
+    "cta": "Comment if you'd use it"
+  },
+  "beats": {
+    "word": 1,
+    "meaning": 2,
+    "example": 2,
+    "outro": 2
+  },
+  "caption": "Word 1 of your A2 sprint: طَائِرَة (ṭā'ira) — airplane ✈️\n\nExample: الطَّائِرَةُ سَرِيعَةٌ — aṭ-ṭā'iratu sarīʿatun — “The airplane is fast.”\n\nOne word a day, right on your lock screen. Comment if you'd use it 👇\n\n#learnarabic #arabicvocabulary #fusha #a2arabic"
+}

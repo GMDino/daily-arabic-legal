@@ -1,0 +1,293 @@
+{
+  "slug": "one-word-one-sentence",
+  "format": "story",
+  "title": "Why does this word mean “we used it”?",
+  "storyboard": "storyboards/one-word-one-sentence.md",
+  "posterFrame": 0,
+  "voice": {
+    "name": "en-US-AndrewMultilingualNeural",
+    "rate": "+12%",
+    "pitch": "+0Hz",
+    "arabicName": "ar-SA-HamedNeural",
+    "arabicRate": "+0%"
+  },
+  "leadIn": 0.08,
+  "pauseAfter": 0.16,
+  "tail": 0.75,
+  "music": {
+    "file": "assets/music/daily-arabic-bed.mp3",
+    "volumeDb": -17,
+    "license": "Voice: edge-tts neural voices — en-US-AndrewMultilingualNeural (narration) and ar-SA-HamedNeural (Arabic words), free Microsoft Edge TTS. Music: \"Daily Arabic Bed\" — original instrumental generated in-house by scripts/audio/make_music.py, no third-party samples (CC0-dedicated). SFX: generated in-house by scripts/audio/make_sfx.py."
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "voice": "This Arabic word, [اِسْتَعْمَلْنَاهُ], means 'we used it'. Why?",
+      "question": "Why does this word mean “we used it”?",
+      "arabic": "اِسْتَعْمَلْنَاهُ",
+      "transliteration": "istaʿmalnāhu",
+      "emphasis": "used",
+      "sfx": [
+        {
+          "at": "start",
+          "sound": "tick",
+          "offset": 0.0
+        },
+        {
+          "at": "used",
+          "sound": "pop"
+        }
+      ]
+    },
+    {
+      "id": "seconds",
+      "kind": "word",
+      "voice": "Long words make you want to quit. Give me thirty seconds.",
+      "arabic": "اِسْتَعْمَلْنَاهُ",
+      "transliteration": "istaʿmalnāhu",
+      "syllables": [
+        "is",
+        "taʿ",
+        "mal",
+        "nā",
+        "hu"
+      ],
+      "note": "30 seconds",
+      "sfx": [
+        {
+          "at": "start",
+          "sound": "tick",
+          "offset": 0.0
+        }
+      ]
+    },
+    {
+      "id": "root",
+      "kind": "root",
+      "voice": "Find the root hiding inside: [عين، ميم، لام]. To do, to work.",
+      "letters": [
+        {
+          "arabic": "ع",
+          "name": "ʿayn",
+          "cue": "عين"
+        },
+        {
+          "arabic": "م",
+          "name": "mīm",
+          "cue": "ميم"
+        },
+        {
+          "arabic": "ل",
+          "name": "lām",
+          "cue": "لام"
+        }
+      ],
+      "english": "to do, to work",
+      "englishCue": "To",
+      "sfx": [
+        {
+          "at": "عين",
+          "sound": "tick"
+        },
+        {
+          "at": "ميم",
+          "sound": "tick"
+        },
+        {
+          "at": "لام",
+          "sound": "tick"
+        },
+        {
+          "at": "لام",
+          "sound": "pop",
+          "offset": 0.5
+        }
+      ]
+    },
+    {
+      "id": "pattern",
+      "kind": "pattern",
+      "voice": "Form Ten turns it into [اِسْتَعْمَلَ]: to use.",
+      "root": "ع م ل",
+      "arabic": "اِسْتَعْمَلَ",
+      "transliteration": "istaʿmala",
+      "english": "to use",
+      "englishCue": "use",
+      "piece": {
+        "arabic": "اِسْتَفْعَلَ",
+        "english": "Form Ten"
+      },
+      "pieceCue": "Form",
+      "slots": [
+        "VERB",
+        "WE",
+        "IT"
+      ],
+      "lit": 1,
+      "sfx": [
+        {
+          "at": "start",
+          "sound": "tick",
+          "offset": 0.05
+        },
+        {
+          "at": "Form",
+          "sound": "pop"
+        },
+        {
+          "at": "use",
+          "sound": "tick"
+        }
+      ]
+    },
+    {
+      "id": "add-na",
+      "kind": "piece",
+      "voice": "Who used it? Add [نَا]: we.",
+      "previous": {
+        "arabic": "اِسْتَعْمَلَ",
+        "transliteration": "istaʿmala"
+      },
+      "arabic": "اِسْتَعْمَلْنَا",
+      "transliteration": "istaʿmalnā",
+      "english": "we used",
+      "englishCue": "we",
+      "piece": {
+        "arabic": "نَا",
+        "english": "we"
+      },
+      "slots": [
+        "VERB",
+        "WE",
+        "IT"
+      ],
+      "lit": 2,
+      "sfx": [
+        {
+          "at": "start",
+          "sound": "tick",
+          "offset": 0.1
+        },
+        {
+          "at": "we",
+          "sound": "pop"
+        }
+      ]
+    },
+    {
+      "id": "add-hu",
+      "kind": "piece",
+      "voice": "And what was used? One letter, [هُ]: it.",
+      "previous": {
+        "arabic": "اِسْتَعْمَلْنَا",
+        "transliteration": "istaʿmalnā"
+      },
+      "arabic": "اِسْتَعْمَلْنَاهُ",
+      "transliteration": "istaʿmalnāhu",
+      "english": "we used it",
+      "englishCue": "it",
+      "piece": {
+        "arabic": "هُ",
+        "english": "it"
+      },
+      "slots": [
+        "VERB",
+        "WE",
+        "IT"
+      ],
+      "lit": 3,
+      "sfx": [
+        {
+          "at": "start",
+          "sound": "tick",
+          "offset": 0.1
+        },
+        {
+          "at": "it",
+          "sound": "pop"
+        }
+      ]
+    },
+    {
+      "id": "payoff",
+      "kind": "payoff",
+      "voice": "Verb, subject, object: one word. [اِسْتَعْمَلْنَاهُ].",
+      "arabic": "اِسْتَعْمَلْنَاهُ",
+      "transliteration": "istaʿmalnāhu",
+      "chips": [
+        {
+          "label": "VERB",
+          "cue": "Verb"
+        },
+        {
+          "label": "WE · SUBJECT",
+          "cue": "subject"
+        },
+        {
+          "label": "IT · OBJECT",
+          "cue": "object"
+        }
+      ],
+      "stamp": "A WHOLE SENTENCE",
+      "stampCue": "word",
+      "english": "we used it",
+      "sfx": [
+        {
+          "at": "Verb",
+          "sound": "tick"
+        },
+        {
+          "at": "subject",
+          "sound": "tick"
+        },
+        {
+          "at": "object",
+          "sound": "tick"
+        },
+        {
+          "at": "word",
+          "sound": "chime"
+        }
+      ]
+    },
+    {
+      "id": "reframe",
+      "kind": "quote",
+      "voice": "Once you see the root, long words stop being long.",
+      "lines": [
+        "Once you see the root,",
+        "long words stop being long."
+      ],
+      "arabic": "ع م ل"
+    },
+    {
+      "id": "cta",
+      "kind": "cta",
+      "voice": "Learn Arabic from your lock screen — Daily Arabic, link in bio.",
+      "lines": [
+        "Learn Arabic",
+        "from your lock screen."
+      ],
+      "widget": {
+        "label": "DAILY ARABIC",
+        "arabic": "طَائِرَة",
+        "transliteration": "ṭā'ira · airplane"
+      },
+      "widgetCue": "Daily",
+      "pill": "Link in bio",
+      "pillCue": "link",
+      "sfx": [
+        {
+          "at": "Daily",
+          "sound": "pop"
+        },
+        {
+          "at": "bio",
+          "sound": "chime"
+        }
+      ]
+    }
+  ],
+  "caption": "Why does this one Arabic word mean “we used it”? اِسْتَعْمَلْنَاهُ (istaʿmalnāhu) — one word, three jobs.\n\nPeel it apart:\n1. ع-م-ل — the root: to do, to work.\n2. اِسْتَعْمَلَ (istaʿmala) — Form Ten of the root: to use.\n3. + نَا (nā) — “we” → اِسْتَعْمَلْنَا — we used.\n4. + هُ (hu) — “it” → اِسْتَعْمَلْنَاهُ — we used it.\n\nVerb + subject + object, all in one word. Once you see the root, long words stop being long.\n\nLearn Arabic from your lock screen — Daily Arabic. Link in bio.\n\n#learnarabic #arabicwords #fusha #arabicvocabulary #arabicgrammar"
+}

@@ -1,0 +1,190 @@
+import {FPS} from './theme';
+
+export type WordTiming = {w: string; t: number; d: number};
+
+export type SceneTiming = {
+  id: string;
+  from: number;
+  durationInFrames: number;
+  voStart: number;
+  voEnd: number;
+  words: WordTiming[];
+  whisper: WordTiming[];
+};
+
+export type StoryTiming = {
+  fps: number;
+  durationInFrames: number;
+  scenes: SceneTiming[];
+};
+
+export type SfxName = 'whoosh' | 'tick' | 'pop' | 'chime';
+
+export type SfxCue = {at: string; sound: SfxName; offset?: number};
+
+type BaseScene = {
+  id: string;
+  voice: string;
+  sfx?: SfxCue[];
+};
+
+export type HookSceneData = BaseScene & {
+  kind: 'hook';
+  question: string;
+  arabic: string;
+  transliteration?: string;
+  emphasis?: string;
+};
+
+export type WordSceneData = BaseScene & {
+  kind: 'word';
+  pill?: string;
+  arabic: string;
+  transliteration?: string;
+  english?: string;
+  englishCue?: string;
+  syllables?: string[];
+  syllableCue?: string;
+  breakAt?: string;
+  note?: string;
+};
+
+export type RootSceneData = BaseScene & {
+  kind: 'root';
+  pill?: string;
+  letters: Array<{arabic: string; name: string; cue: string}>;
+  english: string;
+  englishCue?: string;
+};
+
+export type PatternSceneData = BaseScene & {
+  kind: 'pattern';
+  pill?: string;
+  root: string;
+  arabic: string;
+  transliteration?: string;
+  english: string;
+  englishCue?: string;
+  piece: {arabic: string; english: string};
+  pieceCue?: string;
+  slots?: string[];
+  lit?: number;
+};
+
+export type PieceSceneData = BaseScene & {
+  kind: 'piece';
+  pill?: string;
+  previous: {arabic: string; transliteration?: string};
+  arabic: string;
+  transliteration?: string;
+  english: string;
+  englishCue?: string;
+  piece: {arabic: string; english: string};
+  slots?: string[];
+  lit?: number;
+};
+
+export type PayoffSceneData = BaseScene & {
+  kind: 'payoff';
+  arabic: string;
+  transliteration?: string;
+  english?: string;
+  chips: Array<{label: string; cue: string}>;
+  stamp: string;
+  stampCue?: string;
+  stampOffset?: number;
+};
+
+export type QuoteSceneData = BaseScene & {
+  kind: 'quote';
+  lines: string[];
+  arabic?: string;
+};
+
+export type CtaSceneData = BaseScene & {
+  kind: 'cta';
+  lines: string[];
+  widget?: {label: string; arabic: string; transliteration?: string};
+  widgetCue?: string;
+  pill?: string;
+  pillCue?: string;
+  handle?: string;
+};
+
+export type ExampleSceneData = BaseScene & {
+  kind: 'example';
+  pill?: string;
+  arabic: string;
+  transliteration?: string;
+  english?: string;
+};
+
+export type StorySceneData =
+  | HookSceneData
+  | WordSceneData
+  | RootSceneData
+  | PatternSceneData
+  | PieceSceneData
+  | PayoffSceneData
+  | QuoteSceneData
+  | CtaSceneData
+  | ExampleSceneData;
+
+export type StoryData = {
+  slug: string;
+  format: 'story';
+  title?: string;
+  storyboard?: string;
+  posterFrame?: number;
+  voice: {name: string; rate?: string; pitch?: string; arabicName?: string; arabicRate?: string};
+  leadIn?: number;
+  pauseAfter?: number;
+  tail?: number;
+  music: {file: string; volumeDb: number; license: string};
+  scenes: StorySceneData[];
+  caption: string;
+};
+
+export type StoryProps = StoryData & {timing: StoryTiming};
+
+export type DailyWordData = {
+  slug: string;
+  format: 'daily-word';
+  posterFrame: number;
+  seriesLabel: string;
+  index: number;
+  word: {
+    arabic: string;
+    transliteration: string;
+    english: string;
+    detail?: string;
+  };
+  example: {
+    arabic: string;
+    transliteration: string;
+    english: string;
+  };
+  outro: {
+    headline: string[];
+    cta: string;
+  };
+  beats: {
+    word: number;
+    meaning: number;
+    example: number;
+    outro: number;
+  };
+  caption: string;
+};
+
+export type ReelData = StoryData | DailyWordData;
+
+export const COMPOSITION_BY_FORMAT: Record<ReelData['format'], string> = {
+  story: 'Story',
+  'daily-word': 'DailyWord',
+};
+
+export const toFrames = (seconds: number) => Math.round(seconds * FPS);
+
+export const dailyWordDuration = (data: DailyWordData) =>
+  toFrames(data.beats.word) + toFrames(data.beats.meaning) + toFrames(data.beats.example) + toFrames(data.beats.outro);
