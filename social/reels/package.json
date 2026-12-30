@@ -19,11 +19,13 @@
     "@remotion/renderer": "4.0.551",
     "react": "19.2.0",
     "react-dom": "19.2.0",
-    "remotion": "4.0.551"
+    "remotion": "4.0.551",
+    "three": "^0.188.0"
   },
   "devDependencies": {
     "@types/react": "19.2.7",
     "@types/react-dom": "19.2.3",
+    "@types/three": "^0.188.0",
     "typescript": "5.9.3"
   },
   "packageManager": "pnpm@10.34.10",

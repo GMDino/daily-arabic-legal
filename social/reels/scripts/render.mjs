@@ -1,14 +1,45 @@
 #!/usr/bin/env node
 import {spawnSync} from 'node:child_process';
-import {existsSync, mkdirSync, readFileSync, writeFileSync} from 'node:fs';
+import {existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync} from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {bundle} from '@remotion/bundler';
 import {ensureBrowser, renderMedia, renderStill, selectComposition} from '@remotion/renderer';
 
 const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const COMPOSITION_BY_FORMAT = {story: 'Story', 'daily-word': 'DailyWord'};
+const COMPOSITION_BY_FORMAT = {story: 'Story', 'daily-word': 'DailyWord', lowpoly3d: 'LowPoly'};
 const FPS = 30;
+const DEFAULT_GRADE =
+  "curves=r='0/0 0.5/0.52 1/1':g='0/0 0.5/0.5 1/1':b='0/0 0.5/0.48 1/1',eq=saturation=0.92,vignette=angle=PI/5.5,format=yuv420p";
+
+// Prefer a local Chromium (for example the Playwright build already on the device) over a fresh download.
+const findBrowser = () => {
+  const fromEnv = process.env.REMOTION_BROWSER_EXECUTABLE;
+  if (fromEnv && existsSync(fromEnv)) return fromEnv;
+  const roots = [
+    process.env.LOCALAPPDATA ? path.join(process.env.LOCALAPPDATA, 'ms-playwright') : null,
+    process.env.HOME ? path.join(process.env.HOME, '.cache', 'ms-playwright') : null,
+  ].filter(Boolean);
+  for (const base of roots) {
+    if (!existsSync(base)) continue;
+    const dirs = readdirSync(base)
+      .filter((d) => d.startsWith('chromium-'))
+      .sort()
+      .reverse();
+    for (const dir of dirs) {
+      const candidates = [
+        path.join(base, dir, 'chrome-win64', 'chrome.exe'),
+        path.join(base, dir, 'chrome-linux', 'chrome'),
+        path.join(base, dir, 'chrome-linux64', 'chrome'),
+        path.join(base, dir, 'chrome-mac', 'Chromium.app', 'Contents', 'MacOS', 'Chromium'),
+      ];
+      const hit = candidates.find((c) => existsSync(c));
+      if (hit) return hit;
+    }
+  }
+  return undefined;
+};
+const browserExecutable = findBrowser();
 const USAGE =
   'Usage: pnpm reel <slug|path/to/data.json> [--out=<dir>] [--poster-frame=<frame>] [--no-video] [--no-poster] [--reuse-audio]';
 
@@ -126,12 +157,22 @@ const renderStory = async () => {
     ensureAudioAssets();
 
     console.log('1/4 Voiceover (edge-tts) + Whisper word timings');
-    run(python, ['scripts/audio/tts.py', '--data', dataPath, '--out', voDir], 'edge-tts');
-    const linesMeta = JSON.parse(readFileSync(path.join(voDir, 'lines.json'), 'utf8'));
+    const linesMetaPath = path.join(voDir, 'lines.json');
+    if (flags['reuse-vo'] && existsSync(linesMetaPath)) {
+      console.log('  reusing existing voiceover (--reuse-vo)');
+    } else {
+      run(python, ['scripts/audio/tts.py', '--data', dataPath, '--out', voDir], 'edge-tts');
+    }
+    const linesMeta = JSON.parse(readFileSync(linesMetaPath, 'utf8'));
     const lines = linesMeta.lines.map((line) => ({...line, duration: probeDuration(line.file)}));
 
-    run(python, ['scripts/audio/align.py', '--vo', voDir, '--out', path.join(buildDir, 'whisper.json')], 'whisper');
-    const whisperAll = JSON.parse(readFileSync(path.join(buildDir, 'whisper.json'), 'utf8'));
+    const whisperPath = path.join(buildDir, 'whisper.json');
+    if (flags['reuse-align'] && existsSync(whisperPath)) {
+      console.log('  reusing existing whisper timings (--reuse-align)');
+    } else {
+      run(python, ['scripts/audio/align.py', '--vo', voDir, '--out', whisperPath], 'whisper');
+    }
+    const whisperAll = JSON.parse(readFileSync(whisperPath, 'utf8'));
 
     // Timeline: every scene gets leadIn + spoken line + pause (last scene gets the tail instead).
     const leadInFrames = Math.round((data.leadIn ?? 0.15) * FPS);
@@ -239,9 +280,23 @@ const renderStory = async () => {
 
   console.log('3/4 Render motion (Remotion)');
   const props = JSON.parse(readFileSync(propsPath, 'utf8'));
-  await ensureBrowser();
+  if (!browserExecutable) await ensureBrowser();
   const serveUrl = await bundle({entryPoint: path.join(projectRoot, 'src/index.ts')});
-  const composition = await selectComposition({serveUrl, id: compositionId, inputProps: props});
+  if (flags.stills) {
+    const frames = String(flags.stills)
+      .split(',')
+      .map((n) => Number(n))
+      .filter((n) => Number.isFinite(n));
+    const stillComp = await selectComposition({serveUrl, id: compositionId, inputProps: props, browserExecutable, timeoutInMilliseconds: 120000});
+    for (const fr of frames) {
+      const out = path.join(buildDir, `still-${String(fr).padStart(4, '0')}.jpg`);
+      await renderStill({composition: stillComp, serveUrl, frame: fr, output: out, inputProps: props, imageFormat: 'jpeg', jpegQuality: 88, overwrite: true, browserExecutable});
+      log('·', 'still', `${out} (frame ${fr})`);
+    }
+    console.log('still previews done');
+    return;
+  }
+  const composition = await selectComposition({serveUrl, id: compositionId, inputProps: props, browserExecutable, timeoutInMilliseconds: 120000});
   await renderMedia({
     composition,
     serveUrl,
@@ -251,11 +306,18 @@ const renderStory = async () => {
     outputLocation: rawPath,
     inputProps: props,
     overwrite: true,
+    browserExecutable,
+    timeoutInMilliseconds: 180000,
+    concurrency: Number(process.env.REMOTION_CONCURRENCY ?? 1),
+    onProgress: ({renderedFrames, encodedFrames, progress}) => {
+      if (renderedFrames % 50 === 0 || progress === 1) {
+        console.log(`  rendered ${renderedFrames} frames (${Math.round(progress * 100)}%)`);
+      }
+    },
   });
 
   console.log('4/4 Grade + AAC mux + poster');
-  const grade =
-    "curves=r='0/0 0.5/0.52 1/1':g='0/0 0.5/0.5 1/1':b='0/0 0.5/0.48 1/1',eq=saturation=0.92,vignette=angle=PI/5.5,format=yuv420p";
+  const grade = data.grade ?? DEFAULT_GRADE;
   run(
     'ffmpeg',
     ['-v', 'error', '-y', '-i', rawPath, '-i', audioPath, '-filter_complex', `[0:v]${grade}[v]`, '-map', '[v]', '-map', '1:a', '-c:v', 'libx264', '-preset', 'slow', '-crf', '17', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-movflags', '+faststart', '-shortest', videoPath],
@@ -287,16 +349,16 @@ const renderStory = async () => {
   log('✓', 'cover', `${poster34} (3:4 grid crop)`);
 
   if (data.caption) {
-    const licence = data.music?.license ? `\n\n—\n${data.music.license}` : '';
+    const licence = data.music?.license ? `\n\n${data.music.license}` : '';
     writeAudioFile(captionPath, `${data.caption}${licence}`);
     log('✓', 'caption', captionPath);
   }
 };
 
 const renderDailyWord = async () => {
-  await ensureBrowser();
+  if (!browserExecutable) await ensureBrowser();
   const serveUrl = await bundle({entryPoint: path.join(projectRoot, 'src/index.ts')});
-  const composition = await selectComposition({serveUrl, id: compositionId, inputProps: data});
+  const composition = await selectComposition({serveUrl, id: compositionId, inputProps: data, browserExecutable});
   const seconds = (composition.durationInFrames / composition.fps).toFixed(1);
   console.log(`Reel "${slug}" (${compositionId}) → ${outDir}`);
   console.log(`  ${composition.width}x${composition.height} @ ${composition.fps}fps · ${seconds}s`);
@@ -340,7 +402,7 @@ const renderDailyWord = async () => {
   }
 };
 
-if (data.format === 'story') {
+if (data.format === 'story' || data.format === 'lowpoly3d') {
   await renderStory();
 } else {
   await renderDailyWord();
