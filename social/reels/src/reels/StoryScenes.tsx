@@ -5,6 +5,8 @@ import {fitArabic} from '../components/arabic';
 import {colors, fonts, SAFE_X} from '../theme';
 import {cueFrame, cueSeconds, normalizeWord} from '../timing';
 import {
+  ContrastSceneData,
+  ContrastSide,
   CtaSceneData,
   ExampleSceneData,
   HookSceneData,
@@ -657,7 +659,7 @@ export const QuoteScene: React.FC<SceneProps<QuoteSceneData>> = ({scene, timing}
             position: 'absolute',
             fontFamily: fonts.arabic,
             fontWeight: 700,
-            fontSize: 620,
+            fontSize: scene.ghostSize ?? 620,
             lineHeight: 1.4,
             color: 'rgba(232,84,63,0.08)',
             transform: 'rotate(-6deg)',
@@ -669,11 +671,119 @@ export const QuoteScene: React.FC<SceneProps<QuoteSceneData>> = ({scene, timing}
       ) : null}
       <div style={{position: 'relative', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 14}}>
         {scene.lines.map((line, i) => {
-          const firstWord = line.split(' ')[0];
+          const firstWord = scene.cues?.[i] ?? line.split(' ')[0];
           const delay = cueFrame(timing.words, firstWord, timing.voStart + i * 1.1);
           return <QuoteLine key={line} text={line} delay={delay} italic={i % 2 === 1} />;
         })}
       </div>
+    </Center>
+  );
+};
+
+const VerdictBadge: React.FC<{verdict: 'right' | 'wrong'; delay: number}> = ({verdict, delay}) => {
+  const pop = usePop(delay, 0.5);
+  const right = verdict === 'right';
+  return (
+    <div
+      style={{
+        ...pop,
+        width: 76,
+        height: 76,
+        borderRadius: 999,
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        backgroundColor: right ? colors.coral : 'transparent',
+        border: right ? 'none' : `5px solid ${colors.coral}`,
+        color: right ? colors.cream : colors.coral,
+        fontFamily: fonts.latin,
+        fontWeight: 700,
+        fontSize: 46,
+        lineHeight: 1,
+        flexShrink: 0,
+      }}
+    >
+      {right ? '✓' : '✕'}
+    </div>
+  );
+};
+
+const ContrastRow: React.FC<{side: ContrastSide; delay: number}> = ({side, delay}) => {
+  const frame = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  const f = frame - delay;
+  const enter = spring({frame: Math.max(0, f), fps, config: {damping: 13, mass: 0.6, stiffness: 160}});
+  const opacity = interpolate(f, [0, 6], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  const wrong = side.verdict === 'wrong';
+  const strike = wrong
+    ? interpolate(f, [8, 22], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})
+    : 0;
+  const wordSize = fitArabic(side.arabic, 172, 700);
+  return (
+    <div
+      style={{
+        opacity,
+        transform: `translateY(${(1 - enter) * 70}px)`,
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+      }}
+    >
+      <div style={{display: 'flex', alignItems: 'center', gap: 20}}>
+        <div style={{position: 'relative'}}>
+          <ArabicWord size={wordSize} color={wrong ? 'rgba(43,32,27,0.45)' : colors.ink}>
+            {side.arabic}
+          </ArabicWord>
+          {wrong ? (
+            <div
+              style={{
+                position: 'absolute',
+                left: -12,
+                right: -12,
+                top: '51%',
+                height: 12,
+                borderRadius: 999,
+                backgroundColor: colors.coral,
+                transformOrigin: 'left center',
+                transform: `rotate(-3deg) scaleX(${strike})`,
+              }}
+            />
+          ) : null}
+        </div>
+        {side.verdict ? <VerdictBadge verdict={side.verdict} delay={delay + 6} /> : null}
+      </div>
+      <div style={{display: 'flex', alignItems: 'baseline', gap: 18, marginTop: -4}}>
+        {side.transliteration ? (
+          <span style={{fontFamily: fonts.latin, fontWeight: 600, fontSize: 42, color: colors.coral}}>
+            {side.transliteration}
+          </span>
+        ) : null}
+        <span style={{fontFamily: fonts.latin, fontWeight: 600, fontSize: 40, color: colors.inkSoft}}>{side.line}</span>
+      </div>
+    </div>
+  );
+};
+
+export const ContrastScene: React.FC<SceneProps<ContrastSceneData>> = ({scene, timing}) => {
+  const firstAt = cueFrame(timing.words, scene.first.cue, timing.voStart + 0.15);
+  const secondAt = cueFrame(timing.words, scene.second.cue, timing.voStart + 1.6);
+  const footerAt = cueFrame(timing.words, scene.footerCue, timing.voStart + 2.6);
+  const footerRise = useRise(footerAt, 26);
+
+  return (
+    <Center>
+      <Kicker>{scene.pill ?? 'Two words'}</Kicker>
+      <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 48, marginTop: 18}}>
+        <ContrastRow side={scene.first} delay={firstAt} />
+        <ContrastRow side={scene.second} delay={secondAt} />
+      </div>
+      {scene.footer ? (
+        <div style={{...footerRise, marginTop: 46}}>
+          <EnglishLine size={58} style={{color: colors.coral}}>
+            {scene.footer}
+          </EnglishLine>
+        </div>
+      ) : null}
     </Center>
   );
 };
@@ -895,6 +1005,8 @@ export const SceneView: React.FC<{scene: StorySceneData; timing: SceneTiming}> =
       return <PayoffScene scene={scene} timing={timing} />;
     case 'quote':
       return <QuoteScene scene={scene} timing={timing} />;
+    case 'contrast':
+      return <ContrastScene scene={scene} timing={timing} />;
     case 'cta':
       return <CtaScene scene={scene} timing={timing} />;
     case 'example':
