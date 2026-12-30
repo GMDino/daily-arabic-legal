@@ -30,10 +30,9 @@ type BaseScene = {
 
 export type HookSceneData = BaseScene & {
   kind: 'hook';
-  pill?: string;
+  question: string;
   arabic: string;
   transliteration?: string;
-  line: string;
   emphasis?: string;
 };
 
@@ -47,6 +46,7 @@ export type WordSceneData = BaseScene & {
   syllables?: string[];
   syllableCue?: string;
   breakAt?: string;
+  note?: string;
 };
 
 export type RootSceneData = BaseScene & {
@@ -54,6 +54,7 @@ export type RootSceneData = BaseScene & {
   pill?: string;
   letters: Array<{arabic: string; name: string; cue: string}>;
   english: string;
+  englishCue?: string;
 };
 
 export type PatternSceneData = BaseScene & {
@@ -155,7 +156,7 @@ export type StoryData = {
   title?: string;
   storyboard?: string;
   posterFrame?: number;
-  voice: {name: string; rate?: string; pitch?: string};
+  voice: {name: string; rate?: string; pitch?: string; arabicName?: string; arabicRate?: string};
   leadIn?: number;
   pauseAfter?: number;
   tail?: number;

@@ -6,8 +6,10 @@
   "posterFrame": 0,
   "voice": {
     "name": "en-US-AndrewMultilingualNeural",
-    "rate": "+18%",
-    "pitch": "+0Hz"
+    "rate": "+22%",
+    "pitch": "+0Hz",
+    "arabicName": "ar-SA-HamedNeural",
+    "arabicRate": "+0%"
   },
   "leadIn": 0.1,
   "pauseAfter": 0.17,
@@ -15,17 +17,16 @@
   "music": {
     "file": "assets/music/daily-arabic-bed.mp3",
     "volumeDb": -17,
-    "license": "Voice: edge-tts multilingual neural voice en-US-AndrewMultilingualNeural (free Microsoft Edge TTS; Arabic words read from Arabic script). Music: \"Daily Arabic Bed\" — original instrumental generated in-house by scripts/audio/make_music.py, no third-party samples (CC0-dedicated). SFX: generated in-house by scripts/audio/make_sfx.py."
+    "license": "Voice: edge-tts neural voices — English narration en-US-AndrewMultilingualNeural, Arabic words from the native voice ar-SA-HamedNeural (free Microsoft Edge TTS). Music: \"Daily Arabic Bed\" — original instrumental generated in-house by scripts/audio/make_music.py, no third-party samples (CC0-dedicated). SFX: generated in-house by scripts/audio/make_sfx.py."
   },
   "scenes": [
     {
       "id": "hook",
       "kind": "hook",
-      "voice": "Twenty seconds, both mean one — miss it, and you'll misread the Quran. Why أَحَد, not وَاحِد?",
-      "pill": "Both mean “one”",
+      "voice": "Twenty seconds, both mean one — miss it, and you'll misread the Quran. Why [أَحَد] — not [وَاحِد]?",
+      "question": "Both mean “one”. Why أَحَد — not وَاحِد?",
       "arabic": "أَحَد",
       "transliteration": "aḥad",
-      "line": "Why أَحَد — not وَاحِد?",
       "emphasis": "one",
       "sfx": [
         {
@@ -42,7 +43,7 @@
     {
       "id": "wahid",
       "kind": "word",
-      "voice": "وَاحِد is the one you count with: one, two, three. The first of a series.",
+      "voice": "[وَاحِد] is the one you count with — one, two, three. The first of a series.",
       "pill": "Wāḥid · the counted one",
       "arabic": "وَاحِد",
       "transliteration": "wāḥid",
@@ -68,7 +69,7 @@
     {
       "id": "ahad",
       "kind": "payoff",
-      "voice": "أَحَد is one with no second, no parts — absolute, indivisible.",
+      "voice": "[أَحَد] is one with no second, no parts — absolute, indivisible.",
       "arabic": "أَحَد",
       "transliteration": "aḥad",
       "chips": [
@@ -101,7 +102,7 @@
     {
       "id": "verse",
       "kind": "quote",
-      "voice": "Surat al-Ikhlaas: four verses, four words in the first — قُلْ هُوَ اللَّهُ أَحَدٌ.",
+      "voice": "Surat al-Ikhlaas: four verses, four words in the first — [قُلْ هُوَ اللَّهُ أَحَدٌ].",
       "lines": [
         "“Say: He is Allah —",
         "the One.”"
@@ -116,7 +117,7 @@
     {
       "id": "rule",
       "kind": "contrast",
-      "voice": "You say رَجُلٌ وَاحِدٌ — one man. But رَجُلٌ أَحَدٌ — never.",
+      "voice": "You say [رَجُلٌ وَاحِدٌ]. But [رَجُلٌ أَحَدٌ] — never.",
       "pill": "The rule",
       "first": {
         "arabic": "رَجُلٌ وَاحِدٌ",

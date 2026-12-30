@@ -78,7 +78,7 @@ const probeDuration = (file) => {
 const normalizeWord = (word) =>
   word
     .toLowerCase()
-    .replace(/[\u064B-\u065F\u0670\u0640]/g, '')
+    .replace(/[ً-ٰٟ]/g, '')
     .replace(/[^\p{L}\p{N}]/gu, '');
 
 const cueSeconds = (words, keyword, fallback) => {
@@ -263,13 +263,28 @@ const renderStory = async () => {
   );
   log('✓', 'video', videoPath);
 
-  const posterFrame = flags['poster-frame'] !== undefined ? Number(flags['poster-frame']) : data.posterFrame ?? 0;
+  let posterFrame = flags['poster-frame'] !== undefined ? Number(flags['poster-frame']) : data.posterFrame ?? 0;
+  if (flags['auto-poster']) {
+    const scored = spawnSync(python, ['scripts/poster_score.py', '--video', videoPath, '--fps', '6'], {
+      cwd: projectRoot,
+      encoding: 'utf8',
+    });
+    if (scored.status === 0) {
+      posterFrame = Math.round(JSON.parse(scored.stdout).best.t * FPS);
+      log('·', 'scoring', `best cover frame = ${posterFrame}`);
+    } else {
+      console.warn('poster scoring skipped:', (scored.stderr ?? '').slice(0, 200));
+    }
+  }
   run(
     'ffmpeg',
     ['-v', 'error', '-y', '-ss', (posterFrame / FPS).toFixed(3), '-i', videoPath, '-frames:v', '1', '-q:v', '2', posterPath],
     'poster',
   );
+  const poster34 = path.join(outDir, `${slug}-poster-3x4.jpg`);
+  run('ffmpeg', ['-v', 'error', '-y', '-i', posterPath, '-vf', 'crop=1080:1440:0:240', '-q:v', '2', poster34], 'poster 3:4');
   log('✓', 'poster', `${posterPath} (frame ${posterFrame})`);
+  log('✓', 'cover', `${poster34} (3:4 grid crop)`);
 
   if (data.caption) {
     const licence = data.music?.license ? `\n\n—\n${data.music.license}` : '';

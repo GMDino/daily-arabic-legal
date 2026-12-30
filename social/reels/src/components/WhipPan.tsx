@@ -8,9 +8,10 @@ export const WhipPan: React.FC<{
   children: React.ReactNode;
 }> = ({duration, direction, first, children}) => {
   const frame = useCurrentFrame();
+  const push = 1 + interpolate(frame, [0, Math.max(1, duration)], [0, 0.035], {extrapolateRight: 'clamp'});
 
   if (first) {
-    return <AbsoluteFill>{children}</AbsoluteFill>;
+    return <AbsoluteFill style={{transform: `scale(${push})`}}>{children}</AbsoluteFill>;
   }
 
   const enter = 7;
@@ -34,7 +35,12 @@ export const WhipPan: React.FC<{
   }
 
   return (
-    <AbsoluteFill style={{transform: `translateX(${x}px)`, filter: blur > 0.05 ? `blur(${blur}px)` : undefined}}>
+    <AbsoluteFill
+      style={{
+        transform: `translateX(${x}px) scale(${push})`,
+        filter: blur > 0.05 ? `blur(${blur}px)` : undefined,
+      }}
+    >
       {children}
     </AbsoluteFill>
   );

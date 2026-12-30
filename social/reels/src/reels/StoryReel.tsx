@@ -1,6 +1,6 @@
 import React from 'react';
 import {AbsoluteFill, Sequence} from 'remotion';
-import {AnimatedBackdrop, Handle} from '../components/BrandFrame';
+import {AnimatedBackdrop, Watermark} from '../components/BrandFrame';
 import {WhipPan} from '../components/WhipPan';
 import {StoryProps} from '../types';
 import {SceneView} from './StoryScenes';
@@ -9,6 +9,7 @@ export const StoryReel: React.FC<StoryProps> = ({scenes, timing}) => {
   return (
     <AbsoluteFill>
       <AnimatedBackdrop />
+      <Watermark />
       {scenes.map((scene, i) => {
         const t = timing.scenes[i];
         if (!t) {
@@ -22,7 +23,6 @@ export const StoryReel: React.FC<StoryProps> = ({scenes, timing}) => {
           </Sequence>
         );
       })}
-      <Handle />
     </AbsoluteFill>
   );
 };

@@ -1,6 +1,6 @@
 import React from 'react';
 import {AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig} from 'remotion';
-import {Pill} from '../components/BrandFrame';
+import {Kicker} from '../components/BrandFrame';
 import {fitArabic} from '../components/arabic';
 import {colors, fonts, SAFE_X} from '../theme';
 import {cueFrame, cueSeconds, normalizeWord} from '../timing';
@@ -22,6 +22,8 @@ import {
 
 type SceneProps<T extends StorySceneData> = {scene: T; timing: SceneTiming};
 
+const HEROW = 944;
+
 const Center: React.FC<{children: React.ReactNode}> = ({children}) => (
   <AbsoluteFill
     style={{
@@ -30,14 +32,14 @@ const Center: React.FC<{children: React.ReactNode}> = ({children}) => (
       alignItems: 'center',
       justifyContent: 'center',
       textAlign: 'center',
-      padding: `200px ${SAFE_X}px 150px`,
+      padding: `180px ${SAFE_X - 20}px 340px`,
     }}
   >
     {children}
   </AbsoluteFill>
 );
 
-const usePop = (delay: number, from = 0.82) => {
+const usePop = (delay: number, from = 0.78) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const f = frame - delay;
@@ -47,7 +49,7 @@ const usePop = (delay: number, from = 0.82) => {
   return {opacity, transform: `scale(${scale})`};
 };
 
-const useRise = (delay: number, distance = 44) => {
+const useRise = (delay: number, distance = 48) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const f = frame - delay;
@@ -58,7 +60,7 @@ const useRise = (delay: number, distance = 44) => {
 
 const Halo: React.FC<{size: number}> = ({size}) => {
   const frame = useCurrentFrame();
-  const pulse = Math.sin(frame / 13) * 0.5 + 0.5;
+  const pulse = Math.sin(frame / 14) * 0.5 + 0.5;
   return (
     <div
       style={{
@@ -71,8 +73,8 @@ const Halo: React.FC<{size: number}> = ({size}) => {
         marginTop: -size / 2,
         borderRadius: '50%',
         background:
-          'radial-gradient(circle, rgba(232,84,63,0.20) 0%, rgba(232,84,63,0.07) 45%, rgba(232,84,63,0) 70%)',
-        transform: `scale(${0.9 + pulse * 0.16})`,
+          'radial-gradient(circle, rgba(232,84,63,0.22) 0%, rgba(232,84,63,0.08) 45%, rgba(232,84,63,0) 70%)',
+        transform: `scale(${0.9 + pulse * 0.18})`,
       }}
     />
   );
@@ -102,12 +104,12 @@ const ArabicWord: React.FC<{children: React.ReactNode; size: number; color?: str
 );
 
 const Translit: React.FC<{children: React.ReactNode; style?: React.CSSProperties}> = ({children, style}) => (
-  <div style={{fontFamily: fonts.latin, fontWeight: 600, fontSize: 46, color: colors.coral, ...style}}>{children}</div>
+  <div style={{fontFamily: fonts.latin, fontWeight: 600, fontSize: 50, color: colors.coral, ...style}}>{children}</div>
 );
 
 const EnglishLine: React.FC<{children: React.ReactNode; size?: number; style?: React.CSSProperties}> = ({
   children,
-  size = 84,
+  size = 90,
   style,
 }) => (
   <div
@@ -115,7 +117,7 @@ const EnglishLine: React.FC<{children: React.ReactNode; size?: number; style?: R
       fontFamily: fonts.latin,
       fontWeight: 700,
       fontSize: size,
-      letterSpacing: '-0.02em',
+      letterSpacing: '-0.025em',
       color: colors.ink,
       ...style,
     }}
@@ -124,7 +126,7 @@ const EnglishLine: React.FC<{children: React.ReactNode; size?: number; style?: R
   </div>
 );
 
-const Underline: React.FC<{delay: number}> = ({delay}) => {
+const Underline: React.FC<{delay: number; thickness?: number}> = ({delay, thickness = 10}) => {
   const frame = useCurrentFrame();
   const p = interpolate(frame - delay, [0, 14], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
   return (
@@ -133,8 +135,8 @@ const Underline: React.FC<{delay: number}> = ({delay}) => {
         position: 'absolute',
         left: 0,
         right: 0,
-        bottom: -4,
-        height: 12,
+        bottom: -6,
+        height: thickness,
         borderRadius: 999,
         backgroundColor: colors.coral,
         transformOrigin: 'left center',
@@ -152,25 +154,23 @@ const PiecePill: React.FC<{piece: {arabic: string; english: string}; delay: numb
         ...pop,
         display: 'flex',
         alignItems: 'center',
-        gap: 16,
-        marginTop: 26,
-        padding: '10px 34px',
+        gap: 18,
+        marginTop: 22,
+        padding: '12px 38px',
         borderRadius: 999,
         backgroundColor: colors.coral,
-        boxShadow: '0 18px 40px rgba(232, 84, 63, 0.25)',
+        boxShadow: '0 20px 44px rgba(232, 84, 63, 0.26)',
       }}
     >
-      <span style={{fontFamily: fonts.latin, fontWeight: 700, fontSize: 40, color: colors.cream}}>+</span>
+      <span style={{fontFamily: fonts.latin, fontWeight: 700, fontSize: 44, color: colors.cream}}>+</span>
       <span
         dir="rtl"
         lang="ar"
-        style={{fontFamily: fonts.arabic, fontWeight: 700, fontSize: 54, lineHeight: 1.45, color: colors.cream}}
+        style={{fontFamily: fonts.arabic, fontWeight: 700, fontSize: 60, lineHeight: 1.45, color: colors.cream}}
       >
         {piece.arabic}
       </span>
-      <span style={{fontFamily: fonts.latin, fontWeight: 700, fontSize: 38, color: colors.cream}}>
-        = {piece.english}
-      </span>
+      <span style={{fontFamily: fonts.latin, fontWeight: 700, fontSize: 42, color: colors.cream}}>= {piece.english}</span>
     </div>
   );
 };
@@ -184,7 +184,7 @@ const Slots: React.FC<{slots: string[]; lit: number; popIndex?: number; popDelay
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   return (
-    <div style={{display: 'flex', gap: 14, marginTop: 34}}>
+    <div style={{display: 'flex', gap: 12, marginTop: 24}}>
       {slots.map((slot, i) => {
         const on = i < lit;
         const isNew = i === popIndex;
@@ -199,14 +199,14 @@ const Slots: React.FC<{slots: string[]; lit: number; popIndex?: number; popDelay
             key={slot}
             style={{
               transform: `scale(${scale})`,
-              padding: '12px 26px',
-              borderRadius: 16,
-              border: `2px solid ${on ? colors.coral : 'rgba(43,32,27,0.16)'}`,
+              padding: '9px 20px',
+              borderRadius: 14,
+              border: `2px solid ${on ? colors.coral : 'rgba(43,32,27,0.15)'}`,
               backgroundColor: on ? colors.coral : 'transparent',
               color: on ? colors.cream : colors.inkFaint,
               fontFamily: fonts.latin,
               fontWeight: 700,
-              fontSize: 30,
+              fontSize: 26,
               letterSpacing: '0.12em',
             }}
           >
@@ -218,29 +218,68 @@ const Slots: React.FC<{slots: string[]; lit: number; popIndex?: number; popDelay
   );
 };
 
+const Countdown: React.FC<{label: string; startFrame: number; endFrame: number}> = ({label, startFrame, endFrame}) => {
+  const frame = useCurrentFrame();
+  const remaining = interpolate(frame, [startFrame, endFrame], [1, 0], {
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+  });
+  return (
+    <div style={{marginTop: 34, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 14}}>
+      <div
+        style={{
+          fontFamily: fonts.latin,
+          fontWeight: 700,
+          fontSize: 30,
+          letterSpacing: '0.2em',
+          color: colors.coral,
+          textTransform: 'uppercase',
+        }}
+      >
+        {label}
+      </div>
+      <div style={{width: 560, height: 6, borderRadius: 999, backgroundColor: 'rgba(43,32,27,0.12)', overflow: 'hidden'}}>
+        <div style={{width: `${remaining * 100}%`, height: '100%', backgroundColor: colors.coral}} />
+      </div>
+    </div>
+  );
+};
+
 export const HookScene: React.FC<SceneProps<HookSceneData>> = ({scene, timing}) => {
   const frame = useCurrentFrame();
-  const emphasisAt = cueFrame(timing.words, scene.emphasis, timing.voStart + 1.4);
-  const breath = 1 + Math.sin(frame / 16) * 0.012;
-  const lineScale = 1 + interpolate(frame - emphasisAt, [0, 4, 12], [0, 0.05, 0], {
+  const emphasisAt = cueFrame(timing.words, scene.emphasis, timing.voStart + 1.6);
+  const breath = 1 + Math.sin(frame / 18) * 0.012;
+  const lineBump = 1 + interpolate(frame - emphasisAt, [0, 4, 12], [0, 0.04, 0], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
   });
 
   return (
     <Center>
-      <Pill>{scene.pill ?? 'One word'}</Pill>
-      <div style={{position: 'relative', marginTop: 26, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
-        <Halo size={640} />
-        <ArabicWord size={fitArabic(scene.arabic, 236, 904)} color={colors.coral} style={{transform: `scale(${breath})`}}>
+      <div
+        style={{
+          position: 'relative',
+          display: 'inline-block',
+          fontFamily: fonts.latin,
+          fontWeight: 700,
+          fontSize: 68,
+          lineHeight: 1.14,
+          letterSpacing: '-0.035em',
+          color: colors.ink,
+          maxWidth: 900,
+          transform: `scale(${lineBump})`,
+        }}
+      >
+        {scene.question}
+        <Underline delay={emphasisAt} thickness={11} />
+      </div>
+      <div style={{position: 'relative', marginTop: 30, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
+        <Halo size={760} />
+        <ArabicWord size={fitArabic(scene.arabic, 330, HEROW)} color={colors.ink} style={{transform: `scale(${breath})`}}>
           {scene.arabic}
         </ArabicWord>
       </div>
-      {scene.transliteration ? <Translit style={{marginTop: -8}}>{scene.transliteration}</Translit> : null}
-      <div style={{position: 'relative', display: 'inline-block', marginTop: 30, transform: `scale(${lineScale})`}}>
-        <EnglishLine size={86}>{scene.line}</EnglishLine>
-        <Underline delay={emphasisAt} />
-      </div>
+      {scene.transliteration ? <Translit style={{marginTop: -4}}>{scene.transliteration}</Translit> : null}
     </Center>
   );
 };
@@ -253,27 +292,30 @@ export const WordScene: React.FC<SceneProps<WordSceneData>> = ({scene, timing}) 
   const token = syllableCue
     ? timing.words.find((w) => normalizeWord(w.w) === normalizeWord(syllableCue))
     : undefined;
-  const chipStart = token ? Math.round(token.t * fps) + 2 : Math.round(timing.voStart * fps) + 8;
-  const chipStep = token ? (token.d * fps) / Math.max(1, syllables.length) : 6;
+  const startSec = token ? token.t : timing.voStart + 0.2;
+  const spanSec = token ? token.d : Math.max(0.7, timing.voEnd - timing.voStart - 0.3);
+  const chipStart = Math.round(startSec * fps) + 1;
+  const chipStep = (spanSec * fps) / Math.max(1, syllables.length);
   const breakFrame = scene.breakAt
     ? cueFrame(timing.words, scene.breakAt, timing.voStart + 2.2)
     : Number.POSITIVE_INFINITY;
-  const wordPop = usePop(3);
+  const wordPop = usePop(2);
   const englishAt = cueFrame(timing.words, scene.englishCue, timing.voStart + 0.5);
   const englishRise = useRise(englishAt);
+  const voEndFrame = Math.round(timing.voEnd * fps);
 
   return (
     <Center>
-      <Pill>{scene.pill ?? 'Say it'}</Pill>
-      <div style={{position: 'relative', marginTop: 26, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
-        <Halo size={620} />
+      {scene.pill ? <Kicker>{scene.pill}</Kicker> : null}
+      <div style={{position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
+        <Halo size={700} />
         <div style={wordPop}>
-          <ArabicWord size={fitArabic(scene.arabic, 220, 904)}>{scene.arabic}</ArabicWord>
+          <ArabicWord size={fitArabic(scene.arabic, 310, HEROW)}>{scene.arabic}</ArabicWord>
         </div>
       </div>
-      {scene.transliteration ? <Translit style={{marginTop: -8}}>{scene.transliteration}</Translit> : null}
+      {scene.transliteration ? <Translit style={{marginTop: -4}}>{scene.transliteration}</Translit> : null}
       {syllables.length > 0 ? (
-        <div style={{display: 'flex', flexDirection: 'row', gap: 12, marginTop: 40}}>
+        <div style={{display: 'flex', flexDirection: 'row', gap: 12, marginTop: 38}}>
           {syllables.map((syllable, i) => {
             const f = frame - (chipStart + i * chipStep);
             if (f < 0) {
@@ -297,7 +339,7 @@ export const WordScene: React.FC<SceneProps<WordSceneData>> = ({scene, timing}) 
                   border: `2px solid ${colors.coralBorder}`,
                   fontFamily: fonts.latin,
                   fontWeight: 600,
-                  fontSize: 42,
+                  fontSize: 44,
                   color: colors.ink,
                 }}
               >
@@ -307,9 +349,10 @@ export const WordScene: React.FC<SceneProps<WordSceneData>> = ({scene, timing}) 
           })}
         </div>
       ) : null}
+      {scene.note ? <Countdown label={scene.note} startFrame={0} endFrame={voEndFrame} /> : null}
       {scene.english ? (
         <div style={{...englishRise, marginTop: 26}}>
-          <EnglishLine size={80}>{scene.english}</EnglishLine>
+          <EnglishLine size={86}>{scene.english}</EnglishLine>
         </div>
       ) : null}
     </Center>
@@ -320,33 +363,19 @@ const RootLetter: React.FC<{letter: {arabic: string; name: string; cue: string};
   letter,
   delay,
 }) => {
-  const pop = usePop(delay, 0.6);
+  const pop = usePop(delay, 0.5);
   return (
     <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
       <div style={pop}>
-        <div
-          style={{
-            width: 236,
-            height: 236,
-            borderRadius: 48,
-            backgroundColor: 'rgba(255,255,255,0.82)',
-            border: '3px solid rgba(232,84,63,0.22)',
-            boxShadow: '0 26px 56px rgba(232,84,63,0.14)',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-          }}
+        <span
+          dir="rtl"
+          lang="ar"
+          style={{fontFamily: fonts.arabic, fontWeight: 700, fontSize: 250, lineHeight: 1.35, color: colors.ink}}
         >
-          <span
-            dir="rtl"
-            lang="ar"
-            style={{fontFamily: fonts.arabic, fontWeight: 700, fontSize: 150, lineHeight: 1.4, color: colors.ink}}
-          >
-            {letter.arabic}
-          </span>
-        </div>
+          {letter.arabic}
+        </span>
       </div>
-      <div style={{fontFamily: fonts.latin, fontWeight: 600, fontSize: 40, color: colors.coral, marginTop: 16}}>
+      <div style={{fontFamily: fonts.latin, fontWeight: 600, fontSize: 42, color: colors.coral, marginTop: -10}}>
         {letter.name}
       </div>
     </div>
@@ -355,13 +384,13 @@ const RootLetter: React.FC<{letter: {arabic: string; name: string; cue: string};
 
 export const RootScene: React.FC<SceneProps<RootSceneData>> = ({scene, timing}) => {
   const lastCue = scene.letters[scene.letters.length - 1]?.cue;
-  const englishAt = cueFrame(timing.words, lastCue, timing.voStart + 1.2) + 12;
+  const fallback = cueSeconds(timing.words, lastCue, timing.voStart + 1.2) + 0.45;
+  const englishAt = Math.round(cueSeconds(timing.words, scene.englishCue, fallback) * 30);
   const englishRise = useRise(englishAt);
 
   return (
     <Center>
-      <Pill>{scene.pill ?? 'The root'}</Pill>
-      <div dir="rtl" style={{display: 'flex', flexDirection: 'row', gap: 24, marginTop: 46}}>
+      <div dir="rtl" style={{display: 'flex', flexDirection: 'row', gap: 40, marginTop: 10}}>
         {scene.letters.map((letter) => (
           <RootLetter
             key={letter.arabic}
@@ -370,10 +399,8 @@ export const RootScene: React.FC<SceneProps<RootSceneData>> = ({scene, timing}) 
           />
         ))}
       </div>
-      <div style={{...englishRise, marginTop: 44}}>
-        <EnglishLine size={84} style={{transform: 'none'}}>
-          {scene.english}
-        </EnglishLine>
+      <div style={{...englishRise, marginTop: 26}}>
+        <EnglishLine size={92}>{scene.english}</EnglishLine>
       </div>
     </Center>
   );
@@ -383,70 +410,80 @@ export const PatternScene: React.FC<SceneProps<PatternSceneData>> = ({scene, tim
   const frame = useCurrentFrame();
   const pieceAt = cueFrame(timing.words, scene.pieceCue, timing.voStart + 0.9);
   const englishAt = cueFrame(timing.words, scene.englishCue, timing.voStart + 1.8);
-  const wordPop = usePop(3);
+  const wordPop = usePop(2);
   const englishRise = useRise(englishAt);
-  const bob = Math.sin(frame / 7) * 6;
+  const bob = Math.sin(frame / 7) * 7;
 
   return (
     <Center>
-      <Pill>{scene.pill ?? 'The pattern'}</Pill>
-      <div style={{display: 'flex', alignItems: 'center', gap: 22, marginTop: 26}}>
+      {scene.pill ? <Kicker>{scene.pill}</Kicker> : null}
+      <div style={{display: 'flex', alignItems: 'center', gap: 24}}>
         <span
           dir="rtl"
           lang="ar"
-          style={{fontFamily: fonts.arabic, fontWeight: 700, fontSize: 84, lineHeight: 1.6, color: colors.inkSoft}}
+          style={{fontFamily: fonts.arabic, fontWeight: 700, fontSize: 96, lineHeight: 1.6, color: colors.inkSoft}}
         >
           {scene.root}
         </span>
-        <span style={{fontFamily: fonts.latin, fontSize: 52, color: colors.coral, transform: `translateY(${bob}px)`}}>
+        <span style={{fontFamily: fonts.latin, fontSize: 56, color: colors.coral, transform: `translateY(${bob}px)`}}>
           ↓
         </span>
       </div>
-      <div style={{position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center', marginTop: 6}}>
-        <Halo size={580} />
+      <div style={{position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center', marginTop: 2}}>
+        <Halo size={680} />
         <div style={wordPop}>
-          <ArabicWord size={fitArabic(scene.arabic, 212, 904)}>{scene.arabic}</ArabicWord>
+          <ArabicWord size={fitArabic(scene.arabic, 300, HEROW)}>{scene.arabic}</ArabicWord>
         </div>
       </div>
-      {scene.transliteration ? <Translit style={{marginTop: -8}}>{scene.transliteration}</Translit> : null}
+      {scene.transliteration ? <Translit style={{marginTop: -4}}>{scene.transliteration}</Translit> : null}
       <PiecePill piece={scene.piece} delay={pieceAt} />
-      <div style={{...englishRise, marginTop: 24}}>
-        <EnglishLine size={80}>{scene.english}</EnglishLine>
+      <div style={{...englishRise, marginTop: 18}}>
+        <EnglishLine size={86}>{scene.english}</EnglishLine>
       </div>
       {scene.slots ? (
-        <Slots slots={scene.slots} lit={scene.lit ?? 1} popIndex={(scene.lit ?? 1) - 1} popDelay={Math.max(0, pieceAt - 2)} />
+        <Slots
+          slots={scene.slots}
+          lit={scene.lit ?? 1}
+          popIndex={(scene.lit ?? 1) - 1}
+          popDelay={Math.max(0, pieceAt - 2)}
+        />
       ) : null}
     </Center>
   );
 };
 
 export const PieceScene: React.FC<SceneProps<PieceSceneData>> = ({scene, timing}) => {
-  const pieceAt = Math.round(timing.voStart * 30) + 8;
+  const pieceAt = Math.round(timing.voStart * 30) + 6;
   const englishAt = cueFrame(timing.words, scene.englishCue, timing.voStart + 1.3);
-  const wordPop = usePop(3, 0.8);
+  const wordPop = usePop(2, 0.78);
   const englishRise = useRise(englishAt);
 
   return (
     <Center>
-      <Pill>{scene.pill ?? 'Add a piece'}</Pill>
-      <div style={{marginTop: 18, opacity: 0.75}}>
-        <ArabicWord size={78} color={colors.inkFaint}>
+      {scene.pill ? <Kicker>{scene.pill}</Kicker> : null}
+      <div style={{marginTop: 2, opacity: 0.7}}>
+        <ArabicWord size={82} color={colors.inkFaint}>
           {scene.previous.arabic}
         </ArabicWord>
       </div>
-      <div style={{position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center', marginTop: 4}}>
-        <Halo size={620} />
+      <div style={{position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center', marginTop: 2}}>
+        <Halo size={700} />
         <div style={wordPop}>
-          <ArabicWord size={fitArabic(scene.arabic, 206, 904)}>{scene.arabic}</ArabicWord>
+          <ArabicWord size={fitArabic(scene.arabic, 300, HEROW)}>{scene.arabic}</ArabicWord>
         </div>
       </div>
-      {scene.transliteration ? <Translit style={{marginTop: -8}}>{scene.transliteration}</Translit> : null}
+      {scene.transliteration ? <Translit style={{marginTop: -4}}>{scene.transliteration}</Translit> : null}
       <PiecePill piece={scene.piece} delay={pieceAt} />
-      <div style={{...englishRise, marginTop: 22}}>
-        <EnglishLine size={80}>{scene.english}</EnglishLine>
+      <div style={{...englishRise, marginTop: 16}}>
+        <EnglishLine size={86}>{scene.english}</EnglishLine>
       </div>
       {scene.slots ? (
-        <Slots slots={scene.slots} lit={scene.lit ?? 2} popIndex={(scene.lit ?? 2) - 1} popDelay={pieceAt + 4} />
+        <Slots
+          slots={scene.slots}
+          lit={scene.lit ?? 2}
+          popIndex={(scene.lit ?? 2) - 1}
+          popDelay={pieceAt + 4}
+        />
       ) : null}
     </Center>
   );
@@ -458,14 +495,14 @@ const PayoffChip: React.FC<{label: string; delay: number}> = ({label, delay}) =>
     <div
       style={{
         ...pop,
-        padding: '14px 30px',
+        padding: '14px 28px',
         borderRadius: 18,
         backgroundColor: colors.coral,
         color: colors.cream,
         fontFamily: fonts.latin,
         fontWeight: 700,
-        fontSize: 36,
-        letterSpacing: '0.12em',
+        fontSize: 34,
+        letterSpacing: '0.1em',
         boxShadow: '0 16px 36px rgba(232, 84, 63, 0.22)',
       }}
     >
@@ -483,20 +520,20 @@ export const PayoffScene: React.FC<SceneProps<PayoffSceneData>> = ({scene, timin
   const stampSpring = spring({frame: Math.max(0, stampF), fps, config: {damping: 9, mass: 0.6, stiffness: 180}});
   const stampScale = stampF < 0 ? 1.7 : 1.7 - 0.7 * stampSpring;
   const stampOpacity = interpolate(stampF, [0, 3], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
-  const shake = stampF >= 0 ? Math.sin(stampF * 1.6) * Math.exp(-stampF / 6) * 6 : 0;
+  const shake = stampF >= 0 ? Math.sin(stampF * 1.6) * Math.exp(-stampF / 6) * 7 : 0;
 
   return (
     <Center>
       <div style={{position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
-        <Halo size={640} />
+        <Halo size={760} />
         <div style={wordPop}>
-          <ArabicWord size={fitArabic(scene.arabic, 214, 904)} style={{transform: `translateX(${shake}px)`}}>
+          <ArabicWord size={fitArabic(scene.arabic, 320, HEROW)} style={{transform: `translateX(${shake}px)`}}>
             {scene.arabic}
           </ArabicWord>
         </div>
       </div>
-      {scene.transliteration ? <Translit style={{marginTop: -8}}>{scene.transliteration}</Translit> : null}
-      <div style={{display: 'flex', gap: 14, marginTop: 36}}>
+      {scene.transliteration ? <Translit style={{marginTop: -4}}>{scene.transliteration}</Translit> : null}
+      <div style={{display: 'flex', gap: 14, marginTop: 34}}>
         {scene.chips.map((chip, i) => (
           <PayoffChip
             key={chip.label}
@@ -505,19 +542,19 @@ export const PayoffScene: React.FC<SceneProps<PayoffSceneData>> = ({scene, timin
           />
         ))}
       </div>
-      <div style={{height: 128, marginTop: 34, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
+      <div style={{height: 140, marginTop: 22, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
         {stampF >= 0 ? (
           <div
             style={{
               opacity: stampOpacity,
               transform: `rotate(-4deg) scale(${stampScale})`,
-              padding: '16px 42px',
-              borderRadius: 22,
-              border: `6px solid ${colors.coral}`,
+              padding: '18px 46px',
+              borderRadius: 24,
+              border: `7px solid ${colors.coral}`,
               color: colors.coral,
               fontFamily: fonts.latin,
               fontWeight: 700,
-              fontSize: 56,
+              fontSize: 60,
               letterSpacing: '0.04em',
               whiteSpace: 'nowrap',
             }}
@@ -527,7 +564,7 @@ export const PayoffScene: React.FC<SceneProps<PayoffSceneData>> = ({scene, timin
         ) : null}
       </div>
       {scene.english ? (
-        <div style={{fontFamily: fonts.serif, fontStyle: 'italic', fontSize: 72, color: colors.inkSoft, marginTop: 8}}>
+        <div style={{fontFamily: fonts.serif, fontStyle: 'italic', fontSize: 84, color: colors.inkSoft}}>
           {scene.english}
         </div>
       ) : null}
@@ -536,15 +573,15 @@ export const PayoffScene: React.FC<SceneProps<PayoffSceneData>> = ({scene, timin
 };
 
 const QuoteLine: React.FC<{text: string; delay: number; italic?: boolean}> = ({text, delay, italic}) => {
-  const rise = useRise(delay, 48);
+  const rise = useRise(delay, 52);
   return (
     <div
       style={{
         ...rise,
         fontFamily: fonts.serif,
         fontStyle: italic ? 'italic' : 'normal',
-        fontSize: 112,
-        lineHeight: 1.08,
+        fontSize: 104,
+        lineHeight: 1.1,
         letterSpacing: '-0.01em',
         color: colors.ink,
         whiteSpace: 'nowrap',
@@ -566,9 +603,9 @@ export const QuoteScene: React.FC<SceneProps<QuoteSceneData>> = ({scene, timing}
             position: 'absolute',
             fontFamily: fonts.arabic,
             fontWeight: 700,
-            fontSize: scene.ghostSize ?? 560,
+            fontSize: scene.ghostSize ?? 620,
             lineHeight: 1.4,
-            color: 'rgba(232,84,63,0.07)',
+            color: 'rgba(232,84,63,0.08)',
             transform: 'rotate(-6deg)',
             whiteSpace: 'nowrap',
           }}
@@ -576,7 +613,7 @@ export const QuoteScene: React.FC<SceneProps<QuoteSceneData>> = ({scene, timing}
           {scene.arabic}
         </div>
       ) : null}
-      <div style={{position: 'relative', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8}}>
+      <div style={{position: 'relative', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 14}}>
         {scene.lines.map((line, i) => {
           const firstWord = scene.cues?.[i] ?? line.split(' ')[0];
           const delay = cueFrame(timing.words, firstWord, timing.voStart + i * 1.1);
@@ -625,7 +662,7 @@ const ContrastRow: React.FC<{side: ContrastSide; delay: number}> = ({side, delay
   const strike = wrong
     ? interpolate(f, [8, 22], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})
     : 0;
-  const wordSize = fitArabic(side.arabic, 156, 700);
+  const wordSize = fitArabic(side.arabic, 172, 700);
   return (
     <div
       style={{
@@ -661,11 +698,11 @@ const ContrastRow: React.FC<{side: ContrastSide; delay: number}> = ({side, delay
       </div>
       <div style={{display: 'flex', alignItems: 'baseline', gap: 18, marginTop: -4}}>
         {side.transliteration ? (
-          <span style={{fontFamily: fonts.latin, fontWeight: 600, fontSize: 40, color: colors.coral}}>
+          <span style={{fontFamily: fonts.latin, fontWeight: 600, fontSize: 42, color: colors.coral}}>
             {side.transliteration}
           </span>
         ) : null}
-        <span style={{fontFamily: fonts.latin, fontWeight: 600, fontSize: 38, color: colors.inkSoft}}>{side.line}</span>
+        <span style={{fontFamily: fonts.latin, fontWeight: 600, fontSize: 40, color: colors.inkSoft}}>{side.line}</span>
       </div>
     </div>
   );
@@ -679,14 +716,14 @@ export const ContrastScene: React.FC<SceneProps<ContrastSceneData>> = ({scene, t
 
   return (
     <Center>
-      <Pill>{scene.pill ?? 'Two words'}</Pill>
-      <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 44, marginTop: 44}}>
+      <Kicker>{scene.pill ?? 'Two words'}</Kicker>
+      <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 48, marginTop: 18}}>
         <ContrastRow side={scene.first} delay={firstAt} />
         <ContrastRow side={scene.second} delay={secondAt} />
       </div>
       {scene.footer ? (
         <div style={{...footerRise, marginTop: 46}}>
-          <EnglishLine size={54} style={{color: colors.coral}}>
+          <EnglishLine size={58} style={{color: colors.coral}}>
             {scene.footer}
           </EnglishLine>
         </div>
@@ -705,11 +742,29 @@ export const CtaScene: React.FC<SceneProps<CtaSceneData>> = ({scene, timing}) =>
 
   return (
     <Center>
-      <div style={{...line1, fontFamily: fonts.latin, fontWeight: 700, fontSize: 96, letterSpacing: '-0.035em', color: colors.ink}}>
+      <div
+        style={{
+          ...line1,
+          fontFamily: fonts.latin,
+          fontWeight: 700,
+          fontSize: 104,
+          letterSpacing: '-0.035em',
+          color: colors.ink,
+        }}
+      >
         {scene.lines[0]}
       </div>
       {scene.lines[1] ? (
-        <div style={{...line2, fontFamily: fonts.serif, fontStyle: 'italic', fontSize: 108, lineHeight: 1.06, color: colors.coral}}>
+        <div
+          style={{
+            ...line2,
+            fontFamily: fonts.serif,
+            fontStyle: 'italic',
+            fontSize: 116,
+            lineHeight: 1.06,
+            color: colors.coral,
+          }}
+        >
           {scene.lines[1]}
         </div>
       ) : null}
@@ -718,10 +773,10 @@ export const CtaScene: React.FC<SceneProps<CtaSceneData>> = ({scene, timing}) =>
           style={{
             ...widgetPop,
             marginTop: 46,
-            width: 760,
-            padding: '28px 44px 34px',
-            borderRadius: 40,
-            backgroundColor: 'rgba(255,255,255,0.86)',
+            width: 780,
+            padding: '30px 46px 36px',
+            borderRadius: 44,
+            backgroundColor: 'rgba(255,255,255,0.88)',
             boxShadow: '0 30px 70px rgba(232, 84, 63, 0.16)',
             border: '2px solid rgba(232, 84, 63, 0.14)',
             display: 'flex',
@@ -733,7 +788,9 @@ export const CtaScene: React.FC<SceneProps<CtaSceneData>> = ({scene, timing}) =>
         >
           <div style={{display: 'flex', alignItems: 'center', gap: 10}}>
             <div style={{width: 14, height: 14, borderRadius: 999, backgroundColor: colors.coral}} />
-            <span style={{fontFamily: fonts.latin, fontWeight: 700, fontSize: 24, letterSpacing: '0.16em', color: colors.coral}}>
+            <span
+              style={{fontFamily: fonts.latin, fontWeight: 700, fontSize: 25, letterSpacing: '0.16em', color: colors.coral}}
+            >
               {scene.widget.label}
             </span>
           </div>
@@ -741,11 +798,11 @@ export const CtaScene: React.FC<SceneProps<CtaSceneData>> = ({scene, timing}) =>
             <span
               dir="rtl"
               lang="ar"
-              style={{fontFamily: fonts.arabic, fontWeight: 700, fontSize: 92, lineHeight: 1.55, color: colors.ink}}
+              style={{fontFamily: fonts.arabic, fontWeight: 700, fontSize: 100, lineHeight: 1.55, color: colors.ink}}
             >
               {scene.widget.arabic}
             </span>
-            <span style={{fontFamily: fonts.latin, fontWeight: 500, fontSize: 34, color: colors.inkSoft}}>
+            <span style={{fontFamily: fonts.latin, fontWeight: 500, fontSize: 36, color: colors.inkSoft}}>
               {scene.widget.transliteration}
             </span>
           </div>
@@ -769,7 +826,16 @@ export const CtaScene: React.FC<SceneProps<CtaSceneData>> = ({scene, timing}) =>
         </div>
       </div>
       {scene.handle ? (
-        <div style={{...pillPop, fontFamily: fonts.latin, fontWeight: 500, fontSize: 34, color: colors.inkSoft, marginTop: 22}}>
+        <div
+          style={{
+            ...pillPop,
+            fontFamily: fonts.latin,
+            fontWeight: 500,
+            fontSize: 34,
+            color: colors.inkSoft,
+            marginTop: 22,
+          }}
+        >
           {scene.handle}
         </div>
       ) : null}
@@ -781,16 +847,11 @@ export const ExampleScene: React.FC<SceneProps<ExampleSceneData>> = ({scene}) =>
   const wordRise = useRise(4, 40);
   const translitRise = useRise(12, 30);
   const englishRise = useRise(18, 30);
-  const pillPop = usePop(0, 0.86);
   return (
     <Center>
-      <div style={pillPop}>
-        <Pill>{scene.pill ?? 'Example'}</Pill>
-      </div>
+      {scene.pill ? <Kicker>{scene.pill}</Kicker> : null}
       <div style={wordRise}>
-        <ArabicWord size={fitArabic(scene.arabic, 132, 904)} style={{marginTop: 28}}>
-          {scene.arabic}
-        </ArabicWord>
+        <ArabicWord size={fitArabic(scene.arabic, 160, HEROW)}>{scene.arabic}</ArabicWord>
       </div>
       {scene.transliteration ? (
         <div style={translitRise}>
@@ -799,7 +860,7 @@ export const ExampleScene: React.FC<SceneProps<ExampleSceneData>> = ({scene}) =>
       ) : null}
       {scene.english ? (
         <div style={{...englishRise, marginTop: 20}}>
-          <EnglishLine size={70}>{scene.english}</EnglishLine>
+          <EnglishLine size={78}>{scene.english}</EnglishLine>
         </div>
       ) : null}
     </Center>
