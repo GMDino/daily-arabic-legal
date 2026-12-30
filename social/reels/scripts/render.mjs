@@ -7,7 +7,7 @@ import {bundle} from '@remotion/bundler';
 import {ensureBrowser, renderMedia, renderStill, selectComposition} from '@remotion/renderer';
 
 const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const COMPOSITION_BY_FORMAT = {story: 'Story', 'daily-word': 'DailyWord', lowpoly3d: 'LowPoly'};
+const COMPOSITION_BY_FORMAT = {story: 'Story', 'daily-word': 'DailyWord', lowpoly3d: 'LowPoly', v2: 'V2'};
 const FPS = 30;
 const DEFAULT_GRADE =
   "curves=r='0/0 0.5/0.52 1/1':g='0/0 0.5/0.5 1/1':b='0/0 0.5/0.48 1/1',eq=saturation=0.92,vignette=angle=PI/5.5,format=yuv420p";
@@ -184,12 +184,14 @@ const renderStory = async () => {
       const line = lines.find((l) => l.id === scene.id);
       if (!line) throw new Error(`No voice line synthesized for scene "${scene.id}"`);
       const isLast = index === data.scenes.length - 1;
+      const sceneLeadIn = Math.round((scene.leadIn ?? data.leadIn ?? 0.15) * FPS);
+      const scenePause = Math.round((scene.pauseAfter ?? data.pauseAfter ?? 0.3) * FPS);
       const voFrames = Math.ceil(line.duration * FPS);
       const holdFrames = Math.round((scene.holdAfter ?? 0) * FPS);
       const from = cursor;
-      const durationInFrames = leadInFrames + voFrames + (isLast ? tailFrames : pauseFrames) + holdFrames;
+      const durationInFrames = sceneLeadIn + voFrames + (isLast ? tailFrames : scenePause) + holdFrames;
       const sceneStartSec = from / FPS;
-      const voStartSec = (from + leadInFrames) / FPS;
+      const voStartSec = (from + sceneLeadIn) / FPS;
       const relStart = voStartSec - sceneStartSec;
       const shift = (words) =>
         words.map((w) => ({w: w.w, t: Number((relStart + w.t).toFixed(3)), d: w.d}));
@@ -232,8 +234,10 @@ const renderStory = async () => {
 
     // SFX cues: whip-pan whoosh on every scene boundary + the scene's own `sfx` list.
     const sfxEvents = [];
-    for (let i = 1; i < sceneTimings.length; i++) {
-      sfxEvents.push({sound: 'whoosh', t: Math.max(0, sceneTimings[i].from / FPS - 0.14)});
+    if (data.format !== 'v2') {
+      for (let i = 1; i < sceneTimings.length; i++) {
+        sfxEvents.push({sound: 'whoosh', t: Math.max(0, sceneTimings[i].from / FPS - 0.14)});
+      }
     }
     data.scenes.forEach((scene, index) => {
       const st = sceneTimings[index];
@@ -405,7 +409,7 @@ const renderDailyWord = async () => {
   }
 };
 
-if (data.format === 'story' || data.format === 'lowpoly3d') {
+if (data.format === 'story' || data.format === 'lowpoly3d' || data.format === 'v2') {
   await renderStory();
 } else {
   await renderDailyWord();

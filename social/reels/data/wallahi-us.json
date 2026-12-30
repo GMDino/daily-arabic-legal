@@ -1,0 +1,375 @@
+{
+  "slug": "reel-d-wallahi",
+  "format": "v2",
+  "title": "You've Been Speaking Arabic Since Middle School (wallahi)",
+  "storyboard": "storyboards/reel-d-wallahi.md",
+  "posterFrame": 0,
+  "voice": {
+    "name": "en-US-BrianNeural",
+    "rate": "+22%",
+    "pitch": "+0Hz",
+    "arabicName": "ar-SA-HamedNeural",
+    "arabicRate": "-4%",
+    "arabicPitch": "+0Hz"
+  },
+  "leadIn": 0.04,
+  "pauseAfter": 0.22,
+  "tail": 1.05,
+  "music": {
+    "file": "assets/music/reel-d-bed.mp3",
+    "volumeDb": -16,
+    "fadeIn": 0.08,
+    "license": "Voice: edge-tts neural voices, en-US-BrianNeural (narration) and ar-SA-HamedNeural (Arabic), free Microsoft Edge TTS. Music: reel-d-bed.mp3, original instrumental generated in-house by scripts/audio/make_music_reel_d.py, no samples, no vocals. SFX: generated in-house by scripts/audio/make_sfx_reel_d.py and make_sfx.py. Fonts: Instrument Serif, Space Grotesk, Inter, Noto Naskh Arabic (all SIL OFL)."
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "voice": "You've been speaking Arabic since middle school.",
+      "pre": "you've been speaking",
+      "hero": "Arabic",
+      "post": "since middle school.",
+      "heroCue": "Arabic",
+      "postCue": "since",
+      "ghost": "وَاللَّهِ",
+      "ghostCue": "Arabic",
+      "kick": "one word you already use",
+      "sfx": [
+        {
+          "at": "Arabic",
+          "sound": "impact",
+          "offset": -0.02
+        },
+        {
+          "at": "Arabic",
+          "sound": "shimmer",
+          "offset": 0.2
+        }
+      ],
+      "pauseAfter": 0.18
+    },
+    {
+      "id": "twist",
+      "kind": "twist",
+      "voice": "You just didn't know it.",
+      "lines": [
+        "you just",
+        "didn't know it."
+      ],
+      "tag": "one word. real Arabic.",
+      "sfx": [
+        {
+          "at": "start",
+          "sound": "tick",
+          "offset": 0.0
+        }
+      ],
+      "pauseAfter": 0.24
+    },
+    {
+      "id": "word",
+      "kind": "word",
+      "voice": "It's real Arabic: [وَاللَّهِ]. Wallahi.",
+      "arabic": "وَاللَّهِ",
+      "translit": "wal-LAH-hee",
+      "label": "REAL ARABIC",
+      "cue": "Arabic",
+      "translitCue": "Wallahi",
+      "sfx": [
+        {
+          "at": "Arabic",
+          "sound": "riser",
+          "offset": -0.95
+        },
+        {
+          "at": "Arabic",
+          "sound": "impact",
+          "offset": -0.02
+        },
+        {
+          "at": "Arabic",
+          "sound": "shimmer",
+          "offset": 0.06
+        },
+        {
+          "at": "Wallahi",
+          "sound": "tick",
+          "offset": 0.0
+        }
+      ],
+      "pauseAfter": 0.28
+    },
+    {
+      "id": "meaning",
+      "kind": "split",
+      "voice": "Wa means by. Allah means God. So: I swear by God.",
+      "parts": [
+        {
+          "arabic": "وَ",
+          "label": "by",
+          "cue": "Wa"
+        },
+        {
+          "arabic": "اللَّهِ",
+          "label": "God",
+          "cue": "Allah"
+        }
+      ],
+      "full": "I swear by God.",
+      "fullCue": "I",
+      "note": "literally: by God",
+      "sfx": [
+        {
+          "at": "Wa",
+          "sound": "tick"
+        },
+        {
+          "at": "Allah",
+          "sound": "tick"
+        },
+        {
+          "at": "I",
+          "sound": "chime"
+        }
+      ],
+      "pauseAfter": 0.28
+    },
+    {
+      "id": "say",
+      "kind": "say",
+      "voice": "Say it right: [وَاللَّهِ]. Wal. LAH. Hee. Heavy L.",
+      "syllables": [
+        {
+          "text": "wal",
+          "cue": "Wal"
+        },
+        {
+          "text": "LAH",
+          "cue": "LAH",
+          "hero": true
+        },
+        {
+          "text": "hee",
+          "cue": "Hee"
+        }
+      ],
+      "tip": "heavy L",
+      "tipCue": "Heavy",
+      "note": "wal-LAH-hee",
+      "noteCue": "right",
+      "sfx": [
+        {
+          "at": "Wal",
+          "sound": "pop"
+        },
+        {
+          "at": "LAH",
+          "sound": "pop"
+        },
+        {
+          "at": "Hee",
+          "sound": "pop"
+        },
+        {
+          "at": "Heavy",
+          "sound": "tick"
+        }
+      ],
+      "pauseAfter": 0.3
+    },
+    {
+      "id": "chat",
+      "kind": "chat",
+      "voice": "You say it in the group chat: wallahi, five minutes away.",
+      "title": "THE GROUP CHAT",
+      "time": "9:41 PM",
+      "bubbles": [
+        {
+          "text": "wallahi, 5 min away",
+          "cue": "wallahi",
+          "me": true
+        },
+        {
+          "text": "you're literally in bed.",
+          "at": "end",
+          "delay": 0.24,
+          "me": false
+        }
+      ],
+      "sfx": [
+        {
+          "at": "wallahi",
+          "sound": "pop"
+        },
+        {
+          "at": "end",
+          "sound": "tick",
+          "offset": 0.3
+        }
+      ],
+      "pauseAfter": 0.86
+    },
+    {
+      "id": "dash",
+      "kind": "dash",
+      "voice": "You say it on Monday: wallahi, no more DoorDash.",
+      "day": "MONDAY",
+      "promise": "NO MORE DOORDASH",
+      "strikeCue": "no",
+      "notification": {
+        "app": "DoorDash",
+        "title": "Your Dasher is on the way",
+        "body": "Arriving in 12 min",
+        "at": "end",
+        "delay": 0.28
+      },
+      "sfx": [
+        {
+          "at": "Monday",
+          "sound": "tick"
+        },
+        {
+          "at": "end",
+          "sound": "ding",
+          "offset": 0.36
+        }
+      ],
+      "pauseAfter": 0.9
+    },
+    {
+      "id": "alarm",
+      "kind": "alarm",
+      "voice": "You say it at five in the morning: wallahi, I'm getting up.",
+      "time": "5:00",
+      "label": "AM",
+      "afterTime": "9:47",
+      "afterLabel": "AM",
+      "afterNote": "snoozed 9 times",
+      "flipAt": "end",
+      "flipDelay": 0.34,
+      "sfx": [
+        {
+          "at": "five",
+          "sound": "alarm",
+          "offset": 0.0
+        },
+        {
+          "at": "end",
+          "sound": "womp",
+          "offset": 0.36
+        }
+      ],
+      "pauseAfter": 0.92
+    },
+    {
+      "id": "closer",
+      "kind": "closer",
+      "voice": "You've been speaking Arabic since sixth grade. Honestly, you've been lying in two languages ever since.",
+      "upper": "speaking Arabic since sixth grade",
+      "lower": "lying in two languages",
+      "chips": [
+        "ENGLISH",
+        "ARABIC"
+      ],
+      "lowerCue": "lying",
+      "sfx": [
+        {
+          "at": "sixth",
+          "sound": "tick"
+        },
+        {
+          "at": "Honestly",
+          "sound": "whoosh"
+        },
+        {
+          "at": "lying",
+          "sound": "pop"
+        }
+      ],
+      "pauseAfter": 0.36
+    },
+    {
+      "id": "build",
+      "kind": "build",
+      "voice": "So I built Daily Arabic.",
+      "brand": "Daily Arabic",
+      "glyph": "ض",
+      "tagline": "one real word a day",
+      "sfx": [
+        {
+          "at": "So",
+          "sound": "riser",
+          "offset": 0.0
+        },
+        {
+          "at": "built",
+          "sound": "impact",
+          "offset": -0.02
+        },
+        {
+          "at": "Daily",
+          "sound": "chime",
+          "offset": 0.0
+        }
+      ],
+      "pauseAfter": 0.4
+    },
+    {
+      "id": "app",
+      "kind": "app",
+      "voice": "One real Arabic word a day. Spoken right, in sixty seconds.",
+      "arabic": "وَاللَّهِ",
+      "translit": "wal-LAH-hee",
+      "english": "I swear by God",
+      "features": [
+        {
+          "label": "spoken right",
+          "cue": "Spoken"
+        },
+        {
+          "label": "in 60 seconds",
+          "cue": "sixty"
+        }
+      ],
+      "sfx": [
+        {
+          "at": "word",
+          "sound": "tick"
+        },
+        {
+          "at": "Spoken",
+          "sound": "pop"
+        },
+        {
+          "at": "sixty",
+          "sound": "shimmer"
+        }
+      ],
+      "pauseAfter": 0.34
+    },
+    {
+      "id": "cta",
+      "kind": "cta",
+      "voice": "Comment WALLAHI and I'll send you the link.",
+      "placeholder": "Add a comment...",
+      "word": "WALLAHI",
+      "hint": "comment this word",
+      "pill": "link sent to your DMs",
+      "sfx": [
+        {
+          "at": "WALLAHI",
+          "sound": "pop"
+        },
+        {
+          "at": "send",
+          "sound": "whoosh"
+        },
+        {
+          "at": "link",
+          "sound": "chime"
+        }
+      ]
+    }
+  ],
+  "caption": "wallahi is real Arabic 🤍 you have been saying it since middle school.\n\nwa = by. Allah = God. so wallahi = I swear by God.\n\n1. group chat: wallahi, five minutes away\n2. Monday: wallahi, no more DoorDash\n3. 5 a.m.: wallahi, I'm getting up\n\ncomment WALLAHI and I'll send you the link.\n\n#arabic #learnarabic #wallahi #languagelearning #dailyarabic"
+}

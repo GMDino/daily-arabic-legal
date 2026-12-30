@@ -26,3 +26,14 @@ loadFont({
   url: staticFile('fonts/NotoNaskhArabic-Variable.ttf'),
   weight: '400 700',
 });
+
+const spaceWeights: Array<[string, string]> = [
+  ['400', 'SpaceGrotesk-400.woff2'],
+  ['500', 'SpaceGrotesk-500.woff2'],
+  ['600', 'SpaceGrotesk-600.woff2'],
+  ['700', 'SpaceGrotesk-700.woff2'],
+];
+
+for (const [weight, file] of spaceWeights) {
+  loadFont({family: 'Space Grotesk', url: staticFile(`fonts/${file}`), weight});
+}
