@@ -6,7 +6,7 @@
   "posterFrame": 0,
   "voice": {
     "name": "en-US-BrianNeural",
-    "rate": "+22%",
+    "rate": "+24%",
     "pitch": "+0Hz",
     "arabicName": "ar-SA-HamedNeural",
     "arabicRate": "-4%",
@@ -137,7 +137,7 @@
     {
       "id": "say",
       "kind": "say",
-      "voice": "Say it right: [وَاللَّهِ]. Wal. LAH. Hee. Heavy L.",
+      "voice": "[وَاللَّهِ]. Wal. LAH. Hee. Heavy L.",
       "syllables": [
         {
           "text": "wal",
@@ -156,7 +156,7 @@
       "tip": "heavy L",
       "tipCue": "Heavy",
       "note": "wal-LAH-hee",
-      "noteCue": "right",
+      "noteCue": "start",
       "sfx": [
         {
           "at": "Wal",
@@ -192,7 +192,7 @@
         {
           "text": "you're literally in bed.",
           "at": "end",
-          "delay": 0.24,
+          "delay": 0.18,
           "me": false
         }
       ],
@@ -204,10 +204,10 @@
         {
           "at": "end",
           "sound": "tick",
-          "offset": 0.3
+          "offset": 0.22
         }
       ],
-      "pauseAfter": 0.86
+      "pauseAfter": 1.12
     },
     {
       "id": "dash",
@@ -221,7 +221,7 @@
         "title": "Your Dasher is on the way",
         "body": "Arriving in 12 min",
         "at": "end",
-        "delay": 0.28
+        "delay": 0.2
       },
       "sfx": [
         {
@@ -231,10 +231,10 @@
         {
           "at": "end",
           "sound": "ding",
-          "offset": 0.36
+          "offset": 0.28
         }
       ],
-      "pauseAfter": 0.9
+      "pauseAfter": 1.1
     },
     {
       "id": "alarm",
@@ -246,7 +246,7 @@
       "afterLabel": "AM",
       "afterNote": "snoozed 9 times",
       "flipAt": "end",
-      "flipDelay": 0.34,
+      "flipDelay": 0.22,
       "sfx": [
         {
           "at": "five",
@@ -256,10 +256,10 @@
         {
           "at": "end",
           "sound": "womp",
-          "offset": 0.36
+          "offset": 0.26
         }
       ],
-      "pauseAfter": 0.92
+      "pauseAfter": 1.12
     },
     {
       "id": "closer",

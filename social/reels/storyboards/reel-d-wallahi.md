@@ -16,7 +16,7 @@ One idea: **wallahi is real Arabic**, and American Gen Z has been speaking it si
 | 2 | twist | You just didn't know it. | "you just didn't know it." with a hand-drawn swash underline rising into place, tag chip "one word. real Arabic." | tick |
 | 3 | word | It's real Arabic: [وَاللَّهِ]. Wallahi. | Huge gold وَاللَّهِ under the spotlight, halo breathing, transliteration "wal-LAH-hee", label REAL ARABIC. | riser into impact, shimmer, tick |
 | 4 | meaning | Wa means by. Allah means God. So: I swear by God. | Word splits into وَ (by) + اللَّهِ (God), then the equation lands: "I swear by God." | tick, tick, chime |
-| 5 | say | Say it right: [وَاللَّهِ]. Wal. LAH. Hee. Heavy L. | Syllables wal / **LAH** / hee stamp in one by one over a pulsing waveform; "heavy L" tag pops. | pop x3, tick |
+| 5 | say | [وَاللَّهِ]. Wal. LAH. Hee. Heavy L. | Syllables wal / **LAH** / hee stamp in one by one over a pulsing waveform; "heavy L" tag pops. | pop x3, tick |
 | 6 | chat (laugh 1) | You say it in the group chat: wallahi, five minutes away. | Dark group-chat mock: bubble "wallahi, 5 min away". At line end the reply lands: "you're literally in bed." | pop, tick on reply |
 | 7 | dash (laugh 2) | You say it on Monday: wallahi, no more DoorDash. | Monday card, "NO MORE DOORDASH" typed in. At line end a notification drops: "DoorDash, Your Dasher is on the way." | tick, ding |
 | 8 | alarm (laugh 3) | You say it at five in the morning: wallahi, I'm getting up. | Phone alarm 5:00 AM ringing. At line end it flips to 9:47 AM, "snoozed 9 times". | alarm, womp |
@@ -31,7 +31,7 @@ One idea: **wallahi is real Arabic**, and American Gen Z has been speaking it si
 2. You just didn't know it.
 3. It's real Arabic: وَاللَّهِ. Wallahi.
 4. Wa means by. Allah means God. So: I swear by God.
-5. Say it right: وَاللَّهِ. Wal. LAH. Hee. Heavy L.
+5. وَاللَّهِ. Wal. LAH. Hee. Heavy L.
 6. You say it in the group chat: wallahi, five minutes away.
 7. You say it on Monday: wallahi, no more DoorDash.
 8. You say it at five in the morning: wallahi, I'm getting up.

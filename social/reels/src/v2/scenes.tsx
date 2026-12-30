@@ -503,7 +503,7 @@ const SayScene: React.FC<SceneProps> = ({scene, timing}) => {
           transform: `scale(${0.8 + 0.2 * tipIn}) rotate(${-2 + 2 * tipIn}deg)`,
         }}
       >
-        <Pill style={{fontSize: 30, padding: '14px 40px', borderColor: 'rgba(238,93,69,0.6)', background: 'rgba(238,93,69,0.14)', color: C.goldBright}}>
+        <Pill style={{fontSize: 30, padding: '14px 40px', borderColor: 'rgba(234,181,96,0.65)', background: 'rgba(234,181,96,0.18)', color: C.cream}}>
           {scene.tip}
         </Pill>
       </div>
