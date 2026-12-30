@@ -287,7 +287,7 @@ const renderStory = async () => {
       .split(',')
       .map((n) => Number(n))
       .filter((n) => Number.isFinite(n));
-    const stillComp = await selectComposition({serveUrl, id: compositionId, inputProps: props, browserExecutable});
+    const stillComp = await selectComposition({serveUrl, id: compositionId, inputProps: props, browserExecutable, timeoutInMilliseconds: 120000});
     for (const fr of frames) {
       const out = path.join(buildDir, `still-${String(fr).padStart(4, '0')}.jpg`);
       await renderStill({composition: stillComp, serveUrl, frame: fr, output: out, inputProps: props, imageFormat: 'jpeg', jpegQuality: 88, overwrite: true, browserExecutable});
@@ -296,7 +296,7 @@ const renderStory = async () => {
     console.log('still previews done');
     return;
   }
-  const composition = await selectComposition({serveUrl, id: compositionId, inputProps: props, browserExecutable});
+  const composition = await selectComposition({serveUrl, id: compositionId, inputProps: props, browserExecutable, timeoutInMilliseconds: 120000});
   await renderMedia({
     composition,
     serveUrl,
@@ -307,6 +307,8 @@ const renderStory = async () => {
     inputProps: props,
     overwrite: true,
     browserExecutable,
+    timeoutInMilliseconds: 180000,
+    concurrency: 3,
   });
 
   console.log('4/4 Grade + AAC mux + poster');
