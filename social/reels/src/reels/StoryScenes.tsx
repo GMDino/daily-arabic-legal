@@ -5,6 +5,8 @@ import {fitArabic} from '../components/arabic';
 import {colors, fonts, SAFE_X} from '../theme';
 import {cueFrame, cueSeconds, normalizeWord} from '../timing';
 import {
+  ChainSceneData,
+  ChainWord,
   ContrastSceneData,
   ContrastSide,
   CtaSceneData,
@@ -814,6 +816,191 @@ export const PieceScene: React.FC<SceneProps<PieceSceneData>> = ({scene, timing}
   );
 };
 
+const ChainCard: React.FC<{word: ChainWord; landed: boolean; delay: number; seed: number}> = ({
+  word,
+  landed,
+  delay,
+  seed,
+}) => {
+  const frame = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  const f = frame - delay;
+  const on = landed && f >= 0;
+  const sp = spring({frame: Math.max(0, f), fps, config: {damping: 10, mass: 0.55, stiffness: 190}});
+  const waiting = 0.85 + 0.25 * Math.sin(frame / 9 + seed);
+  return (
+    <div
+      style={{
+        width: 212,
+        height: 146,
+        borderRadius: 26,
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        justifyContent: 'center',
+        transform: `scale(${on ? 0.72 + 0.28 * sp : 1})`,
+        backgroundColor: on ? colors.coral : 'rgba(255,255,255,0.42)',
+        border: on ? `3px solid ${colors.coral}` : '3px dashed rgba(232, 84, 63, 0.34)',
+        boxShadow: on ? '0 18px 38px rgba(232, 84, 63, 0.24)' : undefined,
+      }}
+    >
+      {on ? (
+        <>
+          <span
+            dir="rtl"
+            lang="ar"
+            style={{
+              fontFamily: fonts.arabic,
+              fontWeight: 700,
+              fontSize: 46,
+              lineHeight: 1.35,
+              color: colors.cream,
+              whiteSpace: 'nowrap',
+            }}
+          >
+            {word.arabic}
+          </span>
+          <span
+            style={{
+              fontFamily: fonts.latin,
+              fontWeight: 700,
+              fontSize: 19,
+              letterSpacing: '0.09em',
+              textTransform: 'uppercase',
+              color: 'rgba(255, 248, 240, 0.92)',
+              whiteSpace: 'nowrap',
+            }}
+          >
+            {word.gloss}
+          </span>
+        </>
+      ) : (
+        <span
+          style={{
+            width: 12,
+            height: 12,
+            borderRadius: 999,
+            backgroundColor: 'rgba(232, 84, 63, 0.36)',
+            transform: `scale(${waiting})`,
+          }}
+        />
+      )}
+    </div>
+  );
+};
+
+export const ChainScene: React.FC<SceneProps<ChainSceneData>> = ({scene, timing}) => {
+  const frame = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  const patternAt = cueFrame(timing.words, scene.patternCue, timing.voStart + 0.25);
+  const patternPop = usePop(patternAt, 0.8);
+  const englishAt = cueFrame(timing.words, scene.englishCue, timing.voStart + 0.9);
+  const englishRise = useRise(englishAt);
+  const wordPop = usePop(2, 0.8);
+  const breath = 1 + Math.sin(frame / 17) * 0.012;
+  const landed = Math.max(0, Math.min(scene.words.length, scene.landed));
+  const popAt = (i: number) => {
+    if (i !== landed - 1) return -999;
+    if (scene.popOnCue) return cueFrame(timing.words, scene.popOnCue, timing.voStart + 1.0);
+    return 5 + i * 4;
+  };
+  const stampAt = cueFrame(timing.words, scene.stampCue, timing.voStart + 1.6);
+  const stampF = frame - stampAt;
+  const stampSpring = spring({frame: Math.max(0, stampF), fps, config: {damping: 9, mass: 0.6, stiffness: 180}});
+  const stampScale = stampF < 0 ? 1.7 : 1.7 - 0.7 * stampSpring;
+  const stampOpacity = interpolate(stampF, [0, 3], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  const shake = scene.stamp && stampF >= 0 ? Math.sin(stampF * 1.6) * Math.exp(-stampF / 6) * 7 : 0;
+
+  return (
+    <AbsoluteFill
+      style={{
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        justifyContent: 'center',
+        textAlign: 'center',
+        padding: `150px ${SAFE_X - 20}px 330px`,
+      }}
+    >
+      {scene.kicker ? <Kicker>{scene.kicker}</Kicker> : null}
+      {scene.pattern ? (
+        <div
+          style={{
+            ...patternPop,
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: 18,
+            padding: '8px 36px 10px',
+            borderRadius: 999,
+            backgroundColor: colors.coralTint,
+            border: `2px solid ${colors.coralBorder}`,
+          }}
+        >
+          <span
+            dir="rtl"
+            lang="ar"
+            style={{fontFamily: fonts.arabic, fontWeight: 700, fontSize: 58, lineHeight: 1.5, color: colors.coral}}
+          >
+            {scene.pattern.arabic}
+          </span>
+          {scene.pattern.translit ? (
+            <span style={{fontFamily: fonts.latin, fontWeight: 700, fontSize: 36, color: colors.coral}}>
+              {scene.pattern.translit}
+            </span>
+          ) : null}
+          {scene.pattern.meaning ? (
+            <span style={{fontFamily: fonts.latin, fontWeight: 600, fontSize: 30, color: colors.inkSoft}}>
+              · {scene.pattern.meaning}
+            </span>
+          ) : null}
+        </div>
+      ) : null}
+      <div style={{position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center', marginTop: 4}}>
+        <Halo size={720} />
+        <div style={wordPop}>
+          <ArabicWord size={fitArabic(scene.arabic, 300, HEROW)} style={{transform: `scale(${breath}) translateX(${shake}px)`}}>
+            {scene.arabic}
+          </ArabicWord>
+        </div>
+      </div>
+      {scene.transliteration ? <Translit style={{marginTop: -4}}>{scene.transliteration}</Translit> : null}
+      {scene.english ? (
+        <div style={{...englishRise, marginTop: 20}}>
+          <EnglishLine size={86}>{scene.english}</EnglishLine>
+        </div>
+      ) : null}
+      <div style={{display: 'flex', gap: 14, marginTop: 44}}>
+        {scene.words.map((word, i) => (
+          <ChainCard key={word.arabic} word={word} landed={i < landed} delay={popAt(i)} seed={i * 1.7} />
+        ))}
+      </div>
+      {scene.stamp ? (
+        <div style={{height: 132, marginTop: 30, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
+          {stampF >= 0 ? (
+            <div
+              style={{
+                opacity: stampOpacity,
+                transform: `rotate(-4deg) scale(${stampScale})`,
+                padding: '16px 42px',
+                borderRadius: 24,
+                border: `7px solid ${colors.coral}`,
+                color: colors.coral,
+                fontFamily: fonts.latin,
+                fontWeight: 700,
+                fontSize: 58,
+                letterSpacing: '0.04em',
+                whiteSpace: 'nowrap',
+              }}
+            >
+              {scene.stamp}
+            </div>
+          ) : null}
+        </div>
+      ) : null}
+    </AbsoluteFill>
+  );
+};
+
 const PayoffChip: React.FC<{label: string; delay: number}> = ({label, delay}) => {
   const pop = usePop(delay, 0.6);
   return (
@@ -1313,6 +1500,8 @@ export const SceneView: React.FC<{scene: StorySceneData; timing: SceneTiming}> =
       return <PatternScene scene={scene} timing={timing} />;
     case 'piece':
       return <PieceScene scene={scene} timing={timing} />;
+    case 'chain':
+      return <ChainScene scene={scene} timing={timing} />;
     case 'payoff':
       return <PayoffScene scene={scene} timing={timing} />;
     case 'quote':
