@@ -307,7 +307,8 @@ export const Souk3DReel: React.FC<LowPolyProps> = ({scenes, timing}) => {
       {t: S('reframe'), pos: [0.0, 1.66, 0.55], look: [0.0, 1.5, -14]},
       {t: S('lesson'), pos: [0.0, 1.66, -1.6], look: [0.0, 1.55, -16]},
       {t: S('cta'), pos: [0.0, 1.68, -4.4], look: [0.0, 2.0, -28]},
-      {t: durationSec + 0.3, pos: [0.0, 1.7, -5.3], look: [0.0, 2.5, -30]},
+      {t: S('cta') + 0.9, pos: [0.0, 1.7, -5.0], look: [0.0, 2.3, -30]},
+      {t: durationSec + 0.3, pos: [0.0, 1.7, -5.02], look: [0.0, 2.32, -30]},
     ],
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [timing, durationSec],

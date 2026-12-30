@@ -308,7 +308,12 @@ const renderStory = async () => {
     overwrite: true,
     browserExecutable,
     timeoutInMilliseconds: 180000,
-    concurrency: 3,
+    concurrency: Number(process.env.REMOTION_CONCURRENCY ?? 1),
+    onProgress: ({renderedFrames, encodedFrames, progress}) => {
+      if (renderedFrames % 50 === 0 || progress === 1) {
+        console.log(`  rendered ${renderedFrames} frames (${Math.round(progress * 100)}%)`);
+      }
+    },
   });
 
   console.log('4/4 Grade + AAC mux + poster');
