@@ -18,7 +18,7 @@ export type StoryTiming = {
   scenes: SceneTiming[];
 };
 
-export type SfxName = 'whoosh' | 'tick' | 'pop' | 'chime';
+export type SfxName = 'whoosh' | 'tick' | 'pop' | 'chime' | 'impact' | 'riser' | 'ding' | 'alarm' | 'womp' | 'shimmer';
 
 export type SfxCue = {at: string; sound: SfxName; offset?: number};
 
@@ -293,6 +293,77 @@ export type StoryData = {
 
 export type StoryProps = StoryData & {timing: StoryTiming};
 
+export type V2SceneData = BaseScene & {
+  kind: 'hook' | 'twist' | 'word' | 'split' | 'say' | 'chat' | 'dash' | 'alarm' | 'closer' | 'build' | 'app' | 'cta';
+  pauseAfter?: number;
+  leadIn?: number;
+  pre?: string;
+  hero?: string;
+  post?: string;
+  heroCue?: string;
+  postCue?: string;
+  ghost?: string;
+  ghostCue?: string;
+  kick?: string;
+  lines?: string[];
+  tag?: string;
+  arabic?: string;
+  translit?: string;
+  label?: string;
+  cue?: string;
+  translitCue?: string;
+  parts?: Array<{arabic: string; label: string; cue: string}>;
+  full?: string;
+  fullCue?: string;
+  note?: string;
+  noteCue?: string;
+  syllables?: Array<{text: string; cue: string; hero?: boolean}>;
+  tip?: string;
+  tipCue?: string;
+  title?: string;
+  time?: string;
+  bubbles?: Array<{text: string; cue?: string; at?: string; delay?: number; me?: boolean}>;
+  day?: string;
+  promise?: string;
+  strikeCue?: string;
+  notification?: {app: string; title: string; body: string; at: string; delay?: number};
+  afterTime?: string;
+  afterLabel?: string;
+  afterNote?: string;
+  flipAt?: string;
+  flipDelay?: number;
+  upper?: string;
+  lower?: string;
+  chips?: string[];
+  lowerCue?: string;
+  brand?: string;
+  glyph?: string;
+  tagline?: string;
+  english?: string;
+  features?: Array<{label: string; cue: string}>;
+  placeholder?: string;
+  word?: string;
+  hint?: string;
+  pill?: string;
+};
+
+export type V2Data = {
+  slug: string;
+  format: 'v2';
+  title?: string;
+  storyboard?: string;
+  posterFrame?: number;
+  voice: {name: string; rate?: string; pitch?: string; arabicName?: string; arabicRate?: string; arabicPitch?: string};
+  leadIn?: number;
+  pauseAfter?: number;
+  tail?: number;
+  music: {file: string; volumeDb: number; license: string};
+  scenes: V2SceneData[];
+  caption: string;
+};
+
+export type V2Props = V2Data & {timing: StoryTiming};
+
 export type DailyWordData = {
   slug: string;
   format: 'daily-word';
@@ -323,11 +394,12 @@ export type DailyWordData = {
   caption: string;
 };
 
-export type ReelData = StoryData | DailyWordData;
+export type ReelData = StoryData | DailyWordData | V2Data;
 
 export const COMPOSITION_BY_FORMAT: Record<ReelData['format'], string> = {
   story: 'Story',
   'daily-word': 'DailyWord',
+  v2: 'V2',
 };
 
 export const toFrames = (seconds: number) => Math.round(seconds * FPS);
