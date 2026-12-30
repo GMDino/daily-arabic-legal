@@ -6,14 +6,14 @@
   "posterFrame": 0,
   "voice": {
     "name": "en-US-AndrewMultilingualNeural",
-    "rate": "+12%",
+    "rate": "+18%",
     "pitch": "+0Hz",
     "arabicName": "ar-SA-HamedNeural",
-    "arabicRate": "+0%"
+    "arabicRate": "+8%"
   },
-  "leadIn": 0.08,
-  "pauseAfter": 0.16,
-  "tail": 0.75,
+  "leadIn": 0.06,
+  "pauseAfter": 0.12,
+  "tail": 0.6,
   "music": {
     "file": "assets/music/daily-arabic-bed.mp3",
     "volumeDb": -17,
@@ -85,7 +85,7 @@
     {
       "id": "darasa",
       "kind": "chain",
-      "voice": "Pattern one: [فَعَلَ] — the basic verb. [دَرَسَ] — he studied.",
+      "voice": "[فَعَلَ] — the basic verb. [دَرَسَ] — he studied.",
       "kicker": "The pattern",
       "pattern": {
         "arabic": "فَعَلَ",
@@ -187,7 +187,7 @@
     {
       "id": "mudarris",
       "kind": "chain",
-      "voice": "Now swap the vowels: [مُفَعِّل] — the one who does it. [مُدَرِّس] — the teacher.",
+      "voice": "Swap the vowels: [مُفَعِّل] — the one who does it. [مُدَرِّس] — the teacher.",
       "kicker": "The one who",
       "pattern": {
         "arabic": "مُفَعِّل",
@@ -238,7 +238,7 @@
     {
       "id": "dirasa",
       "kind": "chain",
-      "voice": "Last one: [فِعَالَة] — the act itself. [دِرَاسَة] — studying.",
+      "voice": "Last: [فِعَالَة] — the act itself. [دِرَاسَة] — studying.",
       "kicker": "The act itself",
       "pattern": {
         "arabic": "فِعَالَة",
