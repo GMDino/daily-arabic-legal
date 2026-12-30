@@ -8,6 +8,7 @@ import {
   CtaSceneData,
   ExampleSceneData,
   HookSceneData,
+  OriginSceneData,
   PayoffSceneData,
   PatternSceneData,
   PieceSceneData,
@@ -733,6 +734,70 @@ export const CtaScene: React.FC<SceneProps<CtaSceneData>> = ({scene, timing}) =>
   );
 };
 
+
+export const OriginScene: React.FC<SceneProps<OriginSceneData>> = ({scene, timing}) => {
+  const frame = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  const wordPop = usePop(2, 0.84);
+  const englishAt = cueFrame(timing.words, scene.englishCue, timing.voStart + 1.2);
+  const englishPop = usePop(englishAt, 0.7);
+  const originAt = cueFrame(timing.words, scene.originCue, timing.voStart + 2.4);
+  const originRise = useRise(originAt, 40);
+  const arrowIn = usePop(Math.round(timing.voStart * fps) + 2, 0.4);
+  const bob = Math.sin(frame / 7) * 8;
+  const breath = 1 + Math.sin(frame / 16) * 0.014;
+
+  return (
+    <Center>
+      {scene.pill ? <Kicker>{scene.pill}</Kicker> : null}
+      <div style={{position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
+        <Halo size={640} />
+        <div style={wordPop}>
+          <ArabicWord size={fitArabic(scene.arabic, 262, HEROW)} style={{transform: `scale(${breath})`}}>
+            {scene.arabic}
+          </ArabicWord>
+        </div>
+      </div>
+      {scene.transliteration ? <Translit style={{marginTop: -4}}>{scene.transliteration}</Translit> : null}
+      <div
+        style={{
+          ...arrowIn,
+          fontFamily: fonts.latin,
+          fontSize: 42,
+          lineHeight: 1.15,
+          color: colors.coral,
+          marginTop: 2,
+          transform: `translateY(${bob}px)`,
+        }}
+      >
+        ↓
+      </div>
+      <div style={{...englishPop, position: 'relative', display: 'inline-block', marginTop: 2}}>
+        <EnglishLine size={104}>{scene.english}</EnglishLine>
+        <Underline delay={englishAt} />
+      </div>
+      <div
+        style={{
+          ...originRise,
+          marginTop: 28,
+          maxWidth: 920,
+          padding: '14px 28px',
+          borderRadius: 24,
+          backgroundColor: 'rgba(255,255,255,0.82)',
+          border: `2px solid ${colors.coralBorder}`,
+          fontFamily: fonts.serif,
+          fontStyle: 'italic',
+          fontSize: 38,
+          lineHeight: 1.2,
+          color: colors.inkSoft,
+        }}
+      >
+        {scene.origin}
+      </div>
+    </Center>
+  );
+};
+
 export const ExampleScene: React.FC<SceneProps<ExampleSceneData>> = ({scene}) => {
   const wordRise = useRise(4, 40);
   const translitRise = useRise(12, 30);
@@ -777,5 +842,7 @@ export const SceneView: React.FC<{scene: StorySceneData; timing: SceneTiming}> =
       return <CtaScene scene={scene} timing={timing} />;
     case 'example':
       return <ExampleScene scene={scene} timing={timing} />;
+    case 'origin':
+      return <OriginScene scene={scene} timing={timing} />;
   }
 };
