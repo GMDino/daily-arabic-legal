@@ -93,6 +93,24 @@ export type PieceSceneData = BaseScene & {
   lit?: number;
 };
 
+export type ChainWord = {arabic: string; gloss: string};
+
+export type ChainSceneData = BaseScene & {
+  kind: 'chain';
+  kicker?: string;
+  pattern?: {arabic: string; translit?: string; meaning?: string};
+  patternCue?: string;
+  arabic: string;
+  transliteration?: string;
+  english?: string;
+  englishCue?: string;
+  landed: number;
+  popOnCue?: string;
+  words: ChainWord[];
+  stamp?: string;
+  stampCue?: string;
+};
+
 export type PayoffSceneData = BaseScene & {
   kind: 'payoff';
   arabic: string;
@@ -177,6 +195,7 @@ export type StorySceneData =
   | RootSceneData
   | PatternSceneData
   | PieceSceneData
+  | ChainSceneData
   | PayoffSceneData
   | QuoteSceneData
   | ContrastSceneData

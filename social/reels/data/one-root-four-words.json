@@ -1,0 +1,374 @@
+{
+  "slug": "one-root-four-words",
+  "format": "story",
+  "title": "One root, four words",
+  "storyboard": "storyboards/one-root-four-words.md",
+  "posterFrame": 0,
+  "voice": {
+    "name": "en-US-AndrewMultilingualNeural",
+    "rate": "+12%",
+    "pitch": "+0Hz",
+    "arabicName": "ar-SA-HamedNeural",
+    "arabicRate": "+0%"
+  },
+  "leadIn": 0.08,
+  "pauseAfter": 0.16,
+  "tail": 0.75,
+  "music": {
+    "file": "assets/music/daily-arabic-bed.mp3",
+    "volumeDb": -17,
+    "license": "Voice: edge-tts neural voices — en-US-AndrewMultilingualNeural (narration) and ar-SA-HamedNeural (Arabic words), free Microsoft Edge TTS. Music: \"Daily Arabic Bed\" — original instrumental generated in-house by scripts/audio/make_music.py, no third-party samples (CC0-dedicated). SFX: generated in-house by scripts/audio/make_sfx.py."
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "voice": "One night before your Arabic test — one root, four words.",
+      "question": "Your Arabic test is tomorrow. One root, four words.",
+      "arabic": "د ر س",
+      "transliteration": "dāl · rāʾ · sīn",
+      "emphasis": "four",
+      "sfx": [
+        {
+          "at": "start",
+          "sound": "tick",
+          "offset": 0.0
+        },
+        {
+          "at": "four",
+          "sound": "pop"
+        }
+      ]
+    },
+    {
+      "id": "root",
+      "kind": "root",
+      "voice": "Three letters: [دَال، رَاء، سِين].",
+      "letters": [
+        {
+          "arabic": "د",
+          "name": "dāl",
+          "cue": "دَال"
+        },
+        {
+          "arabic": "ر",
+          "name": "rāʾ",
+          "cue": "رَاء"
+        },
+        {
+          "arabic": "س",
+          "name": "sīn",
+          "cue": "سِين"
+        }
+      ],
+      "english": "to study",
+      "sfx": [
+        {
+          "at": "دَال",
+          "sound": "tick"
+        },
+        {
+          "at": "رَاء",
+          "sound": "tick"
+        },
+        {
+          "at": "سِين",
+          "sound": "tick"
+        },
+        {
+          "at": "سِين",
+          "sound": "pop",
+          "offset": 0.5
+        }
+      ]
+    },
+    {
+      "id": "darasa",
+      "kind": "chain",
+      "voice": "Pattern one: [فَعَلَ] — the basic verb. [دَرَسَ] — he studied.",
+      "kicker": "The pattern",
+      "pattern": {
+        "arabic": "فَعَلَ",
+        "translit": "faʿala",
+        "meaning": "the basic verb"
+      },
+      "patternCue": "فَعَلَ",
+      "arabic": "دَرَسَ",
+      "transliteration": "darasa",
+      "english": "he studied",
+      "englishCue": "studied",
+      "landed": 1,
+      "popOnCue": "studied",
+      "words": [
+        {
+          "arabic": "دَرَسَ",
+          "gloss": "he studied"
+        },
+        {
+          "arabic": "مَدْرَسَة",
+          "gloss": "school"
+        },
+        {
+          "arabic": "مُدَرِّس",
+          "gloss": "teacher"
+        },
+        {
+          "arabic": "دِرَاسَة",
+          "gloss": "studying"
+        }
+      ],
+      "sfx": [
+        {
+          "at": "start",
+          "sound": "tick",
+          "offset": 0.05
+        },
+        {
+          "at": "فَعَلَ",
+          "sound": "pop"
+        },
+        {
+          "at": "studied",
+          "sound": "pop"
+        }
+      ]
+    },
+    {
+      "id": "madrasa",
+      "kind": "chain",
+      "voice": "Add a mīm in front: [مَفْعَلَة] — the place. [مَدْرَسَة] — a school.",
+      "kicker": "The place",
+      "pattern": {
+        "arabic": "مَفْعَلَة",
+        "translit": "mafʿala",
+        "meaning": "the place of"
+      },
+      "patternCue": "مَفْعَلَة",
+      "arabic": "مَدْرَسَة",
+      "transliteration": "madrasa",
+      "english": "a school",
+      "englishCue": "school",
+      "landed": 2,
+      "popOnCue": "school",
+      "words": [
+        {
+          "arabic": "دَرَسَ",
+          "gloss": "he studied"
+        },
+        {
+          "arabic": "مَدْرَسَة",
+          "gloss": "school"
+        },
+        {
+          "arabic": "مُدَرِّس",
+          "gloss": "teacher"
+        },
+        {
+          "arabic": "دِرَاسَة",
+          "gloss": "studying"
+        }
+      ],
+      "sfx": [
+        {
+          "at": "start",
+          "sound": "tick",
+          "offset": 0.05
+        },
+        {
+          "at": "مَفْعَلَة",
+          "sound": "pop"
+        },
+        {
+          "at": "school",
+          "sound": "pop"
+        }
+      ]
+    },
+    {
+      "id": "mudarris",
+      "kind": "chain",
+      "voice": "Now swap the vowels: [مُفَعِّل] — the one who does it. [مُدَرِّس] — the teacher.",
+      "kicker": "The one who",
+      "pattern": {
+        "arabic": "مُفَعِّل",
+        "translit": "mufaʿʿil",
+        "meaning": "the one who does"
+      },
+      "patternCue": "مُفَعِّل",
+      "arabic": "مُدَرِّس",
+      "transliteration": "mudarris",
+      "english": "the teacher",
+      "englishCue": "teacher",
+      "landed": 3,
+      "popOnCue": "teacher",
+      "words": [
+        {
+          "arabic": "دَرَسَ",
+          "gloss": "he studied"
+        },
+        {
+          "arabic": "مَدْرَسَة",
+          "gloss": "school"
+        },
+        {
+          "arabic": "مُدَرِّس",
+          "gloss": "teacher"
+        },
+        {
+          "arabic": "دِرَاسَة",
+          "gloss": "studying"
+        }
+      ],
+      "sfx": [
+        {
+          "at": "start",
+          "sound": "tick",
+          "offset": 0.05
+        },
+        {
+          "at": "مُفَعِّل",
+          "sound": "pop"
+        },
+        {
+          "at": "teacher",
+          "sound": "pop"
+        }
+      ]
+    },
+    {
+      "id": "dirasa",
+      "kind": "chain",
+      "voice": "Last one: [فِعَالَة] — the act itself. [دِرَاسَة] — studying.",
+      "kicker": "The act itself",
+      "pattern": {
+        "arabic": "فِعَالَة",
+        "translit": "fiʿāla",
+        "meaning": "the act of doing"
+      },
+      "patternCue": "فِعَالَة",
+      "arabic": "دِرَاسَة",
+      "transliteration": "dirāsa",
+      "english": "studying",
+      "englishCue": "studying",
+      "landed": 4,
+      "popOnCue": "studying",
+      "words": [
+        {
+          "arabic": "دَرَسَ",
+          "gloss": "he studied"
+        },
+        {
+          "arabic": "مَدْرَسَة",
+          "gloss": "school"
+        },
+        {
+          "arabic": "مُدَرِّس",
+          "gloss": "teacher"
+        },
+        {
+          "arabic": "دِرَاسَة",
+          "gloss": "studying"
+        }
+      ],
+      "sfx": [
+        {
+          "at": "start",
+          "sound": "tick",
+          "offset": 0.05
+        },
+        {
+          "at": "فِعَالَة",
+          "sound": "pop"
+        },
+        {
+          "at": "studying",
+          "sound": "pop"
+        },
+        {
+          "at": "studying",
+          "sound": "chime",
+          "offset": 0.45
+        }
+      ]
+    },
+    {
+      "id": "payoff",
+      "kind": "chain",
+      "voice": "Four words. You didn't memorize four — you learned one root.",
+      "arabic": "د ر س",
+      "transliteration": "dāl · rāʾ · sīn",
+      "landed": 4,
+      "stamp": "ONE ROOT · FOUR WORDS",
+      "stampCue": "root",
+      "words": [
+        {
+          "arabic": "دَرَسَ",
+          "gloss": "he studied"
+        },
+        {
+          "arabic": "مَدْرَسَة",
+          "gloss": "school"
+        },
+        {
+          "arabic": "مُدَرِّس",
+          "gloss": "teacher"
+        },
+        {
+          "arabic": "دِرَاسَة",
+          "gloss": "studying"
+        }
+      ],
+      "sfx": [
+        {
+          "at": "start",
+          "sound": "tick",
+          "offset": 0.05
+        },
+        {
+          "at": "root",
+          "sound": "chime"
+        }
+      ]
+    },
+    {
+      "id": "reframe",
+      "kind": "quote",
+      "voice": "Learn the root, and you meet four words at once.",
+      "lines": [
+        "Learn the root,",
+        "and you meet",
+        "four words at once."
+      ],
+      "arabic": "د ر س"
+    },
+    {
+      "id": "cta",
+      "kind": "cta",
+      "voice": "Tap any word in Daily Arabic to see its root — link in bio.",
+      "lines": [
+        "Tap any word",
+        "to see its root."
+      ],
+      "widget": {
+        "label": "DAILY ARABIC",
+        "arabic": "دَرَسَ",
+        "transliteration": "darasa · root د ر س"
+      },
+      "widgetCue": "Daily",
+      "pill": "Link in bio",
+      "pillCue": "link",
+      "handle": "@dailyarabicapp",
+      "sfx": [
+        {
+          "at": "Daily",
+          "sound": "pop"
+        },
+        {
+          "at": "bio",
+          "sound": "chime"
+        }
+      ]
+    }
+  ],
+  "caption": "One root, four words — your Arabic test just got easier. د-ر-س (d-r-s) is the root “to study”, and every word below is the same three letters in a different mould:\n\n1. فَعَلَ (faʿala) → دَرَسَ (darasa) — he studied.\n2. مَفْعَلَة (mafʿala) → مَدْرَسَة (madrasa) — the place of studying: a school.\n3. مُفَعِّل (mufaʿʿil) → مُدَرِّس (mudarris) — the one who teaches: a teacher.\n4. فِعَالَة (fiʿāla) → دِرَاسَة (dirāsa) — the act itself: studying.\n\nSame letters. Change the vowels, and the school becomes the teacher. Learn the root and you meet four words at once.\n\nTap any word in Daily Arabic to see its root — link in bio.\n\n#learnarabic #arabicwords #fusha #arabicvocabulary #arabicgrammar"
+}
