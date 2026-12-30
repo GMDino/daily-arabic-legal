@@ -1,0 +1,152 @@
+{
+  "slug": "bikam-souq-3d",
+  "format": "lowpoly3d",
+  "title": "I knew one Arabic word. It cut the price in half.",
+  "storyboard": "storyboards/bikam-souq-3d.md",
+  "posterFrame": 68,
+  "voice": {
+    "name": "en-US-AndrewMultilingualNeural",
+    "rate": "+16%",
+    "pitch": "+0Hz",
+    "arabicName": "ar-SA-HamedNeural",
+    "arabicRate": "+4%",
+    "arabicPitch": "+0Hz"
+  },
+  "leadIn": 0.06,
+  "pauseAfter": 0.1,
+  "tail": 1.1,
+  "grade": "curves=r='0/0 0.5/0.53 1/1':g='0/0 0.5/0.5 1/1':b='0/0 0.5/0.47 1/1',eq=saturation=1.06:contrast=1.03,format=yuv420p",
+  "music": {
+    "file": "assets/music/souq-walk-bed.mp3",
+    "volumeDb": -18,
+    "license": "Voice: edge-tts neural voices, en-US-AndrewMultilingualNeural (narration) and ar-SA-HamedNeural (Arabic words), free Microsoft Edge TTS. Music: \"Souq Walk\" original instrumental generated in-house by scripts/audio/make_music_souq.py, no third-party samples (CC0-dedicated). SFX: generated in-house by scripts/audio/make_sfx.py. Fonts: Space Grotesk and Plus Jakarta Sans (SIL Open Font License 1.1), Noto Naskh Arabic (SIL Open Font License 1.1)."
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "lowpoly",
+      "voice": "I knew one Arabic word. It cut the price in half.",
+      "sfx": [
+        {"at": "start", "sound": "tick", "offset": 0},
+        {"at": "cut", "sound": "pop"},
+        {"at": "half", "sound": "chime"}
+      ]
+    },
+    {
+      "id": "word",
+      "kind": "lowpoly",
+      "voice": "The word was [بِكَم]? It means: how much?",
+      "sfx": [
+        {"at": "start", "sound": "tick"},
+        {"at": "بِكَم", "sound": "pop"},
+        {"at": "much", "sound": "tick"}
+      ]
+    },
+    {
+      "id": "walk",
+      "kind": "lowpoly",
+      "voice": "I walked into a Cairo souq, and found a lamp I loved.",
+      "sfx": [
+        {"at": "start", "sound": "tick"},
+        {"at": "found", "sound": "pop"},
+        {"at": "loved", "sound": "chime"}
+      ]
+    },
+    {
+      "id": "ask",
+      "kind": "lowpoly",
+      "voice": "I pointed at it, and asked: [بِكَم]?",
+      "sfx": [
+        {"at": "start", "sound": "tick"},
+        {"at": "asked", "sound": "pop"},
+        {"at": "بِكَم", "sound": "pop"}
+      ]
+    },
+    {
+      "id": "p100",
+      "kind": "lowpoly",
+      "voice": "[مِئَة].",
+      "sfx": [
+        {"at": "start", "sound": "pop"},
+        {"at": "end", "sound": "tick"}
+      ]
+    },
+    {
+      "id": "stand",
+      "kind": "lowpoly",
+      "voice": "I didn't know the numbers yet. So I just stood there.",
+      "sfx": [
+        {"at": "start", "sound": "tick"},
+        {"at": "stood", "sound": "tick"}
+      ]
+    },
+    {
+      "id": "p80",
+      "kind": "lowpoly",
+      "voice": "[ثَمَانُون].",
+      "sfx": [
+        {"at": "start", "sound": "pop"},
+        {"at": "end", "sound": "tick"}
+      ]
+    },
+    {
+      "id": "blink",
+      "kind": "lowpoly",
+      "voice": "I blinked. He blinked.",
+      "sfx": [
+        {"at": "start", "sound": "tick"},
+        {"at": "He", "sound": "tick"}
+      ]
+    },
+    {
+      "id": "p50",
+      "kind": "lowpoly",
+      "voice": "[خَمْسُونَ]!",
+      "sfx": [
+        {"at": "start", "sound": "pop"},
+        {"at": "end", "sound": "chime"}
+      ]
+    },
+    {
+      "id": "payoff",
+      "kind": "lowpoly",
+      "voice": "Half price. One word, and a very long silence.",
+      "sfx": [
+        {"at": "start", "sound": "chime"},
+        {"at": "Half", "sound": "pop"},
+        {"at": "silence", "sound": "tick"}
+      ]
+    },
+    {
+      "id": "reframe",
+      "kind": "lowpoly",
+      "voice": "In the souq, silence sounds like [غَالِي]: expensive.",
+      "sfx": [
+        {"at": "start", "sound": "tick"},
+        {"at": "غَالِي", "sound": "pop"},
+        {"at": "expensive", "sound": "tick"}
+      ]
+    },
+    {
+      "id": "lesson",
+      "kind": "lowpoly",
+      "voice": "So ask [بِكَم] once, then let the quiet bargain for you.",
+      "sfx": [
+        {"at": "start", "sound": "tick"},
+        {"at": "once", "sound": "pop"},
+        {"at": "quiet", "sound": "chime"}
+      ]
+    },
+    {
+      "id": "cta",
+      "kind": "lowpoly",
+      "voice": "Learn the words before you land. Daily Arabic. Link in bio.",
+      "sfx": [
+        {"at": "start", "sound": "tick"},
+        {"at": "Daily", "sound": "chime"},
+        {"at": "bio", "sound": "pop"}
+      ]
+    }
+  ],
+  "caption": "I knew one Arabic word: بِكَم؟ (bikam), \"how much?\". Then I went quiet, and the price fell from 100 to 50.\n\nIn a Cairo souq the first price is an opening. Silence sounds like غالي (ghaali), \"expensive\". Ask once, then let the quiet bargain for you.\n\nSave this before your next trip, and learn the words before you land with Daily Arabic (link in bio).\n\n#LearnArabic #ArabicPhrases #EgyptianArabic #CairoSouq #DailyArabic"
+}
