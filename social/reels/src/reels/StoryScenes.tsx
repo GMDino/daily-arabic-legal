@@ -566,7 +566,7 @@ export const QuoteScene: React.FC<SceneProps<QuoteSceneData>> = ({scene, timing}
             position: 'absolute',
             fontFamily: fonts.arabic,
             fontWeight: 700,
-            fontSize: 560,
+            fontSize: scene.ghostSize ?? 560,
             lineHeight: 1.4,
             color: 'rgba(232,84,63,0.07)',
             transform: 'rotate(-6deg)',

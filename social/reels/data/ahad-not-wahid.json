@@ -107,10 +107,11 @@
         "the One.”"
       ],
       "cues": [
-        "first",
+        "Surat",
         "أَحَدٌ"
       ],
-      "arabic": "أَحَد"
+      "arabic": "أَحَد",
+      "ghostSize": 430
     },
     {
       "id": "rule",
@@ -152,7 +153,8 @@
         "One vowel-length",
         "changes everything."
       ],
-      "arabic": "أَحَد"
+      "arabic": "أَحَد",
+      "ghostSize": 430
     },
     {
       "id": "cta",

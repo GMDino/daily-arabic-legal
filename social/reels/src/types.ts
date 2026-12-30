@@ -99,6 +99,7 @@ export type QuoteSceneData = BaseScene & {
   lines: string[];
   cues?: string[];
   arabic?: string;
+  ghostSize?: number;
 };
 
 export type ContrastSide = {
