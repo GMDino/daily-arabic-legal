@@ -27,13 +27,14 @@ const SCENES: Record<string, React.FC<SceneProps>> = {
 
 const SceneShell: React.FC<{index: number; children: React.ReactNode}> = ({index, children}) => {
   const frame = useCurrentFrame();
-  const p = easeOut(ramp(frame, 0, 7));
+  const first = index === 0;
+  const p = first ? 1 : easeOut(ramp(frame, 0, 7));
   const dir = index % 2 === 0 ? 1 : -1;
   return (
     <AbsoluteFill
       style={{
-        opacity: clamp(p * 1.8),
-        transform: `scale(${1.05 - 0.05 * p}) translateX(${(1 - p) * 70 * dir}px)`,
+        opacity: first ? 1 : clamp(p * 1.8),
+        transform: first ? undefined : `scale(${1.05 - 0.05 * p}) translateX(${(1 - p) * 70 * dir}px)`,
       }}
     >
       {children}
