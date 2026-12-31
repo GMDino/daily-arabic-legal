@@ -7,7 +7,7 @@ import {bundle} from '@remotion/bundler';
 import {ensureBrowser, renderMedia, renderStill, selectComposition} from '@remotion/renderer';
 
 const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const COMPOSITION_BY_FORMAT = {story: 'Story', 'daily-word': 'DailyWord', lowpoly3d: 'LowPoly', v2: 'V2', illustrated: 'Illustrated'};
+const COMPOSITION_BY_FORMAT = {story: 'Story', 'daily-word': 'DailyWord', lowpoly3d: 'LowPoly', adalpitch3d: 'AdalPitch', v2: 'V2', illustrated: 'Illustrated'};
 const FPS = 30;
 const DEFAULT_GRADE =
   "curves=r='0/0 0.5/0.52 1/1':g='0/0 0.5/0.5 1/1':b='0/0 0.5/0.48 1/1',eq=saturation=0.92,vignette=angle=PI/5.5,format=yuv420p";
@@ -134,8 +134,8 @@ const ensureAudioAssets = () => {
   }
 };
 
-const checkPythonDeps = () => {
-  const result = spawnSync(python, ['-c', 'import edge_tts, faster_whisper'], {encoding: 'utf8'});
+const checkPythonDeps = (needWhisper = true) => {
+  const result = spawnSync(python, ['-c', needWhisper ? 'import edge_tts, faster_whisper' : 'import edge_tts'], {encoding: 'utf8'});
   if (result.status !== 0) {
     console.error('Missing Python audio dependencies. Run:  pip install --user edge-tts faster-whisper');
     process.exit(1);
@@ -153,7 +153,7 @@ const renderStory = async () => {
   if (flags['reuse-audio'] && existsSync(propsPath) && existsSync(audioPath)) {
     console.log('Reusing existing voice/audio build (--reuse-audio)');
   } else {
-    checkPythonDeps();
+    if (!flags['reuse-vo'] || !flags['reuse-align']) checkPythonDeps(!flags['reuse-align']);
     ensureAudioAssets();
 
     console.log('1/4 Voiceover (edge-tts) + Whisper word timings');
@@ -409,7 +409,7 @@ const renderDailyWord = async () => {
   }
 };
 
-if (data.format === 'story' || data.format === 'lowpoly3d' || data.format === 'v2' || data.format === 'illustrated') {
+if (data.format === 'story' || data.format === 'lowpoly3d' || data.format === 'adalpitch3d' || data.format === 'v2' || data.format === 'illustrated') {
   await renderStory();
 } else {
   await renderDailyWord();

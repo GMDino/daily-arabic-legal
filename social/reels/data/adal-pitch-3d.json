@@ -1,0 +1,363 @@
+{
+  "slug": "adal-pitch-3d",
+  "format": "adalpitch3d",
+  "title": "4 a.m., AI agents, and the Global Credit Passport",
+  "storyboard": "storyboards/adal-pitch-3d.md",
+  "posterFrame": 42,
+  "voice": {
+    "name": "en-US-AndrewMultilingualNeural",
+    "rate": "+14%",
+    "pitch": "+0Hz"
+  },
+  "leadIn": 0.08,
+  "pauseAfter": 0.16,
+  "tail": 1.4,
+  "grade": "curves=r='0/0 0.5/0.53 1/1':g='0/0 0.5/0.5 1/1':b='0/0 0.5/0.47 1/1',eq=saturation=1.06:contrast=1.03,format=yuv420p",
+  "music": {
+    "file": "assets/music/adal-pitch-bed.mp3",
+    "volumeDb": -18,
+    "license": "Voice: edge-tts neural voice en-US-AndrewMultilingualNeural, free Microsoft Edge TTS. Music: \"Blue Hour Build\" original instrumental generated in-house by scripts/audio/make_music_adal.py, no third-party samples (CC0-dedicated). SFX: generated in-house by scripts/audio/make_sfx.py. Fonts: Space Grotesk and Plus Jakarta Sans (SIL Open Font License 1.1)."
+  },
+  "scenes": [
+    {
+      "id": "four",
+      "kind": "lowpoly",
+      "voice": "It is four a.m. I am filling out the QSTP Accelerate 2027 form. They want a two minute personal pitch video.",
+      "sfx": [
+        {
+          "at": "start",
+          "sound": "tick",
+          "offset": 0
+        },
+        {
+          "at": "four",
+          "sound": "tick"
+        },
+        {
+          "at": "filling",
+          "sound": "tick"
+        },
+        {
+          "at": "form",
+          "sound": "pop"
+        },
+        {
+          "at": "video",
+          "sound": "whoosh"
+        }
+      ]
+    },
+    {
+      "id": "here",
+      "kind": "lowpoly",
+      "voice": "So here I am. Filming at four a.m. Honestly, me at four a.m. is the better version of this pitch.",
+      "sfx": [
+        {
+          "at": "Filming",
+          "sound": "tick"
+        },
+        {
+          "at": "better",
+          "sound": "chime"
+        }
+      ]
+    },
+    {
+      "id": "agents1",
+      "kind": "lowpoly",
+      "voice": "And I am not doing this alone. AI agents are making this video right now. They run on my laptop.",
+      "sfx": [
+        {
+          "at": "AI",
+          "sound": "pop"
+        },
+        {
+          "at": "laptop",
+          "sound": "shimmer"
+        }
+      ]
+    },
+    {
+      "id": "agents2",
+      "kind": "lowpoly",
+      "voice": "They write the code, build the scenes, and mix the sound. I tell them what to ship. That is how I work. I ship fast.",
+      "sfx": [
+        {
+          "at": "code",
+          "sound": "pop"
+        },
+        {
+          "at": "build",
+          "sound": "pop"
+        },
+        {
+          "at": "sound",
+          "sound": "ding"
+        },
+        {
+          "at": "fast",
+          "sound": "chime"
+        }
+      ]
+    },
+    {
+      "id": "who",
+      "kind": "lowpoly",
+      "voice": "I am Dinassyl Smadil. Georgetown University in Qatar. International Economics, 4.0 GPA. Born in Kazakhstan, based in Doha.",
+      "sfx": [
+        {
+          "at": "Smadil",
+          "sound": "pop"
+        },
+        {
+          "at": "Georgetown",
+          "sound": "tick"
+        },
+        {
+          "at": "4.0",
+          "sound": "chime"
+        },
+        {
+          "at": "Kazakhstan",
+          "sound": "pop"
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "kind": "lowpoly",
+      "voice": "I was the first hire of Terminal 3's Qatar branch. Deep tech AI. I cold called accounts across MENA. I learned how to secure AI agents.",
+      "sfx": [
+        {
+          "at": "first",
+          "sound": "pop"
+        },
+        {
+          "at": "Terminal",
+          "sound": "impact"
+        },
+        {
+          "at": "MENA",
+          "sound": "tick"
+        },
+        {
+          "at": "secure",
+          "sound": "chime"
+        }
+      ]
+    },
+    {
+      "id": "embassy",
+      "kind": "lowpoly",
+      "voice": "Before that, I interned at Kazakhstan's embassies in Saudi Arabia and the UAE. Visa documents, translations, identity checks, sensitive casework.",
+      "sfx": [
+        {
+          "at": "embassies",
+          "sound": "pop"
+        },
+        {
+          "at": "documents",
+          "sound": "tick"
+        },
+        {
+          "at": "translations",
+          "sound": "tick"
+        },
+        {
+          "at": "checks",
+          "sound": "tick"
+        },
+        {
+          "at": "sensitive",
+          "sound": "ding"
+        }
+      ]
+    },
+    {
+      "id": "products",
+      "kind": "lowpoly",
+      "voice": "I also build my own. Tuyan Invest, Yarkab, Spark Cards, Desipli, Honoris. An economics olympiad in Saudi. And 24,000 followers.",
+      "sfx": [
+        {
+          "at": "Tuyan",
+          "sound": "pop"
+        },
+        {
+          "at": "Yarkab",
+          "sound": "pop"
+        },
+        {
+          "at": "Spark",
+          "sound": "pop"
+        },
+        {
+          "at": "Desipli",
+          "sound": "pop"
+        },
+        {
+          "at": "Honoris",
+          "sound": "pop"
+        },
+        {
+          "at": "olympiad",
+          "sound": "ding"
+        },
+        {
+          "at": "followers",
+          "sound": "chime"
+        }
+      ]
+    },
+    {
+      "id": "pitch1",
+      "kind": "lowpoly",
+      "voice": "Here is the idea. Your credit history does not move with you. Someone pays back ten years of loans in India, Egypt, Pakistan or Kazakhstan. They land in Qatar, and they look like a thin file.",
+      "sfx": [
+        {
+          "at": "history",
+          "sound": "impact"
+        },
+        {
+          "at": "ten",
+          "sound": "tick"
+        },
+        {
+          "at": "thin",
+          "sound": "womp"
+        }
+      ]
+    },
+    {
+      "id": "pitch2",
+      "kind": "lowpoly",
+      "voice": "Qatar has 2.3 million migrants. The biggest corridors? India, Bangladesh, Nepal, Pakistan and Egypt.",
+      "sfx": [
+        {
+          "at": "2.3",
+          "sound": "impact"
+        },
+        {
+          "at": "India",
+          "sound": "tick"
+        },
+        {
+          "at": "Bangladesh",
+          "sound": "tick"
+        },
+        {
+          "at": "Nepal",
+          "sound": "tick"
+        },
+        {
+          "at": "Pakistan",
+          "sound": "tick"
+        },
+        {
+          "at": "Egypt",
+          "sound": "tick"
+        }
+      ]
+    },
+    {
+      "id": "pitch3",
+      "kind": "lowpoly",
+      "voice": "Adal is the Global Credit Passport. With consent, we retrieve your credit data from home, verify it, standardise it, and give the Qatari lender a source attributed, lender ready report. Or an API.",
+      "sfx": [
+        {
+          "at": "Adal",
+          "sound": "impact"
+        },
+        {
+          "at": "Passport",
+          "sound": "chime"
+        },
+        {
+          "at": "consent",
+          "sound": "pop"
+        },
+        {
+          "at": "verify",
+          "sound": "tick"
+        },
+        {
+          "at": "standardise",
+          "sound": "tick"
+        },
+        {
+          "at": "report",
+          "sound": "ding"
+        },
+        {
+          "at": "API",
+          "sound": "shimmer"
+        }
+      ]
+    },
+    {
+      "id": "pitch4",
+      "kind": "lowpoly",
+      "voice": "The bank pays. The newcomer is the user.",
+      "sfx": [
+        {
+          "at": "bank",
+          "sound": "pop"
+        },
+        {
+          "at": "newcomer",
+          "sound": "ding"
+        }
+      ]
+    },
+    {
+      "id": "ask",
+      "kind": "lowpoly",
+      "voice": "So here is the ask. One bank design partner in Qatar, and one pilot corridor. If you lend in Qatar, let's talk.",
+      "sfx": [
+        {
+          "at": "ask",
+          "sound": "tick"
+        },
+        {
+          "at": "One",
+          "sound": "pop"
+        },
+        {
+          "at": "corridor",
+          "sound": "pop"
+        },
+        {
+          "at": "talk",
+          "sound": "chime"
+        }
+      ]
+    },
+    {
+      "id": "sign",
+      "kind": "lowpoly",
+      "voice": "Adal. Global Credit Passport. Your history moves with you. I am Dinassyl Smadil. Back to sleep.",
+      "sfx": [
+        {
+          "at": "start",
+          "sound": "riser"
+        },
+        {
+          "at": "Adal",
+          "sound": "impact"
+        },
+        {
+          "at": "moves",
+          "sound": "chime"
+        },
+        {
+          "at": "Smadil",
+          "sound": "ding"
+        },
+        {
+          "at": "sleep",
+          "sound": "womp"
+        }
+      ]
+    }
+  ],
+  "caption": "Adal, Global Credit Passport. Personal pitch video for QSTP Accelerate 2027, by Dinassyl Smadil.\nFormat: 9:16 vertical, 1080x1920, 30 fps. About 1 minute 50 seconds.\n\nFULL SCRIPT (spoken voiceover)\n\nIt is four a.m. I am filling out the QSTP Accelerate 2027 form. They want a two minute personal pitch video.\nSo here I am. Filming at four a.m. Honestly, me at four a.m. is the better version of this pitch.\nAnd I am not doing this alone. AI agents are making this video right now. They run on my laptop.\nThey write the code, build the scenes, and mix the sound. I tell them what to ship. That is how I work. I ship fast.\nI am Dinassyl Smadil. Georgetown University in Qatar. International Economics, 4.0 GPA. Born in Kazakhstan, based in Doha.\nI was the first hire of Terminal 3's Qatar branch. Deep tech AI. I cold called accounts across MENA. I learned how to secure AI agents.\nBefore that, I interned at Kazakhstan's embassies in Saudi Arabia and the UAE. Visa documents, translations, identity checks, sensitive casework.\nI also build my own. Tuyan Invest, Yarkab, Spark Cards, Desipli, Honoris. An economics olympiad in Saudi. And 24,000 followers.\nHere is the idea. Your credit history does not move with you. Someone pays back ten years of loans in India, Egypt, Pakistan or Kazakhstan. They land in Qatar, and they look like a thin file.\nQatar has 2.3 million migrants. The biggest corridors? India, Bangladesh, Nepal, Pakistan and Egypt.\nAdal is the Global Credit Passport. With consent, we retrieve your credit data from home, verify it, standardise it, and give the Qatari lender a source attributed, lender ready report. Or an API.\nThe bank pays. The newcomer is the user.\nSo here is the ask. One bank design partner in Qatar, and one pilot corridor. If you lend in Qatar, let's talk.\nAdal. Global Credit Passport. Your history moves with you. I am Dinassyl Smadil. Back to sleep.\n"
+}
