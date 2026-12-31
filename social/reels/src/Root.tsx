@@ -7,9 +7,11 @@ import wallahiUs from '../data/wallahi-us.json';
 import word1A2Sprint from '../data/word-1-a2-sprint.json';
 import soudSample from '../data/bikam-souq-3d.json';
 import hamamVsHammam from '../data/hamam-vs-hammam.json';
+import adalPitch from '../data/adal-pitch-3d.json';
 import {DailyWordReel} from './reels/DailyWordReel';
 import {StoryReel} from './reels/StoryReel';
 import {LowPolyProps, Souk3DReel} from './reels/Souk3DReel';
+import {AdalPitch3D} from './reels/AdalPitch3D';
 import {V2Reel} from './v2/V2Reel';
 import {ReelD} from './v2/ReelD';
 import {FPS, HEIGHT, WIDTH} from './theme';
@@ -22,6 +24,10 @@ const dailyWordSample = word1A2Sprint as DailyWordData;
 const lowPolyProps: LowPolyProps = {
   ...(soudSample as unknown as LowPolyProps),
   timing: estimateStoryTiming(soudSample as unknown as StoryData),
+};
+const adalProps: LowPolyProps = {
+  ...(adalPitch as unknown as LowPolyProps),
+  timing: estimateStoryTiming(adalPitch as unknown as StoryData),
 };
 const v2Sample = wallahiUs as unknown as V2Data;
 const v2SampleProps: V2Props = {...v2Sample, timing: estimateStoryTiming(v2Sample as unknown as StoryData)};
@@ -52,6 +58,16 @@ export const RemotionRoot: React.FC = () => {
         fps={FPS}
         durationInFrames={lowPolyProps.timing.durationInFrames}
         defaultProps={lowPolyProps}
+        calculateMetadata={({props}) => ({durationInFrames: props.timing.durationInFrames})}
+      />
+      <Composition
+        id="AdalPitch"
+        component={AdalPitch3D}
+        width={WIDTH}
+        height={HEIGHT}
+        fps={FPS}
+        durationInFrames={adalProps.timing.durationInFrames}
+        defaultProps={adalProps}
         calculateMetadata={({props}) => ({durationInFrames: props.timing.durationInFrames})}
       />
       <Composition
