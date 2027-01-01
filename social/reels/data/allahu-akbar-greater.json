@@ -1,0 +1,229 @@
+{
+  "slug": "allahu-akbar-greater",
+  "format": "akbar",
+  "title": "Allahu akbar does not mean Allah is big",
+  "storyboard": "storyboards/allahu-akbar-greater.md",
+  "posterFrame": 26,
+  "voice": {
+    "name": "en-US-AndrewMultilingualNeural",
+    "rate": "+28%",
+    "pitch": "+0Hz",
+    "arabicName": "ar-SA-HamedNeural",
+    "arabicRate": "+4%",
+    "arabicPitch": "+0Hz"
+  },
+  "leadIn": 0.04,
+  "pauseAfter": 0.06,
+  "tail": 1.15,
+  "grade": "curves=r='0/0 0.5/0.53 1/1':g='0/0 0.5/0.5 1/1':b='0/0 0.5/0.47 1/1',eq=saturation=1.06:contrast=1.03,format=yuv420p",
+  "music": {
+    "file": "assets/music/fajr-dawn-bed-v2.mp3",
+    "volumeDb": -18,
+    "license": "Voice: edge-tts neural voices, en-US-AndrewMultilingualNeural (narrator), en-US-AnaNeural (Yusuf), en-US-GuyNeural (Uncle Hassan), and Arabic word voices ar-SA-HamedNeural, ar-EG-SalmaNeural, ar-EG-ShakirNeural, free Microsoft Edge TTS. Music: \"Fajr Dawn\" original instrumental generated in-house by scripts/audio/make_music_fajr.py, no third-party samples and no vocals (CC0-dedicated). SFX: generated in-house by scripts/audio/make_sfx.py. Fonts: Clash Display, Plus Jakarta Sans, Space Grotesk, Rakkas, Lalezar, Noto Naskh Arabic (SIL Open Font License 1.1). Brand logo: Daily Arabic app assets, used with permission."
+  },
+  "scenes": [
+    {
+      "id": "y1",
+      "kind": "akbar",
+      "voice": "Uncle, [اللَّهُ أَكْبَرُ] doesn't mean Allah is big.",
+      "voiceName": "en-US-AnaNeural",
+      "voiceRate": "+16%",
+      "voicePitch": "+6Hz",
+      "arabicName": "ar-EG-SalmaNeural",
+      "arabicRate": "+10%",
+      "arabicPitch": "+10Hz",
+      "sfx": [
+        {
+          "at": "أكبر",
+          "sound": "shimmer"
+        },
+        {
+          "at": "big",
+          "sound": "tick"
+        }
+      ]
+    },
+    {
+      "id": "n2",
+      "kind": "akbar",
+      "voice": "I was sure I was right. He laughed at me.",
+      "sfx": [
+        {
+          "at": "start",
+          "sound": "tick"
+        },
+        {
+          "at": "laughed",
+          "sound": "womp"
+        }
+      ]
+    },
+    {
+      "id": "y3",
+      "kind": "akbar",
+      "voice": "[كَبِيرٌ] is big. [أَكْبَرُ] is greater.",
+      "voiceName": "en-US-AnaNeural",
+      "voiceRate": "+16%",
+      "voicePitch": "+6Hz",
+      "arabicName": "ar-EG-SalmaNeural",
+      "arabicRate": "+10%",
+      "arabicPitch": "+10Hz",
+      "sfx": [
+        {
+          "at": "كبير",
+          "sound": "pop"
+        },
+        {
+          "at": "أكبر",
+          "sound": "ding"
+        },
+        {
+          "at": "greater",
+          "sound": "shimmer"
+        }
+      ]
+    },
+    {
+      "id": "n4",
+      "kind": "akbar",
+      "voice": "Same three letters?!",
+      "sfx": [
+        {
+          "at": "start",
+          "sound": "tick"
+        },
+        {
+          "at": "three",
+          "sound": "pop"
+        },
+        {
+          "at": "letters",
+          "sound": "impact"
+        }
+      ]
+    },
+    {
+      "id": "h5",
+      "kind": "akbar",
+      "voice": "It's not a size. It's a comparison.",
+      "voiceName": "en-US-GuyNeural",
+      "voiceRate": "+6%",
+      "voicePitch": "-10Hz",
+      "arabicName": "ar-EG-ShakirNeural",
+      "arabicRate": "+2%",
+      "sfx": [
+        {
+          "at": "start",
+          "sound": "tick"
+        },
+        {
+          "at": "comparison",
+          "sound": "impact"
+        }
+      ]
+    },
+    {
+      "id": "n6",
+      "kind": "akbar",
+      "voice": "A comparison to what?",
+      "sfx": [
+        {
+          "at": "start",
+          "sound": "tick"
+        },
+        {
+          "at": "what",
+          "sound": "pop"
+        }
+      ]
+    },
+    {
+      "id": "h7",
+      "kind": "akbar",
+      "voice": "To whatever you're facing right now.",
+      "voiceName": "en-US-GuyNeural",
+      "voiceRate": "+6%",
+      "voicePitch": "-10Hz",
+      "arabicName": "ar-EG-ShakirNeural",
+      "arabicRate": "+2%",
+      "sfx": [
+        {
+          "at": "facing",
+          "sound": "shimmer"
+        }
+      ]
+    },
+    {
+      "id": "y8",
+      "kind": "akbar",
+      "voice": "Even the falafel?",
+      "voiceName": "en-US-AnaNeural",
+      "voiceRate": "+16%",
+      "voicePitch": "+6Hz",
+      "arabicName": "ar-EG-SalmaNeural",
+      "arabicRate": "+10%",
+      "arabicPitch": "+10Hz",
+      "sfx": [
+        {
+          "at": "start",
+          "sound": "pop"
+        },
+        {
+          "at": "falafel",
+          "sound": "pop"
+        }
+      ]
+    },
+    {
+      "id": "h9",
+      "kind": "akbar",
+      "voice": "Especially the falafel.",
+      "voiceName": "en-US-GuyNeural",
+      "voiceRate": "+6%",
+      "voicePitch": "-10Hz",
+      "arabicName": "ar-EG-ShakirNeural",
+      "arabicRate": "+2%",
+      "sfx": [
+        {
+          "at": "start",
+          "sound": "womp"
+        }
+      ]
+    },
+    {
+      "id": "n10",
+      "kind": "akbar",
+      "voice": "That's why we say it in every adhan.",
+      "sfx": [
+        {
+          "at": "start",
+          "sound": "shimmer"
+        },
+        {
+          "at": "adhan",
+          "sound": "impact"
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "kind": "akbar",
+      "voice": "Learn the words before you pray them. Daily Arabic.",
+      "sfx": [
+        {
+          "at": "start",
+          "sound": "chime"
+        },
+        {
+          "at": "Daily",
+          "sound": "shimmer"
+        },
+        {
+          "at": "Arabic",
+          "sound": "pop"
+        }
+      ]
+    }
+  ],
+  "caption": "I told a nine year old that الله أكبر means \"Allah is big\". He corrected me: كَبِير (kabeer) is big, أَكْبَر (akbar) is greater. Same three letters: ك ب ر.\n\nAllahu akbar is not a size, it is a comparison. He is greater than whatever you are facing right now. Even the falafel. Especially the falafel.\n\nThat is why we say it in every adhan. Learn the words before you pray them, with Daily Arabic (link in bio).\n\n#AllahuAkbar #LearnArabic #ArabicWords #Muslim #DailyArabic"
+}

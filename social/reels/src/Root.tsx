@@ -2,15 +2,18 @@ import React from 'react';
 import {Composition} from 'remotion';
 import './fonts';
 import './fonts-v2';
+import './fonts-v3';
 import oneWordOneSentence from '../data/one-word-one-sentence.json';
 import wallahiUs from '../data/wallahi-us.json';
 import word1A2Sprint from '../data/word-1-a2-sprint.json';
 import soudSample from '../data/bikam-souq-3d.json';
 import hamamVsHammam from '../data/hamam-vs-hammam.json';
+import akbarSample from '../data/allahu-akbar-greater.json';
 import {DailyWordReel} from './reels/DailyWordReel';
 import {StoryReel} from './reels/StoryReel';
 import {LowPolyProps, Souk3DReel} from './reels/Souk3DReel';
 import {V2Reel} from './v2/V2Reel';
+import {AkbarProps, AkbarReel} from './reels/AkbarReel';
 import {ReelD} from './v2/ReelD';
 import {FPS, HEIGHT, WIDTH} from './theme';
 import {estimateStoryTiming} from './timing';
@@ -22,6 +25,10 @@ const dailyWordSample = word1A2Sprint as DailyWordData;
 const lowPolyProps: LowPolyProps = {
   ...(soudSample as unknown as LowPolyProps),
   timing: estimateStoryTiming(soudSample as unknown as StoryData),
+};
+const akbarProps: AkbarProps = {
+  ...(akbarSample as unknown as AkbarProps),
+  timing: estimateStoryTiming(akbarSample as unknown as StoryData),
 };
 const v2Sample = wallahiUs as unknown as V2Data;
 const v2SampleProps: V2Props = {...v2Sample, timing: estimateStoryTiming(v2Sample as unknown as StoryData)};
@@ -52,6 +59,16 @@ export const RemotionRoot: React.FC = () => {
         fps={FPS}
         durationInFrames={lowPolyProps.timing.durationInFrames}
         defaultProps={lowPolyProps}
+        calculateMetadata={({props}) => ({durationInFrames: props.timing.durationInFrames})}
+      />
+      <Composition
+        id="Akbar"
+        component={AkbarReel}
+        width={WIDTH}
+        height={HEIGHT}
+        fps={FPS}
+        durationInFrames={akbarProps.timing.durationInFrames}
+        defaultProps={akbarProps}
         calculateMetadata={({props}) => ({durationInFrames: props.timing.durationInFrames})}
       />
       <Composition

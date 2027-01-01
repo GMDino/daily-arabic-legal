@@ -7,7 +7,7 @@ import {bundle} from '@remotion/bundler';
 import {ensureBrowser, renderMedia, renderStill, selectComposition} from '@remotion/renderer';
 
 const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const COMPOSITION_BY_FORMAT = {story: 'Story', 'daily-word': 'DailyWord', lowpoly3d: 'LowPoly', v2: 'V2', illustrated: 'Illustrated'};
+const COMPOSITION_BY_FORMAT = {story: 'Story', 'daily-word': 'DailyWord', lowpoly3d: 'LowPoly', v2: 'V2', illustrated: 'Illustrated', akbar: 'Akbar'};
 const FPS = 30;
 const DEFAULT_GRADE =
   "curves=r='0/0 0.5/0.52 1/1':g='0/0 0.5/0.5 1/1':b='0/0 0.5/0.48 1/1',eq=saturation=0.92,vignette=angle=PI/5.5,format=yuv420p";
@@ -409,7 +409,7 @@ const renderDailyWord = async () => {
   }
 };
 
-if (data.format === 'story' || data.format === 'lowpoly3d' || data.format === 'v2' || data.format === 'illustrated') {
+if (data.format === 'story' || data.format === 'lowpoly3d' || data.format === 'v2' || data.format === 'illustrated' || data.format === 'akbar') {
   await renderStory();
 } else {
   await renderDailyWord();
