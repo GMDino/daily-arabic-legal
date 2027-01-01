@@ -373,8 +373,8 @@ export const AkbarReel: React.FC<AkbarProps> = ({timing}) => {
 
       {/* ================================================= 1 HOOK */}
       {t < E('hook') + 0.08 ? (
-        <div style={{position: 'absolute', left: 40, right: 40, top: 150, textAlign: 'center', opacity: hookOut}}>
-          <div style={{fontFamily: ARABIC, fontSize: 236, lineHeight: 1.15, color: C.gold, direction: 'rtl', textShadow: '0 0 46px rgba(255,180,80,0.65), 0 10px 0 rgba(10,4,24,0.75)', transform: `scale(${0.8 + 0.2 * easeOut(clamp01(t / 0.22)) + 0.03 * Math.sin(t * 7)})`}}>
+        <div style={{position: 'absolute', left: 40, right: 40, top: 240, textAlign: 'center', opacity: hookOut}}>
+          <div style={{fontFamily: ARABIC, fontSize: 206, lineHeight: 1.2, color: C.gold, direction: 'rtl', textShadow: '0 0 46px rgba(255,180,80,0.65), 0 10px 0 rgba(10,4,24,0.75)', transform: `scale(${0.8 + 0.2 * easeOut(clamp01(t / 0.22)) + 0.03 * Math.sin(t * 7)})`}}>
             الله أكبر
           </div>
           <div style={{display: 'inline-flex', alignItems: 'center', gap: 14, marginTop: 6, padding: '12px 30px 14px', borderRadius: 18, background: 'rgba(18,10,36,0.86)', border: `3px solid ${C.cream}`, boxShadow: '0 8px 0 rgba(8,4,20,0.6)', position: 'relative', transform: `rotate(-2.5deg)`}}>
@@ -383,7 +383,7 @@ export const AkbarReel: React.FC<AkbarProps> = ({timing}) => {
             <div style={{position: 'absolute', left: 8, top: '48%', height: 10, borderRadius: 6, background: C.coral, width: `${easeOut(clamp01((t - cue('hook', 'big', 2.6)) / 0.25)) * 92}%`, boxShadow: '0 2px 0 rgba(0,0,0,0.4)'}} />
           </div>
           {t >= cue('hook', 'laughed', 3.3) ? (
-            <div style={{position: 'absolute', right: 8, top: 380, ...pop(cue('hook', 'laughed', 3.3)), transform: `rotate(9deg) scale(${0.5 + 0.5 * sp(cue('hook', 'laughed', 3.3), 9, 240)})`}}>
+            <div style={{position: 'absolute', right: 8, top: 300, ...pop(cue('hook', 'laughed', 3.3)), transform: `rotate(9deg) scale(${0.5 + 0.5 * sp(cue('hook', 'laughed', 3.3), 9, 240)})`}}>
               <div style={{padding: '8px 24px 10px', borderRadius: 16, background: C.coral, border: `4px solid ${C.cream}`, boxShadow: '0 8px 0 rgba(8,4,20,0.6)', fontFamily: DISPLAY, fontWeight: 700, fontSize: 46, color: C.cream}}>HA HA HA</div>
             </div>
           ) : null}
