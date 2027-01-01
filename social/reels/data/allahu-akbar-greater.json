@@ -17,27 +17,39 @@
   "tail": 1.15,
   "grade": "curves=r='0/0 0.5/0.53 1/1':g='0/0 0.5/0.5 1/1':b='0/0 0.5/0.47 1/1',eq=saturation=1.06:contrast=1.03,format=yuv420p",
   "music": {
-    "file": "assets/music/fajr-dawn-bed.mp3",
+    "file": "assets/music/fajr-dawn-bed-v2.mp3",
     "volumeDb": -18,
     "license": "Voice: edge-tts neural voices, en-US-AndrewMultilingualNeural (narrator), en-US-AnaNeural (Yusuf), en-US-GuyNeural (Uncle Hassan), and Arabic word voices ar-SA-HamedNeural, ar-EG-SalmaNeural, ar-EG-ShakirNeural, free Microsoft Edge TTS. Music: \"Fajr Dawn\" original instrumental generated in-house by scripts/audio/make_music_fajr.py, no third-party samples and no vocals (CC0-dedicated). SFX: generated in-house by scripts/audio/make_sfx.py. Fonts: Clash Display, Plus Jakarta Sans, Space Grotesk, Rakkas, Lalezar, Noto Naskh Arabic (SIL Open Font License 1.1). Brand logo: Daily Arabic app assets, used with permission."
   },
   "scenes": [
     {
-      "id": "hook",
+      "id": "y1",
       "kind": "akbar",
-      "voice": "I told a nine year old that [الله أكبر] means Allah is big. He laughed at me.",
+      "voice": "Uncle, [اللَّهُ أَكْبَرُ] doesn't mean Allah is big.",
+      "voiceName": "en-US-AnaNeural",
+      "voiceRate": "+16%",
+      "voicePitch": "+6Hz",
+      "arabicName": "ar-EG-SalmaNeural",
+      "arabicRate": "+10%",
+      "arabicPitch": "+10Hz",
       "sfx": [
         {
-          "at": "start",
-          "sound": "impact",
-          "offset": 0
-        },
-        {
-          "at": "الله",
+          "at": "أكبر",
           "sound": "shimmer"
         },
         {
           "at": "big",
+          "sound": "tick"
+        }
+      ]
+    },
+    {
+      "id": "n2",
+      "kind": "akbar",
+      "voice": "I was sure I was right. He laughed at me.",
+      "sfx": [
+        {
+          "at": "start",
           "sound": "tick"
         },
         {
@@ -47,62 +59,62 @@
       ]
     },
     {
-      "id": "kid1",
+      "id": "y3",
       "kind": "akbar",
+      "voice": "[كَبِيرٌ] is big. [أَكْبَرُ] is greater.",
       "voiceName": "en-US-AnaNeural",
       "voiceRate": "+16%",
       "voicePitch": "+6Hz",
       "arabicName": "ar-EG-SalmaNeural",
       "arabicRate": "+10%",
       "arabicPitch": "+10Hz",
-      "voice": "No, no, no! [أكبر] means greater!",
       "sfx": [
         {
-          "at": "start",
+          "at": "كبير",
           "sound": "pop"
         },
         {
           "at": "أكبر",
           "sound": "ding"
+        },
+        {
+          "at": "greater",
+          "sound": "shimmer"
         }
       ]
     },
     {
-      "id": "street",
+      "id": "n4",
       "kind": "akbar",
-      "voice": "Dawn in Cairo. I was getting schooled by a fourth grader.",
+      "voice": "Same three letters?!",
       "sfx": [
         {
           "at": "start",
           "sound": "tick"
         },
         {
-          "at": "Cairo",
-          "sound": "shimmer"
+          "at": "three",
+          "sound": "pop"
         },
         {
-          "at": "fourth",
-          "sound": "womp"
+          "at": "letters",
+          "sound": "impact"
         }
       ]
     },
     {
-      "id": "hassan",
+      "id": "h5",
       "kind": "akbar",
+      "voice": "It's not a size. It's a comparison.",
       "voiceName": "en-US-GuyNeural",
       "voiceRate": "+6%",
       "voicePitch": "-10Hz",
       "arabicName": "ar-EG-ShakirNeural",
       "arabicRate": "+2%",
-      "voice": "[الله أكبر] is not a size. It's a comparison.",
       "sfx": [
         {
           "at": "start",
           "sound": "tick"
-        },
-        {
-          "at": "أكبر",
-          "sound": "ding"
         },
         {
           "at": "comparison",
@@ -111,59 +123,50 @@
       ]
     },
     {
-      "id": "kid2",
+      "id": "n6",
       "kind": "akbar",
-      "voiceName": "en-US-AnaNeural",
-      "voiceRate": "+16%",
-      "voicePitch": "+6Hz",
-      "arabicName": "ar-EG-SalmaNeural",
-      "arabicRate": "+10%",
-      "arabicPitch": "+10Hz",
-      "voice": "Say it when you're scared. He's greater than the scary thing.",
-      "sfx": [
-        {
-          "at": "start",
-          "sound": "pop"
-        },
-        {
-          "at": "greater",
-          "sound": "ding"
-        }
-      ]
-    },
-    {
-      "id": "bigger",
-      "kind": "akbar",
-      "voice": "Greater than the exam. The rent. The guy who cut me off.",
-      "sfx": [
-        {
-          "at": "exam",
-          "sound": "pop"
-        },
-        {
-          "at": "rent",
-          "sound": "pop"
-        },
-        {
-          "at": "cut",
-          "sound": "alarm"
-        }
-      ]
-    },
-    {
-      "id": "falafelK",
-      "kind": "akbar",
-      "voiceName": "en-US-AnaNeural",
-      "voiceRate": "+16%",
-      "voicePitch": "+6Hz",
-      "arabicName": "ar-EG-SalmaNeural",
-      "arabicRate": "+10%",
-      "arabicPitch": "+10Hz",
-      "voice": "Greater than the falafel?",
+      "voice": "A comparison to what?",
       "sfx": [
         {
           "at": "start",
           "sound": "tick"
+        },
+        {
+          "at": "what",
+          "sound": "pop"
+        }
+      ]
+    },
+    {
+      "id": "h7",
+      "kind": "akbar",
+      "voice": "To whatever you're facing right now.",
+      "voiceName": "en-US-GuyNeural",
+      "voiceRate": "+6%",
+      "voicePitch": "-10Hz",
+      "arabicName": "ar-EG-ShakirNeural",
+      "arabicRate": "+2%",
+      "sfx": [
+        {
+          "at": "facing",
+          "sound": "shimmer"
+        }
+      ]
+    },
+    {
+      "id": "y8",
+      "kind": "akbar",
+      "voice": "Even the falafel?",
+      "voiceName": "en-US-AnaNeural",
+      "voiceRate": "+16%",
+      "voicePitch": "+6Hz",
+      "arabicName": "ar-EG-SalmaNeural",
+      "arabicRate": "+10%",
+      "arabicPitch": "+10Hz",
+      "sfx": [
+        {
+          "at": "start",
+          "sound": "pop"
         },
         {
           "at": "falafel",
@@ -172,9 +175,14 @@
       ]
     },
     {
-      "id": "falafelN",
+      "id": "h9",
       "kind": "akbar",
-      "voice": "Greater than the falafel.",
+      "voice": "Especially the falafel.",
+      "voiceName": "en-US-GuyNeural",
+      "voiceRate": "+6%",
+      "voicePitch": "-10Hz",
+      "arabicName": "ar-EG-ShakirNeural",
+      "arabicRate": "+2%",
       "sfx": [
         {
           "at": "start",
@@ -183,42 +191,17 @@
       ]
     },
     {
-      "id": "grammar",
+      "id": "n10",
       "kind": "akbar",
-      "voice": "One root. [كبير] is big. [أكبر] is greater.",
+      "voice": "That's why we say it in every adhan.",
       "sfx": [
         {
           "at": "start",
-          "sound": "tick"
-        },
-        {
-          "at": "كبير",
-          "sound": "pop"
-        },
-        {
-          "at": "أكبر",
-          "sound": "impact"
-        }
-      ]
-    },
-    {
-      "id": "kid3",
-      "kind": "akbar",
-      "voiceName": "en-US-AnaNeural",
-      "voiceRate": "+16%",
-      "voicePitch": "+6Hz",
-      "arabicName": "ar-EG-SalmaNeural",
-      "arabicRate": "+10%",
-      "arabicPitch": "+10Hz",
-      "voice": "So every time you say it, nothing is bigger than Him.",
-      "sfx": [
-        {
-          "at": "start",
-          "sound": "tick"
-        },
-        {
-          "at": "nothing",
           "sound": "shimmer"
+        },
+        {
+          "at": "adhan",
+          "sound": "impact"
         }
       ]
     },
