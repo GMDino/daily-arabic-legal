@@ -212,11 +212,11 @@ export const AkbarReel: React.FC<AkbarProps> = ({timing}) => {
   const keys: Key[] = useMemo(
     () => [
       // 1 hook: tight on Yusuf, pushing in
-      {t: 0, pos: [0.34, 1.06, 0.42], look: [0.86, 0.96, -1.2]},
-      {t: E('hook'), pos: [0.5, 0.98, 0.08], look: [0.86, 0.95, -1.2]},
+      {t: 0, pos: [0.3, 1.12, 1.05], look: [0.86, 0.74, -1.2]},
+      {t: E('hook'), pos: [0.46, 1.04, 0.62], look: [0.86, 0.78, -1.2]},
       // 2 kid1: lower, he points up
-      {t: S('kid1'), pos: [0.26, 0.8, 0.5], look: [0.86, 1.06, -1.2]},
-      {t: E('kid1'), pos: [0.22, 0.78, 0.42], look: [0.86, 1.12, -1.2]},
+      {t: S('kid1'), pos: [0.26, 0.92, 0.95], look: [0.86, 0.8, -1.2]},
+      {t: E('kid1'), pos: [0.22, 0.88, 0.72], look: [0.86, 0.86, -1.2]},
       // 3 street: pull back and crane up wide on the street and mosque
       {t: S('street'), pos: [-0.35, 2.1, 1.9], look: [0.0, 4.2, -20]},
       {t: E('street'), pos: [-0.2, 2.7, 3.5], look: [0.0, 5.0, -24]},
@@ -224,14 +224,14 @@ export const AkbarReel: React.FC<AkbarProps> = ({timing}) => {
       {t: S('hassan'), pos: [1.35, 1.5, 1.35], look: [3.3, 1.45, -0.85]},
       {t: E('hassan'), pos: [1.55, 1.48, 1.15], look: [3.3, 1.5, -0.85]},
       // 5 kid2: back to Yusuf, push in, he looks up
-      {t: S('kid2'), pos: [0.3, 0.92, 0.55], look: [0.86, 1.0, -1.2]},
-      {t: E('kid2'), pos: [0.45, 0.96, 0.25], look: [0.86, 1.12, -1.2]},
+      {t: S('kid2'), pos: [0.3, 1.0, 0.95], look: [0.86, 0.8, -1.2]},
+      {t: E('kid2'), pos: [0.44, 1.02, 0.62], look: [0.86, 0.98, -1.2]},
       // 6 bigger: tilt up into the dawn sky, drifting across
       {t: S('bigger'), pos: [0.0, 1.5, 1.2], look: [-3.0, 9.5, -26]},
       {t: E('bigger'), pos: [0.0, 1.7, 1.0], look: [5.0, 15.5, -26]},
       // 7 falafelK: hand + wrap close-up, Yusuf leaning in
-      {t: S('falafelK'), pos: [0.36, 1.18, 0.2], look: [0.12, 0.98, -1.15]},
-      {t: E('falafelN'), pos: [0.3, 1.1, 0.02], look: [0.12, 1.0, -1.15]},
+      {t: S('falafelK'), pos: [0.5, 1.05, 0.62], look: [0.72, 1.02, -1.2]},
+      {t: E('falafelN'), pos: [0.55, 1.02, 0.4], look: [0.72, 1.02, -1.2]},
       // 8 grammar: look up at the sky for the root card
       {t: S('grammar'), pos: [0.0, 1.4, 1.3], look: [0.0, 9.0, -26]},
       {t: E('grammar'), pos: [0.0, 1.7, 1.5], look: [0.0, 11.0, -27]},
@@ -530,13 +530,13 @@ export const AkbarReel: React.FC<AkbarProps> = ({timing}) => {
           <div style={{marginTop: 8, fontFamily: BODY, fontWeight: 800, fontSize: 30, letterSpacing: 4, color: C.creamSoft}}>ONE ROOT · K B R</div>
           <div style={{marginTop: 16, display: 'flex', gap: 18, alignItems: 'stretch'}}>
             <div style={{flex: 1, padding: '14px 22px 18px', borderRadius: 26, background: 'rgba(18,10,36,0.86)', border: `3px solid ${C.cream}`, textAlign: 'center', transform: `scale(${0.6 + 0.4 * sp(cue('grammar', 'كبير', 1.2), 10, 230)})`}}>
-              <div style={{fontFamily: ARABIC, fontSize: 120, lineHeight: 1.15, color: C.cream, direction: 'rtl'}}>كَبِير</div>
+              <div style={{fontFamily: ARABIC, fontSize: 112, lineHeight: 1.38, color: C.cream, direction: 'rtl', paddingTop: 6}}>كَبِير</div>
               <div style={{fontFamily: DISPLAY, fontWeight: 600, fontSize: 34, color: C.creamSoft}}>kabeer</div>
               <div style={{fontFamily: DISPLAY, fontWeight: 700, fontSize: 44, color: C.cream, marginTop: 4}}>= BIG</div>
             </div>
             <div style={{display: 'flex', alignItems: 'center', fontFamily: DISPLAY, fontWeight: 700, fontSize: 54, color: C.amber}}>→</div>
             <div style={{flex: 1, padding: '14px 22px 18px', borderRadius: 26, background: 'linear-gradient(140deg,#3A1D16,#1E0E2E)', border: `4px solid ${C.coral}`, textAlign: 'center', boxShadow: `0 0 46px ${C.coral}66`, transform: `scale(${0.6 + 0.4 * sp(cue('grammar', 'أكبر', 2.2), 10, 230)})`}}>
-              <div style={{fontFamily: ARABIC, fontSize: 142, lineHeight: 1.15, color: C.amber, direction: 'rtl'}}>أَكْبَر</div>
+              <div style={{fontFamily: ARABIC, fontSize: 124, lineHeight: 1.38, color: C.amber, direction: 'rtl', paddingTop: 6}}>أَكْبَر</div>
               <div style={{fontFamily: DISPLAY, fontWeight: 600, fontSize: 34, color: C.creamSoft}}>akbar</div>
               <div style={{fontFamily: DISPLAY, fontWeight: 700, fontSize: 44, color: C.amber, marginTop: 4}}>= GREATER</div>
             </div>
@@ -559,7 +559,7 @@ export const AkbarReel: React.FC<AkbarProps> = ({timing}) => {
       {/* ================================================= 10 CTA */}
       {ctaIn > 0 ? (
         <div style={{position: 'absolute', left: 44, right: 44, top: 140, display: 'flex', flexDirection: 'column', alignItems: 'center', opacity: ctaIn, transform: `translateY(${(1 - easeOut(clamp01((t - S('cta')) / 0.25))) * 44}px)`}}>
-          <div style={{fontFamily: DISPLAY, fontWeight: 700, fontSize: 92, lineHeight: 0.98, letterSpacing: -2, color: C.cream, textAlign: 'center', textShadow: '0 6px 0 rgba(10,4,24,0.7), 0 0 40px rgba(255,170,80,0.35)'}}>
+          <div style={{fontFamily: DISPLAY, fontWeight: 700, fontSize: 80, lineHeight: 1.0, letterSpacing: -2, color: C.cream, textAlign: 'center', textShadow: '0 6px 0 rgba(10,4,24,0.7), 0 0 40px rgba(255,170,80,0.35)'}}>
             Learn Arabic<br />from your <span style={{color: C.amber}}>lock screen.</span>
           </div>
           <div style={{marginTop: 26, width: '100%', borderRadius: 40, padding: '24px 26px 26px', background: 'linear-gradient(140deg,#241347 0%,#150D32 100%)', border: `4px solid ${C.amber}`, boxShadow: `0 16px 0 rgba(8,4,20,0.6), 0 0 70px ${C.amber}44`, position: 'relative', overflow: 'hidden'}}>

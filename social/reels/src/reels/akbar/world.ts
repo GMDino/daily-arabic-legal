@@ -218,8 +218,8 @@ export const createAkbarWorld = (canvas: HTMLCanvasElement): AkbarWorld => {
     }
   }
   const unitBox = new THREE.BoxGeometry(1, 1, 1);
-  const instanced = (specs: typeof stoneSpecs, material: THREE.Material) => {
-    const mesh = new THREE.InstancedMesh(unitBox, material, specs.length);
+  const instanced = (specs: typeof stoneSpecs, material: THREE.Material, geometry: THREE.BufferGeometry = unitBox) => {
+    const mesh = new THREE.InstancedMesh(geometry, material, specs.length);
     const dummy = new THREE.Object3D();
     const col = new THREE.Color();
     specs.forEach((s, i) => {
@@ -349,7 +349,7 @@ export const createAkbarWorld = (canvas: HTMLCanvasElement): AkbarWorld => {
 
   // minarets
   const minarets: THREE.Group[] = [];
-  for (const sx of [-13.5, 13.5]) {
+  for (const sx of [-10.4, 10.4]) {
     const m = new THREE.Group();
     m.position.set(sx, 0, -1.6);
     const base = new THREE.Mesh(new THREE.BoxGeometry(2.6, 7, 2.6), sand);
@@ -402,7 +402,7 @@ export const createAkbarWorld = (canvas: HTMLCanvasElement): AkbarWorld => {
       bulbSpecs.push({pos: [pts[i].x, pts[i].y - 0.12, z], scale: [0.13, 0.18, 0.13], color: idx % 2 === 0 ? '#ffd27a' : '#ffb254', rot: [0, 0, 0]});
     }
   });
-  scene.add(instanced(bulbSpecs, bas('#ffffff')));
+  scene.add(instanced(bulbSpecs, bas('#ffffff'), new THREE.IcosahedronGeometry(0.5, 0)));
 
   // bunting
   const flagColors = ['#ff5a4e', '#ffc45c', '#57d0c4', '#fff0d2', '#c86ad8', '#ff9d4d'];
@@ -410,13 +410,13 @@ export const createAkbarWorld = (canvas: HTMLCanvasElement): AkbarWorld => {
   flagGeo.setAttribute('position', new THREE.Float32BufferAttribute([-0.22, 0, 0, 0.22, 0, 0, 0, -0.46, 0], 3));
   flagGeo.computeVertexNormals();
   const flagSpecs: typeof stoneSpecs = [];
-  [2.4, -2.6, -8.2, -13.8, -19.6].forEach((z, idx) => {
+  [4.6, -2.6, -8.2, -13.8, -19.6, -24.2].forEach((z, idx) => {
     for (let i = 0; i < 12; i++) {
       const s = (i + 0.5) / 12;
-      flagSpecs.push({pos: [-6.8 + 13.6 * s, 6.2 - Math.sin(Math.PI * s) * 0.75, z], scale: [1.15, 1.15, 1], color: flagColors[(i + idx) % flagColors.length], rot: [0, 0, 0]});
+      flagSpecs.push({pos: [-6.8 + 13.6 * s, 6.9 - Math.sin(Math.PI * s) * 0.8, z], scale: [0.85, 0.85, 1], color: flagColors[(i + idx) % flagColors.length], rot: [0, 0, 0]});
     }
   });
-  const flags = instanced(flagSpecs, new THREE.MeshBasicMaterial({color: '#ffffff', side: THREE.DoubleSide}));
+  const flags = instanced(flagSpecs, new THREE.MeshBasicMaterial({color: '#ffffff', side: THREE.DoubleSide}), flagGeo);
   scene.add(flags);
 
   // street lamp (left)
@@ -623,25 +623,27 @@ export const createAkbarWorld = (canvas: HTMLCanvasElement): AkbarWorld => {
   // ------------------------------------------------------------ first-person falafel wrap
   const handRig = new THREE.Group();
   const handGroup = new THREE.Group();
-  handGroup.position.set(-0.36, -0.42, -0.95);
-  handGroup.rotation.set(-0.12, 0.28, -0.1);
-  const wrapPaper = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.055, 0.32, 8), lam('#e8dcc2'));
+  handGroup.position.set(-0.17, -0.3, -0.78);
+  handGroup.rotation.set(-0.12, 0.3, -0.12);
+  const wrapPaper = new THREE.Mesh(new THREE.CylinderGeometry(0.095, 0.07, 0.4, 8), lam('#e8dcc2'));
   wrapPaper.position.y = 0.0;
-  const wrapBand = new THREE.Mesh(new THREE.CylinderGeometry(0.078, 0.076, 0.07, 8), lam('#c9402e'));
-  wrapBand.position.y = -0.08;
-  const pita = new THREE.Mesh(new THREE.SphereGeometry(0.1, 8, 6), lam('#e2b06a'));
-  pita.position.y = 0.16;
+  const wrapBand = new THREE.Mesh(new THREE.CylinderGeometry(0.098, 0.096, 0.085, 8), lam('#c9402e'));
+  wrapBand.position.y = -0.1;
+  const pita = new THREE.Mesh(new THREE.SphereGeometry(0.125, 8, 6), lam('#e2b06a'));
+  pita.position.y = 0.2;
   pita.scale.set(1.05, 0.8, 1.05);
-  const fal1 = new THREE.Mesh(new THREE.IcosahedronGeometry(0.05, 0), lam('#b36a28'));
-  fal1.position.set(0.02, 0.23, 0.02);
+  const fal1 = new THREE.Mesh(new THREE.IcosahedronGeometry(0.062, 0), lam('#b36a28'));
+  fal1.position.set(0.03, 0.29, 0.03);
   const fal2 = fal1.clone();
-  fal2.position.set(-0.03, 0.22, -0.02);
+  fal2.position.set(-0.04, 0.28, -0.02);
+  const fal3 = fal1.clone();
+  fal3.position.set(0.01, 0.27, 0.09);
   const lettuce = new THREE.Mesh(unitBox, lam('#4f8a3a'));
-  lettuce.scale.set(0.13, 0.03, 0.12);
-  lettuce.position.set(0.0, 0.26, 0.0);
-  const thumbF = new THREE.Mesh(new THREE.IcosahedronGeometry(0.06, 0), skin);
-  thumbF.position.set(-0.09, 0.05, 0.04);
-  handGroup.add(wrapPaper, wrapBand, pita, fal1, fal2, lettuce, thumbF);
+  lettuce.scale.set(0.16, 0.035, 0.15);
+  lettuce.position.set(0.0, 0.33, 0.0);
+  const thumbF = new THREE.Mesh(new THREE.IcosahedronGeometry(0.07, 0), skin);
+  thumbF.position.set(-0.11, 0.05, 0.05);
+  handGroup.add(wrapPaper, wrapBand, pita, fal1, fal2, fal3, lettuce, thumbF);
   handRig.add(handGroup);
   scene.add(handRig);
 
@@ -815,7 +817,7 @@ export const createAkbarWorld = (canvas: HTMLCanvasElement): AkbarWorld => {
     handRig.quaternion.copy(camera.quaternion);
     handGroup.visible = s.hand > 0.01;
     handGroup.scale.setScalar(Math.max(0.001, s.hand));
-    handGroup.position.y = -0.44 + Math.sin(s.walkPhase * 2) * 0.02 * s.bob - 0.18 * easeIn01(s.handRaise) + 0.12 * s.handRaise;
+    handGroup.position.y = -0.3 + Math.sin(s.walkPhase * 2) * 0.02 * s.bob - 0.16 * easeIn01(s.handRaise) + 0.12 * s.handRaise;
     handGroup.rotation.z = -0.1 + 0.25 * s.handRaise;
     handGroup.rotation.x = -0.1 - 0.3 * s.handRaise;
 
