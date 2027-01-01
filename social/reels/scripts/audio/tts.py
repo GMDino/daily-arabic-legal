@@ -134,6 +134,13 @@ async def main():
     os.makedirs(args.out, exist_ok=True)
     lines = []
     for index, scene in enumerate(data["scenes"]):
+        # per-scene voice overrides so a reel can carry a cast (narrator, kid, shopkeeper, ...)
+        name = scene.get("voiceName", name)
+        rate = scene.get("voiceRate", rate)
+        pitch = scene.get("voicePitch", pitch)
+        arabic_name = scene.get("arabicName", arabic_name)
+        arabic_rate = scene.get("arabicRate", arabic_rate)
+        arabic_pitch = scene.get("arabicPitch", arabic_pitch)
         segments = split_segments(scene["voice"])
         parts = []
         words = []
